@@ -1,0 +1,83 @@
+# CLAUDE.md : mémoire du projet orIAtation
+
+À lire au début de chaque nouvelle conversation.
+
+## Contexte
+
+- Prototype de cours (**TECH 60711, HEC Montréal**) d'un assistant d'exploration de carrière pour des étudiants du B.A.A. Nom de l'application : **orIAtation**.
+- Projet fictif. **Les profils d'étudiants sont fictifs.** Les descriptions de professions viennent des fichiers officiels SIPeC 2022 du gouvernement du Canada (dossier `Data/`).
+- Interface en français, avec Streamlit.
+
+## Règles de l'utilisateur (à respecter en tout temps)
+
+1. **L'utilisateur est débutant.** Explique en mots simples, **une étape à la fois**, en français.
+2. **Ne jamais ouvrir, lire, afficher ou modifier le fichier `.env`.** L'utilisateur seul y mettra sa clé secrète.
+3. **Le dossier `assets/` ne va jamais dans Git.** Il contient des fichiers de marque HEC réservés à la communauté HEC : logos et photos. Ne jamais modifier ni supprimer les originaux. Les versions allégées vont dans `assets/optimise/`.
+4. **Aucune connexion externe sans l'accord de l'utilisateur.** Le modèle BGE-M3 est déjà téléchargé et `recherche.py` force le mode hors ligne.
+5. **Ne jamais modifier les fichiers du dossier `Data/`**, les fichiers officiels SIPeC.
+6. **Aucune capture d'écran automatique.** Pas de Chrome sans fenêtre ni de pilotage de navigateur : ces essais faisaient planter Python sur le Mac de l'utilisateur, qui vérifie lui-même le rendu dans son navigateur.
+7. Faire des commits seulement quand l'utilisateur le demande. Ne rien envoyer sur GitHub sans son accord.
+
+## Architecture
+
+| Fichier ou dossier | Rôle |
+|---|---|
+| `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Construit les « morceaux » du profil, choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
+| `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
+| `recherche.py` | La recherche par le sens avec BGE-M3 : `preparer_index()`, `rechercher()`, `rechercher_profil()` (fusion RRF), `analyser_profil()` et `candidates()`. Contient la constante `SEUIL_DEMARQUAGE`. |
+| `scripts/creer_professions.py` | Crée `data_prototype/professions.csv` à partir de `Data/`. Les titres et les domaines y sont écrits à la main. |
+| `data_prototype/` | `professions.csv` (dans Git). `vecteurs.npy` et `codes_index.json` sont **hors de Git** : ils sont recalculés automatiquement si besoin. |
+| `assets_libres/fonts/` | Polices libres Outfit (variable) et Arvo Bold, avec leurs licences OFL. Elles sont dans Git. |
+| `assets/` | Fichiers de marque HEC, **hors de Git**. |
+| `notes_prototype.md` | Journal des tests, des diagnostics et des décisions. Contient la section « Pour la prochaine séance ». |
+| `.streamlit/config.toml` | Thème (couleurs, angles droits), statistiques Streamlit désactivées, bouton « Deploy » masqué. |
+| `Data/` | Fichiers officiels SIPeC 2022. **Ne jamais les modifier.** |
+
+## Décisions prises
+
+- **118 professions** choisies à la main, avec des **domaines maison** qui ne sont pas officiels : Finance, Comptabilité, Marketing et ventes, Ressources humaines, Gestion et management, Opérations et logistique, Technologies de l'information, Affaires internationales, Entrepreneuriat, Culture, Éducation, Santé et services sociaux, Environnement, Communications, Design, Sports et loisirs.
+- **Familles de domaines** :
+  - Finance et comptabilité ;
+  - Marketing et communications ;
+  - Gestion et organisation ;
+  - Technologies ;
+  - International ;
+  - Création et culture ;
+  - Société (Éducation, Santé et services sociaux, Environnement, Sports et loisirs).
+- **Morceaux du profil** : chaque phrase des intérêts et des expériences, plus un morceau pour les compétences, qui compte seulement dans la fusion. Le programme, l'année, la spécialisation et « ce que tu ne veux pas » ne sont pas utilisés.
+- **Ordre fixe des 5 pistes, avec étiquettes** :
+  - avec une spécialisation : 2 « Proche de ce que tu as écrit », 2 « Dans ta spécialisation » (cherchées parmi toutes les professions), 1 « Piste moins évidente » ;
+  - avec « Je ne sais pas encore » : 4 « Proche » et 1 « Piste moins évidente ».
+  - La piste moins évidente vient d'une famille **absente des 4 autres** et différente de celle de la spécialisation.
+- **Seuil provisoire `SEUIL_DEMARQUAGE = 2.5`**, fixé à partir de 11 exemples après un test raté. **Il doit être vérifié sur les 30 profils d'évaluation.**
+- **Thème inspiré de HEC Montréal (non officiel)** :
+  - fond bleu poudre #92c1e9 ;
+  - bleu principal #002855, bleu vif #0072ce ;
+  - cartes blanches à **angles droits** ;
+  - boutons, étiquettes et points du parcours en pilule ;
+  - polices Outfit (texte) et Arvo Bold (grands titres) ;
+  - **logo blanc seulement, sur fond bleu foncé** ;
+  - contraste de texte d'au moins 4,5 partout.
+
+## Relancer l'application
+
+Dans le terminal, dans le dossier du projet :
+
+```
+source .venv/bin/activate
+streamlit run app.py
+```
+
+Pour recréer les données : `python scripts/creer_professions.py`, puis `python recherche.py` pour recalculer l'index.
+
+## Prochaine étape
+
+1. **L'utilisateur crée sa clé OpenRouter et la met lui-même dans `.env`.** Ne jamais lire ni toucher ce fichier.
+2. **Brancher le modèle de langage Mistral Small 3.2**, par OpenRouter, pour les tâches de la section « Pour la prochaine séance » de `notes_prototype.md` :
+   - découper le profil en morceaux qui combinent les idées ;
+   - choisir et expliquer la piste moins évidente ;
+   - choisir les appellations les plus parlantes ;
+   - reformuler les énoncés peu lisibles ;
+   - écarter les professions « Dans ta spécialisation » qui correspondent mal.
+
+   C'est une connexion externe : demander l'accord de l'utilisateur avant le premier appel et expliquer ce qui sera envoyé.
