@@ -51,3 +51,35 @@ Point à surveiller : la meilleure profession d'une famille absente peut corresp
 ### ⚠️ Mise en garde
 
 Les ajouts de professions et le seuil de démarquage ont été décidés **après avoir vu un test raté**. Ils risquent donc d'être trop bien ajustés à ce profil précis. **Ils devront être vérifiés sur les 30 profils d'évaluation** avant d'être considérés comme valables.
+
+## Pour la prochaine séance
+
+### Rôle prévu du modèle de langage
+
+1. **Découper le profil en morceaux qui combinent les idées**, au lieu de couper phrase par phrase. Par exemple, « vente et technologie » doit former un seul morceau, pour que la recherche trouve les métiers qui se trouvent au croisement des deux.
+2. **Choisir la piste moins évidente parmi les familles absentes, en expliquant son lien avec le profil.** Aujourd'hui, la règle prend la meilleure profession des familles qui restent, même si elle correspond faiblement au profil.
+3. **Choisir les appellations d'emploi les plus parlantes** pour l'étudiant, au lieu des 3 premières de la liste.
+4. **Reformuler les énoncés peu lisibles**, tout en gardant l'énoncé officiel accessible.
+5. **Écarter les professions « Dans ta spécialisation » qui correspondent mal au profil.** Par exemple, « Agent et courtier d'assurance » pour un profil sportif.
+
+### Tests manuels de l'utilisateur
+
+**Test 1 : sport, coach de soccer et animateur de camp de jour (spécialisation Marketing)**
+
+- Avant la correction, la piste moins évidente était « Cadre supérieur, santé, enseignement et services sociaux ». Elle venait de la famille Société, comme les deux premières professions.
+- Après la correction, le profil a été reproduit avec un texte reformulé :
+
+  | # | Étiquette | Profession | Famille |
+  |---|---|---|---|
+  | 1 | Proche de ce que tu as écrit | Directeur de programmes de sports et de loisirs | Société |
+  | 2 | Proche de ce que tu as écrit | Directeur des services sociaux et communautaires | Société |
+  | 3 | Dans ta spécialisation | Professionnel en publicité, marketing et relations publiques | Marketing et communications |
+  | 4 | Dans ta spécialisation | Superviseur du service à la clientèle (sauf finance) | Marketing et communications |
+  | 5 | Piste moins évidente | Cadre supérieur, commerce et services à la clientèle | Gestion et organisation |
+
+- Ce qui manquait : une piste moins évidente qui vienne vraiment d'une autre famille. C'est corrigé.
+
+**Test 2 : vendeur chez Best Buy (spécialisation Technologies de l'information)**
+
+- Résultats affichés : *à compléter, ils n'ont pas été notés*.
+- Ce qui manquait : **Spécialiste des ventes techniques de commerce de gros** (62100.00) et **Spécialiste des systèmes commerciaux** (21221.00). Ces deux professions sont déjà dans la liste. Le problème vient donc de la recherche, qui ne fait pas le lien entre la vente et la technologie (voir le point 1 ci-dessus), et non des données.
