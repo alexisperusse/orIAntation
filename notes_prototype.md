@@ -81,5 +81,17 @@ Les ajouts de professions et le seuil de démarquage ont été décidés **aprè
 
 **Test 2 : vendeur chez Best Buy (spécialisation Technologies de l'information)**
 
-- Résultats affichés : *à compléter, ils n'ont pas été notés*.
+- Résultats affichés, **avant la correction** de la piste moins évidente :
+
+  | # | Étiquette | Profession | Domaine | Liée à |
+  |---|---|---|---|---|
+  | 1 | Proche de ce que tu as écrit | Agent de transfert de technologie | Entrepreneuriat | « J'aime la technologie découvrir de nouvelles choses et partager mes connaissances » |
+  | 2 | Proche de ce que tu as écrit | Superviseur des ventes de commerce de détail | Marketing et ventes | « J'ai déjà été vendeur chez Best Buy » |
+  | 3 | Dans ta spécialisation | Agent de soutien aux utilisateurs | Technologies de l'information | |
+  | 4 | Dans ta spécialisation | Développeur et programmeur de systèmes informatiques | Technologies de l'information | |
+  | 5 | Piste moins évidente | Cadre supérieur, commerce et services à la clientèle | Entrepreneuriat | |
+
+- La piste moins évidente venait de la même famille (Gestion et organisation) que la 1re profession. C'est le même bogue que dans le test 1, corrigé depuis.
+- **Évaluation de l'utilisateur : 3 ou 4 pistes pertinentes sur 5.**
 - Ce qui manquait : **Spécialiste des ventes techniques de commerce de gros** (62100.00) et **Spécialiste des systèmes commerciaux** (21221.00). Ces deux professions sont déjà dans la liste. Le problème vient donc de la recherche, qui ne fait pas le lien entre la vente et la technologie (voir le point 1 ci-dessus), et non des données.
+- **Énoncé à reformuler** : celui du Superviseur des ventes de commerce de détail (62010.00) contient des codes du gouvernement entre parenthèses, par exemple « (64.100) Vendeurs/vendeuses et décorateurs-étalagistes… » et « (65.102) Garnisseurs/garnisseuses de tablettes… ». Ces codes ne sont pas parlants pour un étudiant (voir le point 4 ci-dessus).
