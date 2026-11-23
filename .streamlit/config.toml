@@ -1,0 +1,3 @@
+# Désactive l'envoi de statistiques d'utilisation à Streamlit (règle : aucun service externe).
+[browser]
+gatherUsageStats = false
