@@ -1,3 +1,15 @@
 # Désactive l'envoi de statistiques d'utilisation à Streamlit (règle : aucun service externe).
 [browser]
 gatherUsageStats = false
+
+# Thème inspiré des couleurs du guide de marque de HEC Montréal (projet de cours, non officiel).
+# Aucun logo, aucune police Visby, aucun fichier de marque dans le projet.
+[theme]
+base = "light"
+primaryColor = "#0072ce"            # bleu vif : boutons principaux, barre de progression
+textColor = "#161616"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f4f7"
+# Streamlit 1.67 n'accepte pas directement « Arial » ici (seulement sans-serif, une police
+# déclarée avec son fichier, ou un lien en ligne). Arial est donc imposée par CSS dans app.py.
+font = "sans-serif"
