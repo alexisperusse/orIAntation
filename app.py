@@ -6,9 +6,10 @@ import re
 
 import streamlit as st
 
+import interface
 import recherche
 
-st.set_page_config(page_title="Explorateur de carrières", page_icon="🎓")
+st.set_page_config(page_title="orIAtation", page_icon="🧭")
 
 NOMBRE_ECRANS_FORMULAIRE = 6
 
@@ -101,98 +102,21 @@ FAMILLES = {
 NOMBRE_CANDIDATES = 20
 NOMBRE_APPELLATIONS = 3
 
-# Étiquettes affichées sur chaque profession : (texte, couleur de fond).
-# Le texte est toujours #002855 (contrastes : 7,7 / 9,5 / 12,4, tous au-dessus de 4,5).
-PROCHE = ("Proche de ce que tu as écrit", "#92c1e9")
-SPECIALISATION = ("Dans ta spécialisation", "#8fe2b0")
-PISTE = ("Piste moins évidente", "#f2f0a1")
+# Étiquettes affichées sur chaque profession : (texte, style de pilule dans interface.py).
+# Texte toujours #002855 : sur blanc avec contour #0072ce, sur #8fe2b0, sur #f2f0a1.
+PROCHE = ("Proche de ce que tu as écrit", "proche")
+SPECIALISATION = ("Dans ta spécialisation", "specialisation")
+PISTE = ("Piste moins évidente", "piste")
 
-# --- Apparence inspirée du guide de marque de HEC Montréal (non officiel) -------------
-# Aucun logo, aucune police Visby, aucun fichier de marque. Police : Arial.
-# Couleurs : bleu principal #002855, bleu vif #0072ce, fond blanc, texte #161616.
-# Contrastes vérifiés (norme WCAG) : tout texte à 4,5 ou plus.
-STYLE = """
-<style>
-/* Police Arial partout, sauf les icônes de Streamlit et le code */
-.stApp *:not([data-testid="stIconMaterial"]):not(code):not(pre) {
-    font-family: Arial, sans-serif !important;
-}
-.stApp h1, .stApp h2, .stApp h3 { color: #002855; }
+ACCROCHE = (
+    "Tes intérêts, tes expériences et tes forces ont quelque chose à dire. "
+    "Prends quelques minutes pour explorer des métiers qui te ressemblent."
+)
 
-/* En-tête : bande bleu foncé, texte blanc (contraste 14,6), fine ligne bleu vif dessous */
-.oria-entete {
-    background: #002855;
-    color: #ffffff;
-    padding: 1rem 1.25rem;
-    border-bottom: 4px solid #0072ce;
-    margin-bottom: 1.5rem;
-}
-.oria-entete .oria-nom { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
-.oria-entete .oria-phrase { font-size: 1rem; margin-top: 0.2rem; }
 
-/* Boutons principaux : fond bleu vif, texte blanc (contraste 4,9) */
-[data-testid="stBaseButton-primary"] {
-    background-color: #0072ce;
-    border: 1px solid #0072ce;
-    color: #ffffff;
-}
-[data-testid="stBaseButton-primary"]:hover {
-    background-color: #002855;
-    border-color: #002855;
-    color: #ffffff;
-}
-/* Boutons secondaires (Précédent, Recommencer...) : contour et texte bleu foncé */
-[data-testid="stBaseButton-secondary"] {
-    background-color: #ffffff;
-    border: 1px solid #002855;
-    color: #002855;
-}
-[data-testid="stBaseButton-secondary"]:hover {
-    background-color: #f2f4f7;
-    border-color: #002855;
-    color: #002855;
-}
-
-/* Barre de progression en bleu vif */
-[data-testid="stProgress"] div[role="progressbar"] > div > div { background-color: #0072ce; }
-
-/* Petits textes : gris foncé #4b5563 (contraste 7,6) au lieu du gris pâle par défaut */
-[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: #4b5563; }
-
-/* Étiquettes des résultats : texte bleu foncé sur fond pâle */
-.oria-etiquette {
-    display: inline-block;
-    color: #002855;
-    font-weight: 700;
-    font-size: 0.85rem;
-    padding: 0.15rem 0.6rem;
-    border-radius: 0.8rem;
-}
-
-/* Pied de page discret */
-.oria-pied {
-    margin-top: 2.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid #d0d5dd;
-    color: #4b5563;
-    font-size: 0.8rem;
-}
-</style>
-"""
-
-EN_TETE = """
-<div class="oria-entete">
-    <div class="oria-nom">orIAtation</div>
-    <div class="oria-phrase">Explore des pistes de carrière</div>
-</div>
-"""
-
-PIED_DE_PAGE = """
-<div class="oria-pied">
-    Prototype conçu pour le Service de gestion de carrière de HEC Montréal.
-    Projet de cours, non officiel.
-</div>
-"""
+def html(contenu):
+    """Affiche du HTML fixe (jamais un texte tapé par l'étudiant)."""
+    st.markdown(contenu, unsafe_allow_html=True)
 
 # "ecran" retient où l'utilisateur se trouve :
 # 0 = consentement, 1 à 6 = formulaire, 7 = résultats.
@@ -213,7 +137,7 @@ def aller_a(numero):
 def boutons_navigation(numero, suivant_permis=True):
     colonne_gauche, colonne_droite = st.columns(2)
     with colonne_gauche:
-        st.button("Précédent", on_click=aller_a, args=(numero - 1,))
+        st.button("Précédent", on_click=aller_a, args=(numero - 1,), key="bouton_precedent")
     with colonne_droite:
         st.button(
             "Suivant",
@@ -221,17 +145,21 @@ def boutons_navigation(numero, suivant_permis=True):
             args=(numero + 1,),
             disabled=not suivant_permis,
             type="primary",
+            key="bouton_suivant",
         )
 
 
 def afficher_consentement():
-    st.title("Bienvenue dans l'explorateur de carrières")
-    st.write(
-        "Ce prototype a été créé pour un cours à HEC Montréal. "
-        "Toutes les données sont fictives et rien n'est sauvegardé."
-    )
-    accepte = st.checkbox("J'ai lu ces informations et j'accepte de continuer.")
-    st.button("Commencer", on_click=aller_a, args=(1,), disabled=not accepte, type="primary")
+    html(interface.banniere_accueil(ACCROCHE))
+    with st.container(key="carte_consentement"):
+        st.subheader("Avant de commencer", anchor=False)
+        st.markdown(
+            "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
+            "- Tes réponses restent seulement dans cette session : rien n'est sauvegardé.\n"
+            "- Les professions proposées sont des pistes à explorer, pas des verdicts."
+        )
+        accepte = st.checkbox("J'ai lu ces informations et j'accepte de continuer.")
+        st.button("Commencer", on_click=aller_a, args=(1,), disabled=not accepte, type="primary")
 
 
 def ecran_parcours():
@@ -326,10 +254,12 @@ CONTENU_ECRANS = {
 
 
 def afficher_ecran_formulaire(numero):
-    st.progress(numero / NOMBRE_ECRANS_FORMULAIRE, text=f"Étape {numero} sur {NOMBRE_ECRANS_FORMULAIRE}")
-    st.title(TITRES_ECRANS[numero])
-    suivant_permis = CONTENU_ECRANS[numero]()
-    boutons_navigation(numero, suivant_permis)
+    html(interface.en_tete_compact())
+    with st.container(key=f"carte_ecran_{numero}"):
+        html(interface.parcours(numero, TITRES_ECRANS[numero]))
+        st.title(TITRES_ECRANS[numero], anchor=False)
+        suivant_permis = CONTENU_ECRANS[numero]()
+        boutons_navigation(numero, suivant_permis)
 
 
 def decouper_en_phrases(texte):
@@ -424,14 +354,11 @@ def choisir_resultats(analyse, domaine_specialisation):
     return choisies
 
 
-def afficher_profession(profession, etiquette, specialisation):
-    texte, fond = etiquette  # textes et couleurs fixes, jamais un texte de l'étudiant
-    with st.container(border=True):
-        st.markdown(
-            f'<span class="oria-etiquette" style="background-color: {fond};">{texte}</span>',
-            unsafe_allow_html=True,
-        )
-        st.subheader(profession["titre"])
+def afficher_profession(position, profession, etiquette, specialisation):
+    texte, style_pilule = etiquette  # textes et styles fixes, jamais un texte de l'étudiant
+    with st.container(key=f"carte_resultat_{position}"):
+        html(interface.pilule(style_pilule, texte))
+        st.subheader(profession["titre"], anchor=False)
         st.caption(f"Domaine : {profession['domaine']}")
         st.write(profession["enonce"])
         appellations = profession["appellations"][:NOMBRE_APPELLATIONS]
@@ -443,16 +370,18 @@ def afficher_profession(profession, etiquette, specialisation):
 
 
 def afficher_resultats():
-    st.title("Tes pistes de carrière")
+    html(interface.en_tete_compact())
+    st.title("Tes pistes de carrière", anchor=False)
     morceaux, morceau_competences = construire_morceaux()
     morceaux_fusion = (morceau_competences,) if morceau_competences else ()
 
     if not morceaux and not morceaux_fusion:
-        st.warning(
-            "Ton profil est vide pour l'instant : écris quelques mots sur tes intérêts "
-            "ou tes expériences, ou coche des compétences, pour recevoir des pistes."
-        )
-        st.button("Retourner à « Tes intérêts »", on_click=aller_a, args=(2,), type="primary")
+        with st.container(key="carte_profil_vide"):
+            st.warning(
+                "Ton profil est vide pour l'instant : écris quelques mots sur tes intérêts "
+                "ou tes expériences, ou coche des compétences, pour recevoir des pistes."
+            )
+            st.button("Retourner à « Tes intérêts »", on_click=aller_a, args=(2,), type="primary")
     else:
         charger_modele()
         with st.spinner("Recherche des professions qui te ressemblent..."):
@@ -461,26 +390,27 @@ def afficher_resultats():
         domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
 
         st.write(
-            "Voici 5 professions à explorer, à partir de ce que tu as écrit. "
-            "Ce sont des pistes, pas des verdicts."
+            "Voici 5 métiers à explorer, choisis à partir de ce que tu as écrit. "
+            "Ce sont des pistes, pas des verdicts : prends le temps de lire chacune."
         )
-        for profession, etiquette in choisir_resultats(analyse, domaine):
-            afficher_profession(profession, etiquette, specialisation)
-        st.caption(
-            "Descriptions et appellations : SIPeC 2022, gouvernement du Canada. "
-            "Les titres au singulier et les domaines sont un classement propre à ce prototype."
+        for position, (profession, etiquette) in enumerate(choisir_resultats(analyse, domaine), 1):
+            afficher_profession(position, profession, etiquette, specialisation)
+        html(
+            '<p class="oria-source">Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '
+            "Les titres au singulier et les domaines sont un classement propre à ce prototype.</p>"
         )
 
     colonne_gauche, colonne_droite = st.columns(2)
     with colonne_gauche:
-        st.button("Précédent", on_click=aller_a, args=(NOMBRE_ECRANS_FORMULAIRE,))
+        st.button("Précédent", on_click=aller_a, args=(NOMBRE_ECRANS_FORMULAIRE,), key="bouton_precedent")
     with colonne_droite:
-        st.button("Recommencer", on_click=aller_a, args=(0,))
+        st.button("Recommencer", on_click=aller_a, args=(0,), key="bouton_suivant_recommencer")
+
+    html(interface.banniere_fin())
 
 
-# Style, en-tête et pied de page : des textes fixes, sans aucune donnée de l'étudiant.
-st.markdown(STYLE, unsafe_allow_html=True)
-st.markdown(EN_TETE, unsafe_allow_html=True)
+# Style et pied de page : du HTML fixe, sans aucune donnée de l'étudiant.
+html(interface.style())
 
 ecran = st.session_state.ecran
 if ecran == 0:
@@ -490,4 +420,4 @@ elif ecran <= NOMBRE_ECRANS_FORMULAIRE:
 else:
     afficher_resultats()
 
-st.markdown(PIED_DE_PAGE, unsafe_allow_html=True)
+html(interface.pied_de_page())

@@ -1,0 +1,347 @@
+"""Apparence de l'application orIAtation, inspirée du guide de marque de HEC Montréal.
+
+Projet de cours, non officiel.
+
+Fichiers utilisés :
+- assets/ (EXCLU DE GIT, réservé à la communauté HEC) : logo blanc et photos allégées
+  dans assets/optimise/. Ces fichiers sont facultatifs : sans logo, on affiche le
+  texte « orIAtation » ; sans photo, un aplat bleu #002855.
+- assets_libres/fonts/ (dans Git) : polices libres Outfit et Arvo (licence OFL).
+  Elles sont intégrées directement dans la page : aucun appel à Google Fonts.
+
+Règles du logo respectées : logo BLANC seulement, toujours sur fond bleu foncé #002855,
+jamais déformé (largeur automatique), recoloré, tourné ou ombré, toujours entouré d'espace.
+
+Contrastes vérifiés (norme WCAG, minimum 4,5 pour le texte) :
+- blanc sur #002855 : 14,6 ; blanc sur #0072ce : 4,9 ;
+- blanc sur photo + voile #002855 à 72 % (pire cas, pixel blanc) : 5,9 ;
+- #161616 sur bleu poudre #92c1e9 : 9,5 ; #002855 sur bleu poudre : 7,7 ;
+- #002855 sur les pilules (#ffffff, #8fe2b0, #f2f0a1) : 14,6 / 9,5 / 12,4 ;
+- gris #4b5563 sur blanc : 7,6 (jamais sur le bleu poudre, où il tomberait à 4,0).
+"""
+
+import base64
+import os
+from functools import lru_cache
+from pathlib import Path
+
+DOSSIER_PROJET = Path(__file__).resolve().parent
+# La variable ORIATATION_ASSETS permet de tester l'application sans les fichiers de marque.
+DOSSIER_ASSETS = Path(os.environ.get("ORIATATION_ASSETS", DOSSIER_PROJET / "assets"))
+DOSSIER_POLICES = DOSSIER_PROJET / "assets_libres" / "fonts"
+
+LOGO_BLANC = DOSSIER_ASSETS / "logo_hec_montreal_blanc_web.png"
+PHOTO_ACCUEIL = DOSSIER_ASSETS / "optimise" / "banniere_accueil.jpg"
+PHOTO_FIN = DOSSIER_ASSETS / "optimise" / "images.jpg"
+
+TEXTE_ALT_LOGO = "HEC Montréal"
+TEXTE_ALT_ACCUEIL = "Façade vitrée de l'édifice Hélène-Desmarais de HEC Montréal, au crépuscule"
+TEXTE_ALT_FIN = "Édifice principal de HEC Montréal entouré d'arbres aux couleurs de l'automne"
+
+# Noms courts des six étapes, pour le parcours en ligne.
+ETAPES = ["Parcours", "Intérêts", "Expériences", "Compétences", "Préférences", "À éviter"]
+
+
+@lru_cache(maxsize=None)
+def _data_uri(chemin, type_mime):
+    """Renvoie le fichier sous forme « data: » (intégré à la page), ou None s'il est absent."""
+    try:
+        contenu = Path(chemin).read_bytes()
+    except OSError:
+        return None
+    return f"data:{type_mime};base64,{base64.b64encode(contenu).decode('ascii')}"
+
+
+def _logo(hauteur_px, classe=""):
+    """Balise du logo blanc, ou None si le fichier est absent."""
+    uri = _data_uri(LOGO_BLANC, "image/png")
+    if uri is None:
+        return None
+    return (
+        f'<img src="{uri}" alt="{TEXTE_ALT_LOGO}" class="oria-logo {classe}" '
+        f'style="height:{hauteur_px}px;width:auto;">'
+    )
+
+
+def _photo(chemin, texte_alt):
+    uri = _data_uri(chemin, "image/jpeg")
+    if uri is None:
+        return ""  # pas de photo : l'aplat bleu du bandeau reste visible
+    return f'<img src="{uri}" alt="{texte_alt}" class="oria-photo">'
+
+
+def _polices():
+    """Règles @font-face avec les polices intégrées à la page (aucun appel externe)."""
+    regles = []
+    outfit = _data_uri(DOSSIER_POLICES / "outfit" / "Outfit[wght].ttf", "font/ttf")
+    if outfit:
+        # Police « variable » : un seul fichier pour toutes les graisses (400 Regular, 600 SemiBold...).
+        regles.append(
+            '@font-face { font-family: "Outfit"; src: url("' + outfit + '") format("truetype");'
+            " font-weight: 100 900; font-style: normal; font-display: swap; }"
+        )
+    arvo = _data_uri(DOSSIER_POLICES / "arvo" / "Arvo-Bold.ttf", "font/ttf")
+    if arvo:
+        regles.append(
+            '@font-face { font-family: "Arvo"; src: url("' + arvo + '") format("truetype");'
+            " font-weight: 700; font-style: normal; font-display: swap; }"
+        )
+    return "\n".join(regles)
+
+
+CSS = """
+/* ---------- Fond, largeur, polices ---------- */
+.stApp { background: #92c1e9; }
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] {
+    max-width: 880px;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+}
+.stApp *:not([data-testid="stIconMaterial"]):not(code):not(pre) {
+    font-family: "Outfit", Arial, sans-serif !important;
+}
+.stApp { color: #161616; font-size: 1.05rem; }
+#root h1, #root h1 *, #root .oria-titre {
+    font-family: "Arvo", Arial, sans-serif !important;
+    font-weight: 700;
+    color: #002855;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+#root h1 { font-size: 2.3rem; padding-top: 0.25rem; }
+.stApp h2, .stApp h3 { color: #002855; font-weight: 600; }
+.stApp label p { font-weight: 600; color: #161616; }
+
+/* ---------- Cartes blanches ---------- */
+.stApp [class*="st-key-carte"] {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2.25rem 2.5rem;
+    box-shadow: 0 1px 2px rgba(0, 40, 85, 0.06), 0 10px 30px rgba(0, 40, 85, 0.10);
+    margin-bottom: 1.25rem;
+}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: #4b5563; }
+
+/* ---------- Bannières photo (accueil, fin des résultats) ---------- */
+.oria-banniere {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #002855;            /* aplat si la photo est absente */
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+}
+.oria-banniere .oria-photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+}
+.oria-banniere .oria-voile { position: absolute; inset: 0; background: rgba(0, 40, 85, 0.72); }
+.oria-banniere-fin .oria-voile { background: rgba(0, 40, 85, 0.80); }
+.oria-banniere .oria-contenu { position: relative; }
+.oria-banniere-accueil .oria-contenu { padding: 3rem 3rem 3.25rem; min-height: 320px;
+    display: flex; flex-direction: column; justify-content: flex-end; }
+.oria-banniere .oria-logo { display: block; align-self: flex-start; margin: 0; }
+.oria-banniere-accueil .oria-logo { margin-bottom: auto; }
+/* « #root » : plus fort que la règle générale des titres bleus, pour garder ce titre BLANC */
+#root .oria-banniere .oria-titre {
+    color: #ffffff; font-size: 3.6rem; margin: 2.75rem 0 0.75rem; padding: 0;
+}
+.oria-banniere .oria-accroche {
+    font-size: 1.25rem; line-height: 1.55; max-width: 34rem; margin: 0; color: #ffffff;
+}
+.oria-banniere-fin .oria-contenu {
+    padding: 2rem 2.5rem; display: flex; align-items: center; gap: 2rem;
+    justify-content: space-between; flex-wrap: wrap;
+}
+.oria-banniere-fin .oria-surtitre {
+    text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem;
+    font-weight: 600; margin: 0 0 0.35rem;
+}
+.oria-banniere-fin .oria-phrase { font-size: 1.3rem; font-weight: 600; margin: 0; max-width: 30rem; }
+
+/* ---------- En-tête compact (écrans 1 à 6 et résultats) ---------- */
+.oria-entete {
+    display: flex; align-items: center; gap: 1.1rem;
+    background: #002855; color: #ffffff;
+    border-radius: 16px; padding: 0.95rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.oria-entete .oria-separateur { width: 1px; align-self: stretch; background: rgba(255, 255, 255, 0.35); }
+.oria-nom { font-weight: 600; font-size: 1.2rem; letter-spacing: 0.01em; color: #ffffff; }
+
+/* ---------- Parcours en ligne (inspiré de « la ligne » du guide de marque) ---------- */
+.oria-parcours { margin: -0.5rem 0 1.75rem; }
+.oria-parcours-texte { color: #4b5563; font-size: 0.95rem; margin: 0 0 0.9rem; }
+.oria-parcours-texte strong { color: #002855; }
+.oria-parcours ol { list-style: none; display: flex; margin: 0; padding: 0; }
+.oria-parcours li {
+    flex: 1; position: relative; text-align: center;
+    margin: 0; padding: 0; font-size: 0.8rem; color: #4b5563;
+}
+.oria-parcours li:not(:first-child)::before {         /* segment qui relie à l'étape précédente */
+    content: ""; position: absolute; top: 8px; right: 50%;
+    width: 100%; height: 3px; background: #d0d5dd; z-index: 0;
+}
+.oria-parcours li.fait::before, .oria-parcours li.courant::before { background: #0072ce; }
+.oria-parcours .oria-point {
+    position: relative; z-index: 1; display: block;
+    width: 19px; height: 19px; margin: 0 auto 0.45rem;
+    border-radius: 50%; background: #ffffff; border: 2px solid #9aa4b2; box-sizing: border-box;
+}
+.oria-parcours li.fait .oria-point { background: #0072ce; border-color: #0072ce; }
+.oria-parcours li.courant .oria-point {
+    border: 5px solid #0072ce; box-shadow: 0 0 0 4px rgba(0, 114, 206, 0.18);
+}
+.oria-parcours li.courant .oria-etape-nom { color: #002855; font-weight: 600; }
+
+/* ---------- Boutons en pilule ---------- */
+.stApp [data-testid="stBaseButton-primary"],
+.stApp [data-testid="stBaseButton-secondary"] {
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+    min-height: 2.9rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.stApp [data-testid="stBaseButton-primary"] * ,
+.stApp [data-testid="stBaseButton-secondary"] * { color: inherit; font-weight: 600; }
+.stApp [data-testid="stBaseButton-primary"] {
+    background: #0072ce; border: 2px solid #0072ce; color: #ffffff;
+}
+.stApp [data-testid="stBaseButton-primary"]:hover {
+    background: #002855; border-color: #002855; color: #ffffff;
+}
+.stApp [data-testid="stBaseButton-primary"]:disabled {
+    background: #e4e8ee; border-color: #e4e8ee; color: #4b5563; cursor: not-allowed;
+}
+.stApp [data-testid="stBaseButton-secondary"] {
+    background: #ffffff; border: 2px solid #002855; color: #002855;
+}
+.stApp [data-testid="stBaseButton-secondary"]:hover {
+    background: #e8f1fa; border-color: #002855; color: #002855;
+}
+/* Focus clavier bien visible */
+.stApp button:focus-visible {
+    outline: 3px solid #002855 !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffffff;
+}
+.stApp [class*="st-key-bouton_suivant"],
+.stApp [class*="st-key-bouton_suivant"] .stButton { display: flex; justify-content: flex-end; }
+
+/* ---------- Étiquettes en pilule des résultats ---------- */
+.oria-pilule {
+    display: inline-block; color: #002855; font-weight: 600; font-size: 0.85rem;
+    padding: 0.25rem 0.85rem; border-radius: 999px; border: 1.5px solid transparent;
+}
+.oria-pilule-proche { background: #ffffff; border-color: #0072ce; }
+.oria-pilule-specialisation { background: #8fe2b0; }
+.oria-pilule-piste { background: #f2f0a1; }
+.oria-source { color: #002855; font-size: 0.9rem; margin: 0.25rem 0 1.5rem; }
+
+/* ---------- Pied de page ---------- */
+.oria-pied {
+    background: #002855; color: #ffffff;
+    border-radius: 16px; padding: 1.6rem 2rem;
+    margin-top: 2.5rem;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem;
+}
+.oria-pied p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #ffffff; }
+.oria-pied .oria-logo { margin-left: -8px; }  /* compense la marge transparente du fichier du logo */
+
+/* ---------- Écrans étroits (téléphone) ---------- */
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] { padding-left: 0.9rem; padding-right: 0.9rem; }
+    .stApp [class*="st-key-carte"] { padding: 1.4rem 1.25rem; border-radius: 14px; }
+    #root h1 { font-size: 1.85rem; }
+    .oria-banniere-accueil .oria-contenu { padding: 1.75rem 1.5rem 2rem; min-height: 260px; }
+    .oria-banniere-accueil .oria-titre { font-size: 2.4rem; margin-top: 1.75rem; }
+    .oria-banniere .oria-accroche { font-size: 1.08rem; }
+    .oria-banniere-fin .oria-contenu { padding: 1.5rem; }
+    .oria-parcours li .oria-etape-nom { display: none; }          /* on garde seulement les points */
+    .oria-parcours li.courant .oria-etape-nom { display: none; }  /* le nom est dans la phrase au-dessus */
+    .oria-pied { padding: 1.3rem 1.25rem; }
+}
+"""
+
+
+def style():
+    """Bloc <style> complet (polices intégrées + CSS)."""
+    return "<style>\n" + _polices() + "\n" + CSS + "\n</style>"
+
+
+def banniere_accueil(accroche):
+    logo = _logo(36) or ""
+    return (
+        '<section class="oria-banniere oria-banniere-accueil">'
+        + _photo(PHOTO_ACCUEIL, TEXTE_ALT_ACCUEIL)
+        + '<div class="oria-voile"></div>'
+        '<div class="oria-contenu">'
+        + logo
+        + '<h1 class="oria-titre">orIAtation</h1>'
+        f'<p class="oria-accroche">{accroche}</p>'
+        "</div></section>"
+    )
+
+
+def en_tete_compact():
+    logo = _logo(26)
+    if logo:
+        interieur = logo + '<span class="oria-separateur" aria-hidden="true"></span>'
+    else:
+        interieur = ""
+    return f'<div class="oria-entete">{interieur}<span class="oria-nom">orIAtation</span></div>'
+
+
+def parcours(etape_courante, titre):
+    """Parcours en ligne des six étapes ; l'étape courante est mise en évidence."""
+    points = []
+    for numero, nom in enumerate(ETAPES, 1):
+        if numero < etape_courante:
+            classe, extra = "fait", ""
+        elif numero == etape_courante:
+            classe, extra = "courant", ' aria-current="step"'
+        else:
+            classe, extra = "a-venir", ""
+        points.append(
+            f'<li class="{classe}"{extra}><span class="oria-point" aria-hidden="true"></span>'
+            f'<span class="oria-etape-nom">{nom}</span></li>'
+        )
+    return (
+        '<nav class="oria-parcours" aria-label="Progression dans le questionnaire">'
+        f'<p class="oria-parcours-texte"><strong>Étape {etape_courante} sur {len(ETAPES)}</strong>'
+        f" · {titre}</p>"
+        f'<ol>{"".join(points)}</ol></nav>'
+    )
+
+
+def banniere_fin():
+    logo = _logo(30) or '<span class="oria-nom">orIAtation</span>'
+    return (
+        '<section class="oria-banniere oria-banniere-fin">'
+        + _photo(PHOTO_FIN, TEXTE_ALT_FIN)
+        + '<div class="oria-voile"></div>'
+        '<div class="oria-contenu"><div>'
+        '<p class="oria-surtitre">Ta prochaine étape</p>'
+        '<p class="oria-phrase">En parler avec un conseiller du Service de gestion de carrière.</p>'
+        "</div>"
+        + logo
+        + "</div></section>"
+    )
+
+
+def pied_de_page():
+    logo = _logo(26) or '<span class="oria-nom">orIAtation</span>'
+    return (
+        '<footer class="oria-pied">'
+        + logo
+        + "<p>Prototype conçu pour le Service de gestion de carrière de HEC Montréal. "
+        "Projet de cours, non officiel.</p></footer>"
+    )
+
+
+def pilule(etiquette_classe, texte):
+    return f'<span class="oria-pilule oria-pilule-{etiquette_classe}">{texte}</span>'

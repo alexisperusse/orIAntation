@@ -2,6 +2,10 @@
 [browser]
 gatherUsageStats = false
 
+# Cache le bouton « Deploy » et le menu de développement de Streamlit.
+[client]
+toolbarMode = "minimal"
+
 # Thème inspiré des couleurs du guide de marque de HEC Montréal (projet de cours, non officiel).
 # Aucun logo, aucune police Visby, aucun fichier de marque dans le projet.
 [theme]
