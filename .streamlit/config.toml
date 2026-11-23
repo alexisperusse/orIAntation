@@ -17,3 +17,7 @@ secondaryBackgroundColor = "#f2f4f7"
 # Streamlit 1.67 n'accepte pas directement « Arial » ici (seulement sans-serif, une police
 # déclarée avec son fichier, ou un lien en ligne). Arial est donc imposée par CSS dans app.py.
 font = "sans-serif"
+# Angles droits pour les champs, les listes déroulantes et les encadrés (comme sur hec.ca).
+baseRadius = "none"
+# Les boutons restent en forme de pilule.
+buttonRadius = "full"

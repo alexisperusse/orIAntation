@@ -14,7 +14,7 @@ jamais déformé (largeur automatique), recoloré, tourné ou ombré, toujours e
 
 Contrastes vérifiés (norme WCAG, minimum 4,5 pour le texte) :
 - blanc sur #002855 : 14,6 ; blanc sur #0072ce : 4,9 ;
-- blanc sur photo + voile #002855 à 72 % (pire cas, pixel blanc) : 5,9 ;
+- blanc sur photo + voile #002855 à 72 % (pire cas, pixel blanc) : 6,1 ;
 - #161616 sur bleu poudre #92c1e9 : 9,5 ; #002855 sur bleu poudre : 7,7 ;
 - #002855 sur les pilules (#ffffff, #8fe2b0, #f2f0a1) : 14,6 / 9,5 / 12,4 ;
 - gris #4b5563 sur blanc : 7,6 (jamais sur le bleu poudre, où il tomberait à 4,0).
@@ -116,18 +116,29 @@ header[data-testid="stHeader"] { background: transparent; }
 /* ---------- Cartes blanches ---------- */
 .stApp [class*="st-key-carte"] {
     background: #ffffff;
-    border-radius: 16px;
+    border-radius: 0;
     padding: 2.25rem 2.5rem;
     box-shadow: 0 1px 2px rgba(0, 40, 85, 0.06), 0 10px 30px rgba(0, 40, 85, 0.10);
     margin-bottom: 1.25rem;
 }
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color: #4b5563; }
 
+/* ---------- Angles droits, comme sur hec.ca ----------
+   Zones de texte, champs et listes déroulantes (aussi réglé par baseRadius = "none"
+   dans .streamlit/config.toml ; cette règle sert de secours). Les boutons, les
+   pilules et les points du parcours gardent leur forme ronde (règles plus bas). */
+.stApp [data-baseweb="textarea"], .stApp [data-baseweb="textarea"] *,
+.stApp [data-baseweb="input"], .stApp [data-baseweb="input"] *,
+.stApp [data-baseweb="select"] > div,
+[data-baseweb="popover"] ul, [data-baseweb="popover"] > div {
+    border-radius: 0 !important;
+}
+
 /* ---------- Bannières photo (accueil, fin des résultats) ---------- */
 .oria-banniere {
     position: relative;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 0;
     background: #002855;            /* aplat si la photo est absente */
     color: #ffffff;
     margin-bottom: 1.5rem;
@@ -145,10 +156,14 @@ header[data-testid="stHeader"] { background: transparent; }
     display: flex; flex-direction: column; justify-content: flex-end; }
 .oria-banniere .oria-logo { display: block; align-self: flex-start; margin: 0; }
 .oria-banniere-accueil .oria-logo { margin-bottom: auto; }
-/* « #root » : plus fort que la règle générale des titres bleus, pour garder ce titre BLANC */
-#root .oria-banniere .oria-titre {
-    color: #ffffff; font-size: 3.6rem; margin: 2.75rem 0 0.75rem; padding: 0;
+/* Titre de la bannière en BLANC, y compris l'élément intérieur que Streamlit ajoute
+   (la règle générale « #root h1 * » le colorait en bleu). Contraste avec le voile à 72 %,
+   pire cas sur un pixel blanc de la photo : 6,1. */
+#root .oria-banniere .oria-titre,
+#root .oria-banniere .oria-titre * {
+    color: #ffffff !important;
 }
+#root .oria-banniere .oria-titre { font-size: 3.6rem; margin: 2.75rem 0 0.75rem; padding: 0; }
 .oria-banniere .oria-accroche {
     font-size: 1.25rem; line-height: 1.55; max-width: 34rem; margin: 0; color: #ffffff;
 }
@@ -166,7 +181,7 @@ header[data-testid="stHeader"] { background: transparent; }
 .oria-entete {
     display: flex; align-items: center; gap: 1.1rem;
     background: #002855; color: #ffffff;
-    border-radius: 16px; padding: 0.95rem 1.5rem;
+    border-radius: 0; padding: 0.95rem 1.5rem;
     margin-bottom: 1.5rem;
 }
 .oria-entete .oria-separateur { width: 1px; align-self: stretch; background: rgba(255, 255, 255, 0.35); }
@@ -245,7 +260,7 @@ header[data-testid="stHeader"] { background: transparent; }
 /* ---------- Pied de page ---------- */
 .oria-pied {
     background: #002855; color: #ffffff;
-    border-radius: 16px; padding: 1.6rem 2rem;
+    border-radius: 0; padding: 1.6rem 2rem;
     margin-top: 2.5rem;
     display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem;
 }
@@ -255,7 +270,7 @@ header[data-testid="stHeader"] { background: transparent; }
 /* ---------- Écrans étroits (téléphone) ---------- */
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding-left: 0.9rem; padding-right: 0.9rem; }
-    .stApp [class*="st-key-carte"] { padding: 1.4rem 1.25rem; border-radius: 14px; }
+    .stApp [class*="st-key-carte"] { padding: 1.4rem 1.25rem; border-radius: 0; }
     #root h1 { font-size: 1.85rem; }
     .oria-banniere-accueil .oria-contenu { padding: 1.75rem 1.5rem 2rem; min-height: 260px; }
     .oria-banniere-accueil .oria-titre { font-size: 2.4rem; margin-top: 1.75rem; }
