@@ -2,7 +2,11 @@
 # Aucune donnée n'est sauvegardée et aucun service externe n'est utilisé.
 # Les réponses restent seulement en mémoire pendant la session (st.session_state).
 
+import re
+
 import streamlit as st
+
+import recherche
 
 st.set_page_config(page_title="Explorateur de carrières", page_icon="🎓")
 
@@ -57,25 +61,50 @@ VALEURS = [
     "Évolution rapide de carrière",
 ]
 
-# Carrières inventées (données fictives).
-CARRIERES_FICTIVES = [
-    {
-        "titre": "Stratège en durabilité urbaine",
-        "description": "Aide des villes imaginaires à planifier des quartiers plus verts.",
-    },
-    {
-        "titre": "Analyste de données culturelles",
-        "description": "Étudie les tendances de festivals et de musées fictifs.",
-    },
-    {
-        "titre": "Conseiller en innovation sociale",
-        "description": "Accompagne des organismes inventés dans le lancement de projets communautaires.",
-    },
-    {
-        "titre": "Gestionnaire de produits pour l'éducation",
-        "description": "Conçoit des outils d'apprentissage pour une école virtuelle.",
-    },
-]
+# Lien entre la spécialisation choisie à l'écran 1 et un domaine de professions.csv.
+# (Notre classement, pas une donnée officielle.) « Je ne sais pas encore » n'a pas
+# de domaine : la règle de la piste moins évidente ne s'applique pas.
+SPECIALISATION_VERS_DOMAINE = {
+    "Je ne sais pas encore": None,
+    "Comptabilité professionnelle": "Comptabilité",
+    "Finance": "Finance",
+    "Marketing": "Marketing et ventes",
+    "Gestion des ressources humaines": "Ressources humaines",
+    "Management": "Gestion et management",
+    "Gestion des opérations et de la logistique": "Opérations et logistique",
+    "Technologies de l'information": "Technologies de l'information",
+    "Affaires internationales": "Affaires internationales",
+    "Entrepreneuriat": "Entrepreneuriat",
+}
+
+# Familles de domaines voisins (notre classement, pas une donnée officielle).
+# Une « piste moins évidente » doit venir d'une AUTRE famille.
+FAMILLES = {
+    "Finance": "Finance et comptabilité",
+    "Comptabilité": "Finance et comptabilité",
+    "Marketing et ventes": "Marketing et communications",
+    "Communications": "Marketing et communications",
+    "Gestion et management": "Gestion et organisation",
+    "Ressources humaines": "Gestion et organisation",
+    "Opérations et logistique": "Gestion et organisation",
+    "Entrepreneuriat": "Gestion et organisation",
+    "Technologies de l'information": "Technologies",
+    "Affaires internationales": "International",
+    "Culture": "Création et culture",
+    "Design": "Création et culture",
+    "Éducation": "Société",
+    "Santé et services sociaux": "Société",
+    "Environnement": "Société",
+    "Sports et loisirs": "Société",
+}
+
+NOMBRE_CANDIDATES = 20
+NOMBRE_APPELLATIONS = 3
+
+# Étiquettes affichées sur chaque profession : (texte, couleur du badge)
+PROCHE = ("Proche de ce que tu as écrit", "blue")
+SPECIALISATION = ("Dans ta spécialisation", "green")
+PISTE = ("Piste moins évidente", "orange")
 
 # "ecran" retient où l'utilisateur se trouve :
 # 0 = consentement, 1 à 6 = formulaire, 7 = résultats.
@@ -215,13 +244,136 @@ def afficher_ecran_formulaire(numero):
     boutons_navigation(numero, suivant_permis)
 
 
+def decouper_en_phrases(texte):
+    """Coupe un texte en phrases (aux points, points d'exclamation ou d'interrogation, et retours à la ligne)."""
+    morceaux = re.split(r"[.!?\n]+", texte or "")
+    return [m.strip() for m in morceaux if len(m.strip()) >= 3]
+
+
+def construire_morceaux():
+    """Construit les courts textes envoyés à la recherche.
+
+    Renvoie (morceaux, morceau_competences) :
+    - morceaux : chaque phrase des intérêts et chaque phrase des expériences
+                 (pris « à tour de rôle » dans la recherche) ;
+    - morceau_competences : un seul texte avec les compétences cochées et
+                 « autre compétence », ou None. Trop général, il compte
+                 seulement dans la fusion.
+    NON utilisés : programme, année, spécialisation et « ce que tu ne veux pas ».
+    """
+    etat = st.session_state
+    morceaux = decouper_en_phrases(etat.get("rep_interets", ""))
+    morceaux += decouper_en_phrases(etat.get("rep_experiences", ""))
+
+    competences = [c for i, c in enumerate(COMPETENCES) if etat.get(f"rep_competence_{i}")]
+    autre = (etat.get("rep_autre_competence") or "").strip()
+    if autre:
+        competences.append(autre)
+    morceau_competences = "Mes compétences : " + ", ".join(competences) if competences else None
+    return morceaux, morceau_competences
+
+
+@st.cache_resource(show_spinner="Chargement du modèle de recherche (une seule fois)...")
+def charger_modele():
+    return recherche.charger_modele()
+
+
+@st.cache_data(show_spinner=False)
+def analyser(morceaux, morceaux_fusion):
+    # Des tuples pour que Streamlit puisse mémoriser le résultat.
+    return recherche.analyser_profil(list(morceaux), list(morceaux_fusion), n=NOMBRE_CANDIDATES)
+
+
+def choisir_resultats(analyse, domaine_specialisation):
+    """Choisit les 5 professions affichées, dans un ordre fixe.
+
+    Avec une spécialisation :
+      1-2. « Proche de ce que tu as écrit » : les 2 premières candidates ;
+      3-4. « Dans ta spécialisation » : les 2 meilleures du domaine de la
+           spécialisation, cherchées parmi TOUTES les professions ;
+      5.   « Piste moins évidente » : la meilleure d'une autre famille que la
+           spécialisation, cherchée parmi TOUTES les professions.
+    Sans spécialisation (« Je ne sais pas encore ») :
+      1-4. « Proche de ce que tu as écrit » : les 4 premières candidates ;
+      5.   « Piste moins évidente » : la meilleure d'une autre famille que la
+           1re profession, cherchée parmi TOUTES les professions.
+
+    Renvoie une liste de (profession, étiquette).
+    """
+    candidates, classement = analyse["candidates"], analyse["classement"]
+    choisies = []
+    codes = set()
+
+    def ajouter(profession, etiquette):
+        choisies.append((profession, etiquette))
+        codes.add(profession["code"])
+
+    nombre_proches = 4 if domaine_specialisation is None else 2
+    for profession in candidates[:nombre_proches]:
+        ajouter(profession, PROCHE)
+
+    if domaine_specialisation is None:
+        famille_a_eviter = FAMILLES.get(choisies[0][0]["domaine"]) if choisies else None
+    else:
+        famille_a_eviter = FAMILLES.get(domaine_specialisation)
+        dans_le_domaine = [
+            p for p in classement if p["domaine"] == domaine_specialisation and p["code"] not in codes
+        ]
+        for profession in dans_le_domaine[:2]:
+            ajouter(profession, SPECIALISATION)
+
+    piste = next(
+        (p for p in classement if FAMILLES.get(p["domaine"]) != famille_a_eviter and p["code"] not in codes),
+        None,
+    )
+    if piste is not None:
+        ajouter(piste, PISTE)
+    return choisies
+
+
+def afficher_profession(profession, etiquette, specialisation):
+    texte, couleur = etiquette
+    with st.container(border=True):
+        st.badge(texte, color=couleur)
+        st.subheader(profession["titre"])
+        st.caption(f"Domaine : {profession['domaine']}")
+        st.write(profession["enonce"])
+        appellations = profession["appellations"][:NOMBRE_APPELLATIONS]
+        if appellations:
+            st.write("**Exemples d'appellations d'emploi :** " + " ; ".join(appellations))
+        st.write(f"**Liée à ce que tu as écrit :** « {profession['morceau']} »")
+        if etiquette == SPECIALISATION:
+            st.write(f"**Choisie aussi pour ta spécialisation :** {specialisation}")
+
+
 def afficher_resultats():
     st.title("Tes pistes de carrière")
-    st.write("Voici quelques carrières inventées pour ce prototype :")
-    for carriere in CARRIERES_FICTIVES:
-        with st.container(border=True):
-            st.subheader(carriere["titre"])
-            st.write(carriere["description"])
+    morceaux, morceau_competences = construire_morceaux()
+    morceaux_fusion = (morceau_competences,) if morceau_competences else ()
+
+    if not morceaux and not morceaux_fusion:
+        st.warning(
+            "Ton profil est vide pour l'instant : écris quelques mots sur tes intérêts "
+            "ou tes expériences, ou coche des compétences, pour recevoir des pistes."
+        )
+        st.button("Retourner à « Tes intérêts »", on_click=aller_a, args=(2,), type="primary")
+    else:
+        charger_modele()
+        with st.spinner("Recherche des professions qui te ressemblent..."):
+            analyse = analyser(tuple(morceaux), morceaux_fusion)
+        specialisation = st.session_state.get("rep_specialisation")
+        domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
+
+        st.write(
+            "Voici 5 professions à explorer, à partir de ce que tu as écrit. "
+            "Ce sont des pistes, pas des verdicts."
+        )
+        for profession, etiquette in choisir_resultats(analyse, domaine):
+            afficher_profession(profession, etiquette, specialisation)
+        st.caption(
+            "Descriptions et appellations : SIPeC 2022, gouvernement du Canada. "
+            "Les titres au singulier et les domaines sont un classement propre à ce prototype."
+        )
 
     colonne_gauche, colonne_droite = st.columns(2)
     with colonne_gauche:

@@ -150,6 +150,11 @@ PROFESSIONS = {
     "30010.00": ("Directeur des soins de santé", "Santé et services sociaux"),
     "40030.00": ("Directeur des services sociaux et communautaires", "Santé et services sociaux"),
     "41404.00": ("Recherchiste et conseiller en politiques de la santé", "Santé et services sociaux"),
+    "41403.07": ("Planificateur de services sociaux", "Santé et services sociaux"),
+    # Sports et loisirs (domaine ajouté après le test raté d'un profil sportif ; voir notes_prototype.md)
+    "50012.00": ("Directeur de programmes de sports et de loisirs", "Sports et loisirs"),
+    "41406.01": ("Expert-conseil en programmes sportifs et de loisirs", "Sports et loisirs"),
+    "41406.03": ("Superviseur de programmes de sports et de loisirs", "Sports et loisirs"),
     # Environnement
     "21120.00": ("Professionnel en santé et sécurité environnementale", "Environnement"),
     "21202.00": ("Urbaniste et planificateur de l'utilisation des sols", "Environnement"),

@@ -35,10 +35,22 @@ FICHIER_CODES = DOSSIER_DONNEES / "codes_index.json"
 
 NOM_MODELE = "BAAI/bge-m3"
 
+CONSTANTE_RRF = 60  # valeur standard de la Reciprocal Rank Fusion
+PAR_MORCEAU = 3  # nombre de professions gardées pour chaque morceau (tour de rôle)
+
+# SEUIL PROVISOIRE. Une profession n'est prise « à tour de rôle » pour un morceau
+# que si son score « se démarque » assez des autres professions pour ce morceau :
+#     démarquage = (score - moyenne des scores du morceau) / écart-type des scores du morceau
+# Valeur fixée à partir de 11 exemples seulement (mauvaises correspondances à 2,3 ;
+# bonnes correspondances à 2,7 ou plus), après un test raté. À vérifier sur les
+# 30 profils d'évaluation (voir notes_prototype.md).
+SEUIL_DEMARQUAGE = 2.5
+
 _modele = None  # le modèle est chargé une seule fois, au premier besoin
 
 
-def _charger_modele():
+def charger_modele():
+    """Charge le modèle BGE-M3 (une seule fois) et le renvoie."""
     global _modele
     if _modele is None:
         from sentence_transformers import SentenceTransformer
@@ -64,7 +76,7 @@ def _texte_profession(profession):
 
 def _vecteurs(textes):
     """Calcule les vecteurs normalisés (longueur 1) d'une liste de textes."""
-    return _charger_modele().encode(
+    return charger_modele().encode(
         textes, normalize_embeddings=True, convert_to_numpy=True, batch_size=8
     ).astype(np.float32)
 
@@ -129,7 +141,40 @@ def rechercher(texte_profil, k=15):
     ]
 
 
-CONSTANTE_RRF = 60  # valeur standard de la Reciprocal Rank Fusion
+def _nettoyer(morceaux):
+    return [m.strip() for m in (morceaux or []) if m and m.strip()]
+
+
+def _classements(morceaux):
+    """Classe les professions pour chaque morceau et calcule les scores de fusion RRF.
+
+    Renvoie : morceaux nettoyés, professions, similarites, ordre, rangs, scores_rrf
+    - similarites[m, i] : similarité cosinus entre le morceau m et la profession i
+    - ordre[m]          : indices des professions, de la plus proche à la moins proche du morceau m
+    - rangs[m, i]       : rang de la profession i pour le morceau m (1 = la plus proche)
+    - scores_rrf        : score fusionné de chaque profession
+    """
+    morceaux = _nettoyer(morceaux)
+    if not morceaux:
+        raise ValueError("Aucun morceau de profil : impossible de faire une recherche.")
+
+    professions = _lire_professions()
+    if not _index_a_jour(professions):
+        print("L'index ne correspond plus à professions.csv : recalcul automatique en cours...")
+        preparer_index()
+    vecteurs_professions = np.load(FICHIER_VECTEURS)
+
+    # Une ligne par morceau, une colonne par profession.
+    similarites = _vecteurs(morceaux) @ vecteurs_professions.T
+
+    ordre = np.argsort(-similarites, axis=1)
+    rangs = np.empty_like(ordre)
+    for m in range(len(morceaux)):
+        rangs[m, ordre[m]] = np.arange(1, len(professions) + 1)
+
+    points = 1.0 / (CONSTANTE_RRF + rangs)  # points donnés par chaque morceau
+    scores_rrf = points.sum(axis=0)
+    return morceaux, professions, similarites, ordre, rangs, scores_rrf
 
 
 def rechercher_profil(morceaux, k=20):
@@ -151,28 +196,7 @@ def rechercher_profil(morceaux, k=20):
     meilleur_morceau (le morceau qui lui a donné le plus de points)
     et rang_dans_meilleur_morceau.
     """
-    morceaux = [m.strip() for m in morceaux if m and m.strip()]
-    if not morceaux:
-        raise ValueError("Aucun morceau de profil : impossible de faire une recherche.")
-
-    professions = _lire_professions()
-    if not _index_a_jour(professions):
-        print("L'index ne correspond plus à professions.csv : recalcul automatique en cours...")
-        preparer_index()
-    vecteurs_professions = np.load(FICHIER_VECTEURS)
-
-    # Similarité cosinus de chaque morceau avec chaque profession
-    # (une ligne par morceau, une colonne par profession).
-    similarites = _vecteurs(morceaux) @ vecteurs_professions.T
-
-    # Rang de chaque profession pour chaque morceau (1 = la plus proche).
-    ordre = np.argsort(-similarites, axis=1)
-    rangs = np.empty_like(ordre)
-    for m in range(len(morceaux)):
-        rangs[m, ordre[m]] = np.arange(1, len(professions) + 1)
-
-    points = 1.0 / (CONSTANTE_RRF + rangs)  # points donnés par chaque morceau
-    scores_rrf = points.sum(axis=0)
+    morceaux, professions, _similarites, _ordre, rangs, scores_rrf = _classements(morceaux)
 
     k = min(k, len(professions))
     meilleurs = np.argsort(-scores_rrf, kind="stable")[:k]
@@ -191,6 +215,77 @@ def rechercher_profil(morceaux, k=20):
             }
         )
     return resultats
+
+
+def _fiche(profession, morceau, origine):
+    """Met en forme une profession pour l'application."""
+    return {
+        "code": profession["code"],
+        "titre": profession["titre"],
+        "domaine": profession["domaine"],
+        "enonce": profession["enonce"],
+        "appellations": [a for a in profession["appellations"].split("; ") if a],
+        "morceau": morceau,
+        "origine": origine,
+    }
+
+
+def analyser_profil(morceaux, morceaux_fusion=(), n=20):
+    """Analyse un profil et renvoie {"candidates": [...], "classement": [...]}.
+
+    morceaux        : courts textes pris « à tour de rôle » (phrases des intérêts
+                      et des expériences).
+    morceaux_fusion : courts textes qui comptent SEULEMENT dans la fusion RRF
+                      (par exemple le morceau des compétences, trop général).
+
+    candidates : n professions, sans doublon.
+      1. D'abord, à tour de rôle, les 3 premières professions de chaque morceau
+         (la 1re de chaque morceau, puis la 2e, puis la 3e), mais seulement
+         celles qui se démarquent d'au moins SEUIL_DEMARQUAGE.
+      2. Ensuite, on complète jusqu'à n avec le classement fusionné (RRF).
+    classement : TOUTES les professions, dans l'ordre du classement fusionné (RRF).
+      Sert à chercher parmi toutes les professions (spécialisation, piste moins évidente).
+
+    Chaque profession est un dictionnaire : code, titre, domaine, enonce,
+    appellations (liste), morceau (celui qui l'a fait monter) et origine
+    (« morceau » ou « fusion »).
+    """
+    tour = _nettoyer(morceaux)
+    tous, professions, similarites, ordre, rangs, scores_rrf = _classements(
+        tour + _nettoyer(morceaux_fusion)
+    )
+    moyennes = similarites.mean(axis=1)
+    ecarts = similarites.std(axis=1)
+
+    n = min(n, len(professions))
+    choisis = []  # liste de (indice de profession, indice du morceau, origine)
+    deja_pris = set()
+    for position in range(PAR_MORCEAU):
+        for m in range(len(tour)):
+            i = int(ordre[m, position])
+            demarquage = (similarites[m, i] - moyennes[m]) / ecarts[m]
+            if demarquage >= SEUIL_DEMARQUAGE and i not in deja_pris and len(choisis) < n:
+                choisis.append((i, m, "morceau"))
+                deja_pris.add(i)
+
+    ordre_rrf = [int(i) for i in np.argsort(-scores_rrf, kind="stable")]
+    meilleur_morceau = {i: int(np.argmin(rangs[:, i])) for i in ordre_rrf}
+    for i in ordre_rrf:
+        if len(choisis) >= n:
+            break
+        if i not in deja_pris:
+            choisis.append((i, meilleur_morceau[i], "fusion"))
+            deja_pris.add(i)
+
+    return {
+        "candidates": [_fiche(professions[i], tous[m], o) for i, m, o in choisis],
+        "classement": [_fiche(professions[i], tous[meilleur_morceau[i]], "fusion") for i in ordre_rrf],
+    }
+
+
+def candidates(morceaux, n=20, morceaux_fusion=()):
+    """Renvoie seulement la liste des n candidates (voir analyser_profil)."""
+    return analyser_profil(morceaux, morceaux_fusion, n)["candidates"]
 
 
 if __name__ == "__main__":
