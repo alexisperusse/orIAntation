@@ -291,12 +291,13 @@ def choisir_resultats(analyse, domaine_specialisation):
       1-2. « Proche de ce que tu as écrit » : les 2 premières candidates ;
       3-4. « Dans ta spécialisation » : les 2 meilleures du domaine de la
            spécialisation, cherchées parmi TOUTES les professions ;
-      5.   « Piste moins évidente » : la meilleure d'une autre famille que la
-           spécialisation, cherchée parmi TOUTES les professions.
+      5.   « Piste moins évidente » : la meilleure d'une famille absente des
+           professions 1 à 4 et différente de celle de la spécialisation,
+           cherchée parmi TOUTES les professions.
     Sans spécialisation (« Je ne sais pas encore ») :
       1-4. « Proche de ce que tu as écrit » : les 4 premières candidates ;
-      5.   « Piste moins évidente » : la meilleure d'une autre famille que la
-           1re profession, cherchée parmi TOUTES les professions.
+      5.   « Piste moins évidente » : la meilleure d'une famille absente des
+           professions 1 à 4, cherchée parmi TOUTES les professions.
 
     Renvoie une liste de (profession, étiquette).
     """
@@ -312,18 +313,22 @@ def choisir_resultats(analyse, domaine_specialisation):
     for profession in candidates[:nombre_proches]:
         ajouter(profession, PROCHE)
 
-    if domaine_specialisation is None:
-        famille_a_eviter = FAMILLES.get(choisies[0][0]["domaine"]) if choisies else None
-    else:
-        famille_a_eviter = FAMILLES.get(domaine_specialisation)
+    if domaine_specialisation is not None:
         dans_le_domaine = [
             p for p in classement if p["domaine"] == domaine_specialisation and p["code"] not in codes
         ]
         for profession in dans_le_domaine[:2]:
             ajouter(profession, SPECIALISATION)
 
+    # La piste moins évidente vient d'une famille ABSENTE de toutes les professions
+    # déjà choisies, et différente de la famille de la spécialisation.
+    # (Il y a 7 familles et au plus 5 familles à éviter : on trouve toujours une piste.)
+    familles_a_eviter = {FAMILLES.get(p["domaine"]) for p, _ in choisies}
+    if domaine_specialisation is not None:
+        familles_a_eviter.add(FAMILLES.get(domaine_specialisation))
+
     piste = next(
-        (p for p in classement if FAMILLES.get(p["domaine"]) != famille_a_eviter and p["code"] not in codes),
+        (p for p in classement if FAMILLES.get(p["domaine"]) not in familles_a_eviter and p["code"] not in codes),
         None,
     )
     if piste is not None:

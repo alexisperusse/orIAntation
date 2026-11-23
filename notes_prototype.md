@@ -42,6 +42,12 @@ Les 5 professions affichées étaient : Statisticien, Agent de soutien aux utili
 4. Agent et courtier d'assurance : Dans ta spécialisation
 5. Cadre supérieur, santé, enseignement et services sociaux : Piste moins évidente
 
+### Correction : la règle des familles absentes
+
+Un second test (coach de soccer et animateur de camp de jour, spécialisation Marketing) donnait encore une « piste moins évidente » de la famille Société, comme les deux premières professions. La règle des familles absentes avait seulement été proposée, jamais programmée. La piste doit maintenant venir d'une famille **absente des 4 autres professions affichées** et différente de celle de la spécialisation. Elle vient alors de Gestion et organisation.
+
+Point à surveiller : la meilleure profession d'une famille absente peut correspondre faiblement au profil, par exemple « Agent de soutien aux utilisateurs » pour un profil sportif.
+
 ### ⚠️ Mise en garde
 
 Les ajouts de professions et le seuil de démarquage ont été décidés **après avoir vu un test raté**. Ils risquent donc d'être trop bien ajustés à ce profil précis. **Ils devront être vérifiés sur les 30 profils d'évaluation** avant d'être considérés comme valables.
