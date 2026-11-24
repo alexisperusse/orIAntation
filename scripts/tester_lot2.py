@@ -76,7 +76,66 @@ def tests_regles():
     verifier("4 « Proche » puis la piste", [e for _, e in r] == [PROCHE] * 4 + [PISTE], r)
 
 
+def tests_affichage():
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    import llm
+
+    def page(etat, reponse):
+        llm.demander = lambda *_a, **_k: {"texte": reponse, "fournisseur": "Faux", "fin": "stop",
+                                          "jetons_total": 0, "secondes": 0.0}
+        st.cache_resource.clear()
+        at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=180)
+        at.session_state["ecran"] = 7
+        for cle, valeur in etat.items():
+            at.session_state[cle] = valeur
+        at.run()
+        return at
+
+    base = {"rep_specialisation": "Je ne sais pas encore",
+            "rep_interets": "J'aime organiser des événements.",
+            "rep_experiences": "Bénévole au festival de musique.",
+            "rep_competence_4": True, "rep_competence_5": True}
+    # La 2e piste reprend sa citation mot pour mot (cas d'Inès).
+    valide = json.dumps({"pistes": [
+        {"texte": "planifier des événements culturels", "citation": "J'aime organiser des événements", "source": "intérêts"},
+        {"texte": "Bénévole au festival de musique", "citation": "Bénévole au festival de musique", "source": "expériences"},
+    ], "a_eviter": []})
+    original = llm.demander
+    try:
+        print("\nD1 et D3. Section « Ce que nous avons compris »")
+        at = page(base, valide)
+        verifier("aucune erreur", not at.exception, [e.value for e in at.exception])
+        verifier("section ouverte par défaut", at.expander and at.expander[0].proto.expanded is True)
+        lignes = [m.value for m in at.expander[0].markdown] if at.expander else []
+        verifier("« D'après » affiché même quand la citation est identique à la piste",
+                 any("Bénévole au festival de musique**  \n  D'après : « Bénévole au festival de musique »" in m
+                     for m in lignes), lignes)
+        apres = [c.value for c in at.caption if c.value.startswith("D'après")]
+        liees = [m.value for m in at.markdown if m.value.startswith("**Liée à ce que tu as écrit")]
+        verifier("chaque carte reliée à une piste a sa ligne « D'après »", len(apres) == len(liees) > 0, (apres, liees))
+
+        print("\nD2. Cartes reliées au bloc des compétences")
+        at = page({**base, "rep_interets": "", "rep_experiences": ""}, valide)
+        textes = [m.value for m in at.markdown]
+        comp = [t for t in textes if t.startswith("**Liée aux compétences que tu as cochées :**")]
+        verifier("5 cartes « Liée aux compétences que tu as cochées : … »", len(comp) == 5, comp[:1])
+        verifier("la liste des compétences suit", comp and comp[0].endswith("Leadership, Résolution de problèmes"), comp[:1])
+        verifier("plus aucun « Mes compétences : » à l'écran", not any("Mes compétences" in t for t in textes))
+
+        print("\nD4. Message du plan B")
+        at = page(base, "pas du JSON")
+        discrets = [c.value for e in at.expander for c in e.caption]
+        verifier("nouveau message affiché",
+                 "Ton texte est court : nous avons utilisé tes phrases telles quelles." in discrets, discrets)
+    finally:
+        llm.demander = original
+        st.cache_resource.clear()
+
+
 if __name__ == "__main__":
     tests_regles()
+    tests_affichage()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

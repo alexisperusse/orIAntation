@@ -439,19 +439,18 @@ def choisir_resultats(analyse, domaine_specialisation):
 
 
 def afficher_compris(decoupage):
-    """Section repliable « Ce que nous avons compris de ton profil »."""
+    """Section repliable « Ce que nous avons compris de ton profil », ouverte au départ."""
     with st.container(key="carte_compris"):
-        with st.expander("Ce que nous avons compris de ton profil"):
+        with st.expander("Ce que nous avons compris de ton profil", expanded=True):
             if decoupage["methode"] == "aucune":
                 st.write("Tu n'as rien écrit dans tes intérêts ni dans tes expériences : "
                          "tes pistes viennent seulement des compétences que tu as cochées.")
                 return
             st.write("Voici les pistes de recherche tirées de tes réponses :")
             for piste in decoupage["pistes"]:
-                if piste["citation"] and piste["citation"] != piste["texte"]:
-                    st.markdown(f"- **{piste['texte']}**  \n  D'après : « {piste['citation']} »")
-                else:
-                    st.markdown(f"- **{piste['texte']}**")
+                # « D'après » toujours affiché, même quand la citation est identique à la piste.
+                citation = piste.get("citation") or piste["texte"]
+                st.markdown(f"- **{piste['texte']}**  \n  D'après : « {citation} »")
             if decoupage["message"]:
                 st.caption(decoupage["message"])
 
@@ -467,10 +466,12 @@ def afficher_profession(position, profession, etiquette, specialisation, citatio
         if appellations:
             st.write("**Exemples d'appellations d'emploi :** " + " ; ".join(appellations))
         # La piste qui a fait monter cette profession, puis le passage du profil d'où elle vient.
-        st.write(f"**Liée à ce que tu as écrit :** « {profession['morceau']} »")
-        citation = citations.get(profession["morceau"])
-        if citation and citation != profession["morceau"]:
-            st.caption(f"D'après : « {citation} »")
+        morceau = profession["morceau"]
+        if morceau.startswith(PREFIXE_COMPETENCES):  # bloc des compétences : pas de citation
+            st.write(f"**Liée aux compétences que tu as cochées :** {morceau[len(PREFIXE_COMPETENCES):]}")
+        else:
+            st.write(f"**Liée à ce que tu as écrit :** « {morceau} »")
+            st.caption(f"D'après : « {citations.get(morceau) or morceau} »")
         if etiquette == SPECIALISATION:
             st.write(f"**Choisie aussi pour ta spécialisation :** {specialisation}")
 

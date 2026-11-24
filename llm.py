@@ -39,10 +39,7 @@ PREFERENCE_FOURNISSEUR = {
 DOSSIER_PROMPTS = Path(__file__).resolve().parent / "prompts"
 NOMBRE_MAX_PISTES = 6
 MIN_PISTES_VALIDES = 2  # en dessous, on revient au découpage par phrases
-MESSAGE_SECOURS = (
-    "Le modèle de langage n'a pas pu découper ton profil : "
-    "on utilise le découpage par phrases à la place."
-)
+MESSAGE_SECOURS = "Ton texte est court : nous avons utilisé tes phrases telles quelles."
 
 
 class CleManquante(RuntimeError):
