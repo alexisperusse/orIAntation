@@ -228,7 +228,27 @@ def tester_secours():
               f"{len(resultat['pistes'])} gardées, {len(resultat['rejetees'])} rejetée")
     finally:
         llm.demander = original
-    print(f"\n  {reussis} test(s) réussi(s) sur {len(fausses) + 1}.")
+
+    # Vérification assouplie des citations, sur le profil C.
+    profil_c = PROFILS[3]
+    citations = {
+        # (citation, attendu) : True = acceptée, False = rejetée
+        "J'aime analyser des données": True,  # raccourcie, mêmes mots dans une phrase
+        "j'aime PROGRAMMER en python !": True,  # majuscules et ponctuation différentes
+        "Stage en analyse de données dans une PME. Membre du comité vert": True,  # copiée sur 2 phrases
+        "J'aime analyser des données environnementales": False,  # mot absent du profil
+        "programmer en Python pour l'environnement": False,  # mots pris dans 2 phrases différentes
+        "travailler pour une pétrolière": False,  # vient de « ce que tu ne veux pas »
+        "le et des": False,  # aucun mot important
+    }
+    print("\n  Vérification des citations (profil C) :")
+    for citation, attendu in citations.items():
+        accepte = llm.citation_trouvee(citation, profil_c)
+        ok = accepte == attendu
+        reussis += ok
+        print(f"  {'OK ' if ok else 'ÉCHEC'} « {citation} » -> {'acceptée' if accepte else 'rejetée'}")
+
+    print(f"\n  {reussis} test(s) réussi(s) sur {len(fausses) + 1 + len(citations)}.")
     print(f"  Message affiché à l'étudiant : « {llm.MESSAGE_SECOURS} »")
 
 

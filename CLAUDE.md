@@ -22,7 +22,10 @@
 
 | Fichier ou dossier | Rôle |
 |---|---|
-| `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Construit les « morceaux » du profil, choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
+| `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
+| `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`). `decouper_profil()` : pistes avec citation vérifiée, et retour automatique au découpage par phrases. La clé est lue dans le fichier caché, jamais affichée. |
+| `prompts/` | Consignes données au modèle de langage (`decoupage.md`), séparées du code. |
+| `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
 | `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
 | `recherche.py` | La recherche par le sens avec BGE-M3 : `preparer_index()`, `rechercher()`, `rechercher_profil()` (fusion RRF), `analyser_profil()` et `candidates()`. Contient la constante `SEUIL_DEMARQUAGE`. |
 | `scripts/creer_professions.py` | Crée `data_prototype/professions.csv` à partir de `Data/`. Les titres et les domaines y sont écrits à la main. |
@@ -72,9 +75,9 @@ Pour recréer les données : `python scripts/creer_professions.py`, puis `python
 
 ## Prochaine étape
 
-1. **L'utilisateur crée sa clé OpenRouter et la met lui-même dans `.env`.** Ne jamais lire ni toucher ce fichier.
-2. **Brancher le modèle de langage Mistral Small 3.2**, par OpenRouter, pour les tâches de la section « Pour la prochaine séance » de `notes_prototype.md` :
-   - découper le profil en morceaux qui combinent les idées ;
+1. **Fait :** la clé OpenRouter est dans le fichier caché, protégé par `.claude/settings.json`. Ne jamais lire ni toucher ce fichier.
+2. **Fait le 2026-11-23 :** le découpage du profil par le modèle est branché dans l'application. **On n'ajuste plus les consignes sur les 4 profils de test** ; l'utilisateur teste d'autres profils dans le navigateur.
+3. **Tâches restantes du modèle de langage** (section « Pour la prochaine séance » de `notes_prototype.md`) :
    - choisir et expliquer la piste moins évidente ;
    - choisir les appellations les plus parlantes ;
    - reformuler les énoncés peu lisibles ;

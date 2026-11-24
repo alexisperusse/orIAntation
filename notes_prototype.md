@@ -52,11 +52,67 @@ Point à surveiller : la meilleure profession d'une famille absente peut corresp
 
 Les ajouts de professions et le seuil de démarquage ont été décidés **après avoir vu un test raté**. Ils risquent donc d'être trop bien ajustés à ce profil précis. **Ils devront être vérifiés sur les 30 profils d'évaluation** avant d'être considérés comme valables.
 
+## 2026-11-23 — Découpage du profil par le modèle de langage
+
+### Mise en place
+
+- **Modèle :** Mistral Small 3.2 (`mistralai/mistral-small-3.2-24b-instruct`) par OpenRouter, dans `llm.py`. Chaque requête demande un fournisseur qui ne collecte pas les données (`provider: data_collection = "deny"`). La clé est lue dans le fichier caché du projet et n'est jamais affichée.
+- **Consignes séparées du code :** `prompts/decoupage.md`. Température 0, pour des résultats reproductibles.
+- **Test de connexion :** réponse « Bonjour, je suis prêt. » en 0,9 s, avec 33 jetons.
+- **Script de test :** `scripts/tester_decoupage.py`, avec 4 profils fictifs écrits pour l'occasion : Best Buy, Sport et camp de jour, B (musique) et C (programmation et environnement).
+
+### Version 1 : le modèle reçoit tout le profil
+
+- **Envoyé au modèle :** l'année, la spécialisation, les intérêts, les expériences, les compétences, les préférences et ce que l'étudiant ne veut pas.
+- **Best Buy : 62100 et 21221 sont affichées toutes les deux** (2e et 4e). Avec l'ancien découpage par phrases, elles étaient seulement 9e et 21e dans le classement. La piste « vente de produits technologiques et conseil à la clientèle » fait le lien entre la vente et la technologie.
+- **Sport :** « Agent et courtier d'assurance » disparaît. **B :** « Statisticien » disparaît et « Planificateur de congrès et d'événements » apparaît.
+- **Défauts :**
+  - le modèle invente des idées à partir de la spécialisation, par exemple « animer des ateliers de développement personnel » ;
+  - les préférences se glissent dans les pistes, par exemple « Télétravail en analyse de données pour une PME » ;
+  - le profil C perd l'environnement dans les pistes « Proche ».
+
+### Version 2 : citations obligatoires
+
+- **Le modèle reçoit seulement** les intérêts, les expériences, les compétences et ce que l'étudiant ne veut pas. La spécialisation et les préférences servent ailleurs : aux règles d'affichage, puis au choix final.
+- **Chaque piste doit avoir une « citation »** tirée du profil. Le code vérifie que la citation existe vraiment. Une piste avec une citation introuvable est rejetée. S'il reste moins de 2 pistes valides, on revient au découpage par phrases.
+- **Consignes :** d'abord au moins une piste par thème distinct, puis des pistes qui combinent deux thèmes ; de 3 à 6 pistes ; un type de travail, jamais une préférence.
+- **Résultats :**
+  - plus aucune piste inventée, et plus aucune préférence dans les pistes ;
+  - **62100 est affichée en 1re position** pour Best Buy. **21221 n'est plus affichée** : elle passe au 10e rang des candidates, et les places « Dans ta spécialisation » vont à d'autres professions de TI ;
+  - l'environnement revient dans les pistes « Proche » du profil C, avec le Directeur de systèmes de gestion des déchets ;
+  - 2 pistes fidèles du profil C ont été rejetées. Leur citation, « J'aime analyser des données », raccourcissait la phrase du profil : « J'aime programmer en Python et analyser des données ».
+- **Assouplissement :** une citation est maintenant acceptée dans deux cas :
+  - elle est copiée mot pour mot du profil ;
+  - tous ses mots importants, sans les petits mots comme « le » ou « des », se trouvent dans une même phrase du profil.
+
+  Les mots pris dans deux phrases différentes, les mots absents du profil et les citations tirées de « ce que tu ne veux pas » restent rejetés. Les 13 tests sans réseau réussissent (`python scripts/tester_decoupage.py --secours`).
+
+### Temps de réponse et jetons
+
+| Version | Temps par profil | Jetons par appel |
+|---|---|---|
+| 1 | 5,4 à 8,4 s | 950 à 1 023 |
+| 2 | 4,4 à 9,6 s | 993 à 1 132 |
+
+Environ 800 jetons par appel viennent des consignes. L'attente est visible : l'application affiche un message d'attente.
+
+### Branchement dans l'application
+
+- La recherche utilise les pistes du modèle. Le morceau des compétences compte encore seulement dans la fusion. Si l'appel échoue, ou si la réponse est invalide, l'application revient automatiquement au découpage par phrases et l'indique discrètement.
+- La section repliable « Ce que nous avons compris de ton profil » montre les pistes avec leur citation.
+- La ligne « Liée à ce que tu as écrit » cite la piste qui a fait monter la profession, avec en dessous « D'après : » et la citation.
+- Le découpage est gardé dans la session : le modèle n'est pas rappelé tant que le profil ne change pas.
+- L'écran de consentement indique maintenant ce qui est envoyé au modèle de langage.
+
+### ⚠️ Mise en garde
+
+Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai écrits moi-même. **On arrête d'ajuster sur ces 4 profils.** La suite : des tests de l'utilisateur dans le navigateur avec d'autres profils, puis les 30 profils d'évaluation.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
 
-1. **Découper le profil en morceaux qui combinent les idées**, au lieu de couper phrase par phrase. Par exemple, « vente et technologie » doit former un seul morceau, pour que la recherche trouve les métiers qui se trouvent au croisement des deux.
+1. ~~**Découper le profil en morceaux qui combinent les idées**~~ : **fait le 2026-11-23** (voir plus haut). Reste à le vérifier sur d'autres profils.
 2. **Choisir la piste moins évidente parmi les familles absentes, en expliquant son lien avec le profil.** Aujourd'hui, la règle prend la meilleure profession des familles qui restent, même si elle correspond faiblement au profil.
 3. **Choisir les appellations d'emploi les plus parlantes** pour l'étudiant, au lieu des 3 premières de la liste.
 4. **Reformuler les énoncés peu lisibles**, tout en gardant l'énoncé officiel accessible.

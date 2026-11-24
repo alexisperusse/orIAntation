@@ -1,12 +1,14 @@
 # Prototype d'assistant d'exploration de carrière (projet de cours fictif).
-# Aucune donnée n'est sauvegardée et aucun service externe n'est utilisé.
-# Les réponses restent seulement en mémoire pendant la session (st.session_state).
-
-import re
+# Aucune donnée n'est sauvegardée : les réponses restent seulement en mémoire
+# pendant la session (st.session_state).
+# Service externe : à la page de résultats, les intérêts, les expériences, les
+# compétences et « ce que tu ne veux pas » sont envoyés au modèle Mistral Small 3.2
+# par OpenRouter (llm.py), avec un fournisseur qui ne collecte pas les données.
 
 import streamlit as st
 
 import interface
+import llm
 import recherche
 
 st.set_page_config(page_title="orIAtation", page_icon="🧭")
@@ -108,6 +110,8 @@ PROCHE = ("Proche de ce que tu as écrit", "proche")
 SPECIALISATION = ("Dans ta spécialisation", "specialisation")
 PISTE = ("Piste moins évidente", "piste")
 
+MESSAGE_ATTENTE = "On lit attentivement ton profil… Ça prend quelques secondes, merci de ta patience !"
+
 ACCROCHE = (
     "Tes intérêts, tes expériences et tes forces ont quelque chose à dire. "
     "Prends quelques minutes pour explorer des métiers qui te ressemblent."
@@ -156,6 +160,10 @@ def afficher_consentement():
         st.markdown(
             "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
             "- Tes réponses restent seulement dans cette session : rien n'est sauvegardé.\n"
+            "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences et ce que "
+            "tu ne veux pas sont envoyés à un modèle de langage (Mistral Small 3.2, par OpenRouter). "
+            "On demande un fournisseur qui ne collecte pas ces données. "
+            "N'écris pas ton nom ni d'informations personnelles.\n"
             "- Les professions proposées sont des pistes à explorer, pas des verdicts."
         )
         accepte = st.checkbox("J'ai lu ces informations et j'accepte de continuer.")
@@ -262,33 +270,52 @@ def afficher_ecran_formulaire(numero):
         boutons_navigation(numero, suivant_permis)
 
 
-def decouper_en_phrases(texte):
-    """Coupe un texte en phrases (aux points, points d'exclamation ou d'interrogation, et retours à la ligne)."""
-    morceaux = re.split(r"[.!?\n]+", texte or "")
-    return [m.strip() for m in morceaux if len(m.strip()) >= 3]
+def construire_profil():
+    """Rassemble les parties du profil envoyées au découpage (llm.decouper_profil).
 
-
-def construire_morceaux():
-    """Construit les courts textes envoyés à la recherche.
-
-    Renvoie (morceaux, morceau_competences) :
-    - morceaux : chaque phrase des intérêts et chaque phrase des expériences
-                 (pris « à tour de rôle » dans la recherche) ;
-    - morceau_competences : un seul texte avec les compétences cochées et
-                 « autre compétence », ou None. Trop général, il compte
-                 seulement dans la fusion.
-    NON utilisés : programme, année, spécialisation et « ce que tu ne veux pas ».
+    NON envoyés : programme, année, spécialisation et préférences de travail.
+    La spécialisation sert seulement aux règles d'affichage (choisir_resultats).
     """
     etat = st.session_state
-    morceaux = decouper_en_phrases(etat.get("rep_interets", ""))
-    morceaux += decouper_en_phrases(etat.get("rep_experiences", ""))
-
     competences = [c for i, c in enumerate(COMPETENCES) if etat.get(f"rep_competence_{i}")]
     autre = (etat.get("rep_autre_competence") or "").strip()
     if autre:
         competences.append(autre)
-    morceau_competences = "Mes compétences : " + ", ".join(competences) if competences else None
-    return morceaux, morceau_competences
+    return {
+        "interets": (etat.get("rep_interets") or "").strip(),
+        "experiences": (etat.get("rep_experiences") or "").strip(),
+        "competences": competences,
+        "a_eviter": (etat.get("rep_a_eviter") or "").strip(),
+    }
+
+
+def decouper(profil):
+    """Découpe le profil en pistes de recherche, avec le modèle de langage.
+
+    Le résultat est gardé dans la session : tant que le profil ne change pas,
+    le modèle n'est pas rappelé (par exemple quand on clique sur un bouton).
+    Si l'étudiant n'a rien écrit dans ses intérêts ni ses expériences, le modèle
+    n'est pas appelé : seules les compétences cochées serviront.
+    """
+    cle = (profil["interets"], profil["experiences"], tuple(profil["competences"]), profil["a_eviter"])
+    memoire = st.session_state.get("memo_decoupage")
+    if memoire and memoire[0] == cle:
+        return memoire[1]
+
+    if not profil["interets"] and not profil["experiences"]:
+        resultat = {"pistes": [], "rejetees": [], "a_eviter": [], "methode": "aucune", "message": None}
+    else:
+        with st.spinner(MESSAGE_ATTENTE):
+            resultat = llm.decouper_profil(profil)
+    st.session_state["memo_decoupage"] = (cle, resultat)
+    return resultat
+
+
+def morceau_competences(profil):
+    """Un seul texte avec les compétences. Trop général : il compte seulement dans la fusion."""
+    if not profil["competences"]:
+        return ()
+    return ("Mes compétences : " + ", ".join(profil["competences"]),)
 
 
 @st.cache_resource(show_spinner="Chargement du modèle de recherche (une seule fois)...")
@@ -354,7 +381,25 @@ def choisir_resultats(analyse, domaine_specialisation):
     return choisies
 
 
-def afficher_profession(position, profession, etiquette, specialisation):
+def afficher_compris(decoupage):
+    """Section repliable « Ce que nous avons compris de ton profil »."""
+    with st.container(key="carte_compris"):
+        with st.expander("Ce que nous avons compris de ton profil"):
+            if decoupage["methode"] == "aucune":
+                st.write("Tu n'as rien écrit dans tes intérêts ni dans tes expériences : "
+                         "tes pistes viennent seulement des compétences que tu as cochées.")
+                return
+            st.write("Voici les pistes de recherche tirées de tes réponses :")
+            for piste in decoupage["pistes"]:
+                if piste["citation"] and piste["citation"] != piste["texte"]:
+                    st.markdown(f"- **{piste['texte']}**  \n  D'après : « {piste['citation']} »")
+                else:
+                    st.markdown(f"- **{piste['texte']}**")
+            if decoupage["message"]:
+                st.caption(decoupage["message"])
+
+
+def afficher_profession(position, profession, etiquette, specialisation, citations):
     texte, style_pilule = etiquette  # textes et styles fixes, jamais un texte de l'étudiant
     with st.container(key=f"carte_resultat_{position}"):
         html(interface.pilule(style_pilule, texte))
@@ -364,7 +409,11 @@ def afficher_profession(position, profession, etiquette, specialisation):
         appellations = profession["appellations"][:NOMBRE_APPELLATIONS]
         if appellations:
             st.write("**Exemples d'appellations d'emploi :** " + " ; ".join(appellations))
+        # La piste qui a fait monter cette profession, puis le passage du profil d'où elle vient.
         st.write(f"**Liée à ce que tu as écrit :** « {profession['morceau']} »")
+        citation = citations.get(profession["morceau"])
+        if citation and citation != profession["morceau"]:
+            st.caption(f"D'après : « {citation} »")
         if etiquette == SPECIALISATION:
             st.write(f"**Choisie aussi pour ta spécialisation :** {specialisation}")
 
@@ -372,9 +421,15 @@ def afficher_profession(position, profession, etiquette, specialisation):
 def afficher_resultats():
     html(interface.en_tete_compact())
     st.title("Tes pistes de carrière", anchor=False)
-    morceaux, morceau_competences = construire_morceaux()
-    morceaux_fusion = (morceau_competences,) if morceau_competences else ()
+    profil = construire_profil()
+    morceaux_fusion = morceau_competences(profil)
+    morceaux = ()
+    if profil["interets"] or profil["experiences"] or morceaux_fusion:
+        decoupage = decouper(profil)
+        morceaux = tuple(piste["texte"] for piste in decoupage["pistes"])
+        citations = {piste["texte"]: piste["citation"] for piste in decoupage["pistes"]}
 
+    # Profil vide, ou texte trop court pour donner une seule piste (par exemple « ok »).
     if not morceaux and not morceaux_fusion:
         with st.container(key="carte_profil_vide"):
             st.warning(
@@ -385,7 +440,7 @@ def afficher_resultats():
     else:
         charger_modele()
         with st.spinner("Recherche des professions qui te ressemblent..."):
-            analyse = analyser(tuple(morceaux), morceaux_fusion)
+            analyse = analyser(morceaux, morceaux_fusion)
         specialisation = st.session_state.get("rep_specialisation")
         domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
 
@@ -393,8 +448,9 @@ def afficher_resultats():
             "Voici 5 métiers à explorer, choisis à partir de ce que tu as écrit. "
             "Ce sont des pistes, pas des verdicts : prends le temps de lire chacune."
         )
+        afficher_compris(decoupage)
         for position, (profession, etiquette) in enumerate(choisir_resultats(analyse, domaine), 1):
-            afficher_profession(position, profession, etiquette, specialisation)
+            afficher_profession(position, profession, etiquette, specialisation, citations)
         html(
             '<p class="oria-source">Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '
             "Les titres au singulier et les domaines sont un classement propre à ce prototype.</p>"

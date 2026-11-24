@@ -133,18 +133,53 @@ def normaliser(texte: str) -> str:
     return " ".join(texte.split())
 
 
+# Petits mots qui ne comptent pas comme « mots importants » d'une citation.
+MOTS_OUTILS = set(
+    """
+    a à au aux avec ce ces cet cette d dans de des du elle en et il ils j je l la le les leur leurs
+    m ma mais me mes mon n ne nos notre nous on ou où par pas pour qu que qui s sa se ses son sur
+    t ta te tes toi ton tu un une vos votre vous y
+    """.split()
+)
+
+
+def _competences(profil: dict) -> list[str]:
+    competences = profil.get("competences") or []
+    return [competences] if isinstance(competences, str) else list(competences)
+
+
 def textes_citables(profil: dict) -> list[str]:
     """Les parties du profil où une citation peut être prise (pas « ce que tu ne veux pas »)."""
-    competences = profil.get("competences") or []
-    if isinstance(competences, str):
-        competences = [competences]
-    return [normaliser(t) for t in [profil.get("interets"), profil.get("experiences"), *competences] if t]
+    return [normaliser(t) for t in [profil.get("interets"), profil.get("experiences"), *_competences(profil)] if t]
+
+
+def phrases_citables(profil: dict) -> list[set[str]]:
+    """Les mots de chaque phrase des intérêts et des expériences, et de chaque compétence."""
+    phrases = decouper_en_phrases(profil.get("interets")) + decouper_en_phrases(profil.get("experiences"))
+    return [set(normaliser(p).split()) for p in phrases + _competences(profil) if p]
+
+
+def mots_importants(texte: str) -> set[str]:
+    return {mot for mot in normaliser(texte).split() if mot not in MOTS_OUTILS}
 
 
 def citation_trouvee(citation: str, profil: dict) -> bool:
-    """Vrai si la citation est copiée du profil, sans tenir compte des majuscules ni de la ponctuation."""
+    """Vrai si la citation vient du profil (sans tenir compte des majuscules ni de la ponctuation).
+
+    Une citation est acceptée dans deux cas :
+    1. elle est copiée mot pour mot d'une partie du profil ;
+    2. tous ses mots importants (sans les petits mots comme « le », « et », « des »)
+       se trouvent dans UNE MÊME phrase du profil. Cela accepte une citation un peu
+       raccourcie, par exemple « J'aime analyser des données » pour la phrase
+       « J'aime programmer en Python et analyser des données ».
+    """
     cible = normaliser(citation)
-    return bool(cible) and any(cible in texte for texte in textes_citables(profil))
+    if not cible:
+        return False
+    if any(cible in texte for texte in textes_citables(profil)):
+        return True
+    importants = mots_importants(citation)
+    return bool(importants) and any(importants <= phrase for phrase in phrases_citables(profil))
 
 
 def lire_json_decoupage(texte: str, profil: dict) -> dict:
