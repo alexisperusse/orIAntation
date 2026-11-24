@@ -1,0 +1,790 @@
+[
+  {
+    "numero": 1,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1464,
+      "secondes": 2.1027669579998474,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"modérer une communauté de joueurs\",\n      \"citation\": \"Modérateur d'une communauté Discord de 3 000 joueurs\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"composer de la musique électronique\",\n      \"citation\": \"je compose de la musique électronique\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser les facteurs de succès des jeux vidéo\",\n      \"citation\": \"J'aime comprendre pourquoi certains jeux deviennent des succès\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"animer des soirées en tant que DJ\",\n      \"citation\": \"DJ pour les soirées de mon association étudiante\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "modérer une communauté de joueurs",
+        "citation": "Modérateur d'une communauté Discord de 3 000 joueurs",
+        "source": "expériences"
+      },
+      {
+        "texte": "composer de la musique électronique",
+        "citation": "je compose de la musique électronique",
+        "source": "intérêts"
+      },
+      {
+        "texte": "analyser les facteurs de succès des jeux vidéo",
+        "citation": "J'aime comprendre pourquoi certains jeux deviennent des succès",
+        "source": "intérêts"
+      },
+      {
+        "texte": "animer des soirées en tant que DJ",
+        "citation": "DJ pour les soirées de mon association étudiante",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "51120.01",
+      "50011.00",
+      "21232.00",
+      "12103.00",
+      "51110.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "00013.00",
+      "10022.04",
+      "51120.01",
+      "60031.00",
+      "51111.02"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"51120.01\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « J'aime comprendre pourquoi certains jeux deviennent des succès » : ce métier consiste à superviser la production de jeux vidéo.\"\n    },\n    {\n      \"code\": \"50011.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « DJ pour les soirées de mon association étudiante » : ce métier planifie et dirige des événements artistiques.\"\n    },\n    {\n      \"code\": \"21232.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « J'aime comprendre pourquoi certains jeux deviennent des succès » : ce métier développe des logiciels, y compris des jeux vidéo.\"\n    },\n    {\n      \"code\": \"12103.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « DJ pour les soirées de mon association étudiante » : ce métier organise des événements, comme des soirées.\"\n    },\n    {\n      \"code\": \"51110.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « Modérateur d'une communauté Discord de 3 000 joueurs » : ce métier révise et évalue des contenus pour publication.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "51120.01",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « J'aime comprendre pourquoi certains jeux deviennent des succès » : ce métier consiste à superviser la production de jeux vidéo."
+      },
+      {
+        "code": "50011.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « DJ pour les soirées de mon association étudiante » : ce métier planifie et dirige des événements artistiques."
+      },
+      {
+        "code": "21232.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « J'aime comprendre pourquoi certains jeux deviennent des succès » : ce métier développe des logiciels, y compris des jeux vidéo."
+      },
+      {
+        "code": "12103.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « DJ pour les soirées de mon association étudiante » : ce métier organise des événements, comme des soirées."
+      },
+      {
+        "code": "51110.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « Modérateur d'une communauté Discord de 3 000 joueurs » : ce métier révise et évalue des contenus pour publication."
+      }
+    ],
+    "choix_jetons": 3313,
+    "choix_secondes": 3.683642374999181
+  },
+  {
+    "numero": 2,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1451,
+      "secondes": 2.8649017919997277,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"organiser le travail d'une équipe\",\n      \"citation\": \"J'aime organiser le travail d'une équipe\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"trouver des façons de faire plus efficaces\",\n      \"citation\": \"trouver des façons de faire plus efficaces\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"planifier les horaires et les commandes\",\n      \"citation\": \"Je faisais les horaires et les commandes\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": [\n    \"travail les soirs\",\n    \"travail les fins de semaine\"\n  ]\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "organiser le travail d'une équipe",
+        "citation": "J'aime organiser le travail d'une équipe",
+        "source": "intérêts"
+      },
+      {
+        "texte": "trouver des façons de faire plus efficaces",
+        "citation": "trouver des façons de faire plus efficaces",
+        "source": "intérêts"
+      },
+      {
+        "texte": "planifier les horaires et les commandes",
+        "citation": "Je faisais les horaires et les commandes",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "13201.01",
+      "12103.00",
+      "12100.00",
+      "13201.02",
+      "11201.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "13201.01",
+      "12013.00",
+      "12100.00",
+      "13100.00",
+      "12103.00"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"13201.01\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « J'aime organiser le travail d'une équipe » : ce métier consiste justement à coordonner et répartir les tâches.\"\n    },\n    {\n      \"code\": \"12103.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « Je faisais les horaires et les commandes » : ce métier planifie et organise des événements, y compris les horaires.\"\n    },\n    {\n      \"code\": \"12100.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « trouver des façons de faire plus efficaces » : ce métier coordonne les procédures administratives pour améliorer l'efficacité.\"\n    },\n    {\n      \"code\": \"13201.02\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « organiser le travail d'une équipe » : ce métier coordonne le mouvement des produits et supervise les équipes de transport.\"\n    },\n    {\n      \"code\": \"11201.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « trouver des façons de faire plus efficaces » : ce métier offre des services-conseils en gestion pour optimiser les opérations.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "13201.01",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « J'aime organiser le travail d'une équipe » : ce métier consiste justement à coordonner et répartir les tâches."
+      },
+      {
+        "code": "12103.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « Je faisais les horaires et les commandes » : ce métier planifie et organise des événements, y compris les horaires."
+      },
+      {
+        "code": "12100.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « trouver des façons de faire plus efficaces » : ce métier coordonne les procédures administratives pour améliorer l'efficacité."
+      },
+      {
+        "code": "13201.02",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « organiser le travail d'une équipe » : ce métier coordonne le mouvement des produits et supervise les équipes de transport."
+      },
+      {
+        "code": "11201.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « trouver des façons de faire plus efficaces » : ce métier offre des services-conseils en gestion pour optimiser les opérations."
+      }
+    ],
+    "choix_jetons": 3326,
+    "choix_secondes": 4.246964292000484
+  },
+  {
+    "numero": 3,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1333,
+      "secondes": 1.1609614159970079,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"servir la clientèle dans un commerce d'alimentation\",\n      \"citation\": \"commis dans une épicerie\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"jouer à des jeux\",\n      \"citation\": \"jouer à des jeux\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "servir la clientèle dans un commerce d'alimentation",
+        "citation": "commis dans une épicerie",
+        "source": "expériences"
+      },
+      {
+        "texte": "jouer à des jeux",
+        "citation": "jouer à des jeux",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "62101.00",
+      "51120.01",
+      "62023.02",
+      "12102.00",
+      "51101.02"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "00014.00",
+      "51120.01",
+      "62101.00",
+      "21232.00",
+      "41406.01"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"62101.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « commis dans une épicerie » : ce métier achète des marchandises pour la revente.\"\n    },\n    {\n      \"code\": \"51120.01\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « jouer à des jeux » : ce métier supervise la production de jeux vidéo.\"\n    },\n    {\n      \"code\": \"62023.02\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « commis dans une épicerie » : ce métier supervise le service à la clientèle.\"\n    },\n    {\n      \"code\": \"12102.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « commis dans une épicerie » : ce métier recherche et achète des marchandises.\"\n    },\n    {\n      \"code\": \"51101.02\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « jouer à des jeux » : ce métier fait des recherches sur l'histoire artistique.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "62101.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « commis dans une épicerie » : ce métier achète des marchandises pour la revente."
+      },
+      {
+        "code": "51120.01",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « jouer à des jeux » : ce métier supervise la production de jeux vidéo."
+      },
+      {
+        "code": "62023.02",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « commis dans une épicerie » : ce métier supervise le service à la clientèle."
+      },
+      {
+        "code": "12102.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « commis dans une épicerie » : ce métier recherche et achète des marchandises."
+      },
+      {
+        "code": "51101.02",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « jouer à des jeux » : ce métier fait des recherches sur l'histoire artistique."
+      }
+    ],
+    "choix_jetons": 3154,
+    "choix_secondes": 4.440755083000113
+  },
+  {
+    "numero": 4,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1466,
+      "secondes": 2.3015177919987764,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"analyser les statistiques de publications\",\n      \"citation\": \"Analyse des statistiques de publications\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"gérer une communauté sur les réseaux sociaux\",\n      \"citation\": \"Stage en gestion de communauté pour une marque de cosmétiques\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"étudier le comportement des consommateurs\",\n      \"citation\": \"Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"créer des campagnes sur les réseaux sociaux\",\n      \"citation\": \"Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "analyser les statistiques de publications",
+        "citation": "Analyse des statistiques de publications",
+        "source": "expériences"
+      },
+      {
+        "texte": "gérer une communauté sur les réseaux sociaux",
+        "citation": "Stage en gestion de communauté pour une marque de cosmétiques",
+        "source": "expériences"
+      },
+      {
+        "texte": "étudier le comportement des consommateurs",
+        "citation": "Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "créer des campagnes sur les réseaux sociaux",
+        "citation": "Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "11202.00",
+      "11109.02",
+      "10022.03",
+      "41401.00",
+      "51113.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "21210.02",
+      "40030.00",
+      "11202.00",
+      "41401.00",
+      "00014.00"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"11202.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « créer des campagnes sur les réseaux sociaux » : ce métier consiste à élaborer et appliquer des stratégies de communication et de promotion.\"\n    },\n    {\n      \"code\": \"11109.02\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne. » : ce métier implique d'étudier les pratiques des consommateurs.\"\n    },\n    {\n      \"code\": \"10022.03\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « gérer une communauté sur les réseaux sociaux » : ce métier planifie et dirige les activités de relations publiques, y compris sur les réseaux sociaux.\"\n    },\n    {\n      \"code\": \"41401.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne. » : ce métier analyse les politiques économiques et le comportement des consommateurs.\"\n    },\n    {\n      \"code\": \"51113.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « créer des campagnes sur les réseaux sociaux » : ce métier implique de communiquer des nouvelles et des affaires publiques, y compris sur les réseaux sociaux.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "11202.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « créer des campagnes sur les réseaux sociaux » : ce métier consiste à élaborer et appliquer des stratégies de communication et de promotion."
+      },
+      {
+        "code": "11109.02",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne. » : ce métier implique d'étudier les pratiques des consommateurs."
+      },
+      {
+        "code": "10022.03",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « gérer une communauté sur les réseaux sociaux » : ce métier planifie et dirige les activités de relations publiques, y compris sur les réseaux sociaux."
+      },
+      {
+        "code": "41401.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne. » : ce métier analyse les politiques économiques et le comportement des consommateurs."
+      },
+      {
+        "code": "51113.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « créer des campagnes sur les réseaux sociaux » : ce métier implique de communiquer des nouvelles et des affaires publiques, y compris sur les réseaux sociaux."
+      }
+    ],
+    "choix_jetons": 3239,
+    "choix_secondes": 6.003711999997904
+  },
+  {
+    "numero": 5,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1465,
+      "secondes": 3.0422040000012203,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"préparer des budgets pour des projets environnementaux\",\n      \"citation\": \"Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"analyser des données financières pour des projets durables\",\n      \"citation\": \"La finance durable et la lutte contre les changements climatiques. Je veux que l'argent serve à financer des projets utiles.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"rédaction de rapports sur des projets environnementaux\",\n      \"citation\": \"Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "préparer des budgets pour des projets environnementaux",
+        "citation": "Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.",
+        "source": "expériences"
+      },
+      {
+        "texte": "analyser des données financières pour des projets durables",
+        "citation": "La finance durable et la lutte contre les changements climatiques. Je veux que l'argent serve à financer des projets utiles.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "rédaction de rapports sur des projets environnementaux",
+        "citation": "Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "11101.01",
+      "11101.02",
+      "21202.00",
+      "41401.00",
+      "21120.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "21202.00",
+      "21211.00",
+      "11101.02",
+      "11101.01",
+      "41401.00"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"11101.01\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « analyser des données financières pour des projets durables » : ce métier consiste justement à analyser des données financières.\"\n    },\n    {\n      \"code\": \"11101.02\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « analyser des données financières pour des projets durables » : ce métier consiste justement à analyser des données financières.\"\n    },\n    {\n      \"code\": \"21202.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « préparer des budgets pour des projets environnementaux » : ce métier consiste justement à planifier des projets environnementaux.\"\n    },\n    {\n      \"code\": \"41401.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « analyser des données financières pour des projets durables » : ce métier consiste justement à analyser des politiques économiques.\"\n    },\n    {\n      \"code\": \"21120.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « rédaction de rapports sur des projets environnementaux » : ce métier consiste justement à rédiger des rapports sur la santé et sécurité environnementale.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "11101.01",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « analyser des données financières pour des projets durables » : ce métier consiste justement à analyser des données financières."
+      },
+      {
+        "code": "11101.02",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « analyser des données financières pour des projets durables » : ce métier consiste justement à analyser des données financières."
+      },
+      {
+        "code": "21202.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « préparer des budgets pour des projets environnementaux » : ce métier consiste justement à planifier des projets environnementaux."
+      },
+      {
+        "code": "41401.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « analyser des données financières pour des projets durables » : ce métier consiste justement à analyser des politiques économiques."
+      },
+      {
+        "code": "21120.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « rédaction de rapports sur des projets environnementaux » : ce métier consiste justement à rédiger des rapports sur la santé et sécurité environnementale."
+      }
+    ],
+    "choix_jetons": 3250,
+    "choix_secondes": 5.452004124999803
+  },
+  {
+    "numero": 6,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1461,
+      "secondes": 2.7831645000005665,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"jouer dans une troupe de théâtre amateur\",\n      \"citation\": \"je joue dans une troupe amateur depuis le secondaire\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"improviser sur scène\",\n      \"citation\": \"Le théâtre et l'improvisation\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"gérer les finances d'une organisation culturelle\",\n      \"citation\": \"Trésorier de ma troupe de théâtre\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"conseiller des clients sur des questions fiscales\",\n      \"citation\": \"Bénévole dans une clinique d'impôts pour des personnes à faible revenu\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "jouer dans une troupe de théâtre amateur",
+        "citation": "je joue dans une troupe amateur depuis le secondaire",
+        "source": "intérêts"
+      },
+      {
+        "texte": "improviser sur scène",
+        "citation": "Le théâtre et l'improvisation",
+        "source": "intérêts"
+      },
+      {
+        "texte": "gérer les finances d'une organisation culturelle",
+        "citation": "Trésorier de ma troupe de théâtre",
+        "source": "expériences"
+      },
+      {
+        "texte": "conseiller des clients sur des questions fiscales",
+        "citation": "Bénévole dans une clinique d'impôts pour des personnes à faible revenu",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "11102.00",
+      "10010.00",
+      "11100.02",
+      "12200.00",
+      "51101.02"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Dans ta spécialisation",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "50011.00",
+      "11102.00",
+      "11100.02",
+      "12200.00",
+      "00014.00"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"11102.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « Bénévole dans une clinique d'impôts » : ce métier conseille sur les questions fiscales.\"\n    },\n    {\n      \"code\": \"10010.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « Trésorier de ma troupe de théâtre » : ce métier gère les finances d'une organisation.\"\n    },\n    {\n      \"code\": \"11100.02\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « Analyse de données, Communication orale, Organisation et gestion du temps » : ce métier utilise ces compétences en comptabilité.\"\n    },\n    {\n      \"code\": \"12200.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « jouer dans une troupe de théâtre amateur » : ce métier utilise des compétences en comptabilité.\"\n    },\n    {\n      \"code\": \"51101.02\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « je joue dans une troupe amateur » : ce métier travaille dans le domaine culturel.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "11102.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « Bénévole dans une clinique d'impôts » : ce métier conseille sur les questions fiscales."
+      },
+      {
+        "code": "10010.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « Trésorier de ma troupe de théâtre » : ce métier gère les finances d'une organisation."
+      },
+      {
+        "code": "11100.02",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « Analyse de données, Communication orale, Organisation et gestion du temps » : ce métier utilise ces compétences en comptabilité."
+      },
+      {
+        "code": "12200.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « jouer dans une troupe de théâtre amateur » : ce métier utilise des compétences en comptabilité."
+      },
+      {
+        "code": "51101.02",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « je joue dans une troupe amateur » : ce métier travaille dans le domaine culturel."
+      }
+    ],
+    "choix_jetons": 3204,
+    "choix_secondes": 4.28713104200142
+  },
+  {
+    "numero": 7,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1401,
+      "secondes": 1.721463917001529,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"animer des ateliers et des groupes\",\n      \"citation\": \"J'adore aussi animer des groupes et parler devant une foule.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"travailler de façon autonome et concentrée\",\n      \"citation\": \"J'aime travailler seul, concentré, sans interruption.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"animer des ateliers pour les nouveaux étudiants\",\n      \"citation\": \"Animateur d'ateliers pour les nouveaux étudiants.\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "animer des ateliers et des groupes",
+        "citation": "J'adore aussi animer des groupes et parler devant une foule.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "travailler de façon autonome et concentrée",
+        "citation": "J'aime travailler seul, concentré, sans interruption.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "animer des ateliers pour les nouveaux étudiants",
+        "citation": "Animateur d'ateliers pour les nouveaux étudiants.",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "12103.00",
+      "41200.00",
+      "41321.00",
+      "13100.00",
+      "50011.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Dans ta spécialisation",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "12103.00",
+      "41200.00",
+      "41321.00",
+      "40020.01",
+      "52121.00"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"12103.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « J'adore aussi animer des groupes et parler devant une foule. » : ce métier consiste à organiser des événements et à animer des groupes.\"\n    },\n    {\n      \"code\": \"41200.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « Animateur d'ateliers pour les nouveaux étudiants. » : ce métier implique d'enseigner et d'animer des ateliers pour les étudiants.\"\n    },\n    {\n      \"code\": \"41321.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « J'aime travailler seul, concentré, sans interruption. » : ce métier implique de prodiguer des conseils en orientation de manière autonome.\"\n    },\n    {\n      \"code\": \"13100.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « Animateur d'ateliers pour les nouveaux étudiants. » : ce métier implique de coordonner des activités administratives et de superviser des projets.\"\n    },\n    {\n      \"code\": \"50011.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « J'adore aussi animer des groupes et parler devant une foule. » : ce métier implique de diriger des activités culturelles et de gérer des équipes.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "12103.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « J'adore aussi animer des groupes et parler devant une foule. » : ce métier consiste à organiser des événements et à animer des groupes."
+      },
+      {
+        "code": "41200.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « Animateur d'ateliers pour les nouveaux étudiants. » : ce métier implique d'enseigner et d'animer des ateliers pour les étudiants."
+      },
+      {
+        "code": "41321.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « J'aime travailler seul, concentré, sans interruption. » : ce métier implique de prodiguer des conseils en orientation de manière autonome."
+      },
+      {
+        "code": "13100.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « Animateur d'ateliers pour les nouveaux étudiants. » : ce métier implique de coordonner des activités administratives et de superviser des projets."
+      },
+      {
+        "code": "50011.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « J'adore aussi animer des groupes et parler devant une foule. » : ce métier implique de diriger des activités culturelles et de gérer des équipes."
+      }
+    ],
+    "choix_jetons": 3249,
+    "choix_secondes": 6.158918624998478
+  },
+  {
+    "numero": 8,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1354,
+      "secondes": 2.6629854589991737,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"guider des touristes dans une ville\",\n      \"citation\": \"I worked two summers as a tour guide in Barcelona.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"communiquer en plusieurs langues : anglais, espagnol, catalan\",\n      \"citation\": \"I speak English, Spanish and Catalan.\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "guider des touristes dans une ville",
+        "citation": "I worked two summers as a tour guide in Barcelona.",
+        "source": "expériences"
+      },
+      {
+        "texte": "communiquer en plusieurs langues : anglais, espagnol, catalan",
+        "citation": "I speak English, Spanish and Catalan.",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "51101.02",
+      "51114.03",
+      "41403.04",
+      "11202.00",
+      "00014.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Proche de ce que tu as écrit",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "51101.02",
+      "51114.03",
+      "41403.04",
+      "11202.00",
+      "00014.00"
+    ],
+    "choix_plan_b": true,
+    "choix_detail": "ValueError : Code en double : 41403.04.",
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"41403.04\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « I worked two summers as a tour guide in Barcelona » : ce métier aide les gens à naviguer dans les processus d'immigration.\"\n    },\n    {\n      \"code\": \"51114.03\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « I speak English, Spanish and Catalan » : ce métier utilise tes compétences linguistiques pour traduire oralement.\"\n    },\n    {\n      \"code\": \"51113.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « I speak English, Spanish and Catalan » : ce métier utilise tes compétences linguistiques pour informer le public.\"\n    },\n    {\n      \"code\": \"41403.04\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « I worked two summers as a tour guide in Barcelona » : ce métier aide les gens à naviguer dans les processus d'immigration.\"\n    },\n    {\n      \"code\": \"51101.02\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « I worked two summers as a tour guide in Barcelona » : ce métier consiste à gérer des collections d'art et à informer les visiteurs.\"\n    }\n  ]\n}\n```",
+    "choix": [],
+    "choix_jetons": 3261,
+    "choix_secondes": 4.269325083001604
+  },
+  {
+    "numero": 9,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1321,
+      "secondes": 1.1541204169989214,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"livraison de marchandises\",\n      \"citation\": \"livreur 1 an\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"planification de la logistique\",\n      \"citation\": \"jaime les camion pis la logistique\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "livraison de marchandises",
+        "citation": "livreur 1 an",
+        "source": "expériences"
+      },
+      {
+        "texte": "planification de la logistique",
+        "citation": "jaime les camion pis la logistique",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "13201.02",
+      "13201.01",
+      "12013.00",
+      "12102.00",
+      "12103.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Dans ta spécialisation",
+      "Dans ta spécialisation",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "13201.02",
+      "62101.00",
+      "13201.01",
+      "12013.00",
+      "12103.00"
+    ],
+    "choix_plan_b": false,
+    "choix_detail": null,
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"13201.02\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « livreur 1 an » : ce métier organise justement le mouvement des marchandises.\"\n    },\n    {\n      \"code\": \"13201.01\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « j'aime les camion pis la logistique » : ce métier planifie justement la logistique de la production.\"\n    },\n    {\n      \"code\": \"12013.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « j'aime les camion pis la logistique » : ce métier supervise la coordination de la chaîne d'approvisionnement.\"\n    },\n    {\n      \"code\": \"12102.00\",\n      \"etiquette\": \"Dans ta spécialisation\",\n      \"explication\": \"Tu as écrit « livreur 1 an » : ce métier achète des marchandises pour la revente, lié à la logistique.\"\n    },\n    {\n      \"code\": \"12103.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « j'aime les camion pis la logistique » : ce métier planifie des événements, une autre forme de logistique.\"\n    }\n  ]\n}\n```",
+    "choix": [
+      {
+        "code": "13201.02",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « livreur 1 an » : ce métier organise justement le mouvement des marchandises."
+      },
+      {
+        "code": "13201.01",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « j'aime les camion pis la logistique » : ce métier planifie justement la logistique de la production."
+      },
+      {
+        "code": "12013.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « j'aime les camion pis la logistique » : ce métier supervise la coordination de la chaîne d'approvisionnement."
+      },
+      {
+        "code": "12102.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « livreur 1 an » : ce métier achète des marchandises pour la revente, lié à la logistique."
+      },
+      {
+        "code": "12103.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « j'aime les camion pis la logistique » : ce métier planifie des événements, une autre forme de logistique."
+      }
+    ],
+    "choix_jetons": 3223,
+    "choix_secondes": 3.9972939170002064
+  },
+  {
+    "numero": 10,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1408,
+      "secondes": 3.191456874999858,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"travailler dans le domaine de la santé\",\n      \"citation\": \"j'aime le domaine de la santé\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"gérer des projets d'aide aux gens\",\n      \"citation\": \"j'aimerais gérer des projets qui aident les gens\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"coordonner des activités dans un centre communautaire\",\n      \"citation\": \"coordonnatrice bénévole dans un centre communautaire\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "travailler dans le domaine de la santé",
+        "citation": "j'aime le domaine de la santé",
+        "source": "intérêts"
+      },
+      {
+        "texte": "gérer des projets d'aide aux gens",
+        "citation": "j'aimerais gérer des projets qui aident les gens",
+        "source": "intérêts"
+      },
+      {
+        "texte": "coordonner des activités dans un centre communautaire",
+        "citation": "coordonnatrice bénévole dans un centre communautaire",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "21120.00",
+      "41403.05",
+      "40030.00",
+      "41404.00",
+      "40010.00"
+    ],
+    "etiquettes": [
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Proche de ce que tu as écrit",
+      "Piste moins évidente"
+    ],
+    "cartes_regles": [
+      "21120.00",
+      "41403.05",
+      "40030.00",
+      "41404.00",
+      "40010.00"
+    ],
+    "choix_plan_b": true,
+    "choix_detail": "JSONDecodeError : Expecting ',' delimiter: line 28 column 1 (char 1228)",
+    "choix_brut": "```json\n{\n  \"choix\": [\n    {\n      \"code\": \"41403.05\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « j'aimerais gérer des projets qui aident les gens » : ce métier consiste à administrer des programmes d'aide internationale.\"\n    },\n    {\n      \"code\": \"40030.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « coordonnatrice bénévole dans un centre communautaire » : ce métier planifie et dirige des programmes sociaux et communautaires.\"\n    },\n    {\n      \"code\": \"41404.00\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « j'aime le domaine de la santé » : ce métier consiste à administrer des politiques et programmes de soins de santé.\"\n    },\n    {\n      \"code\": \"41403.07\",\n      \"etiquette\": \"Proche de ce que tu as écrit\",\n      \"explication\": \"Tu as écrit « coordonnatrice bénévole dans un centre communautaire » : ce métier planifie et coordonne des services sociaux.\"\n    },\n    {\n      \"code\": \"12103.00\",\n      \"etiquette\": \"Piste moins évidente\",\n      \"explication\": \"Tu as écrit « coordonnatrice bénévole dans un centre communautaire » : ce métier organise des événements et des activités.\"\n    }\n}\n```",
+    "choix": [],
+    "choix_jetons": 3283,
+    "choix_secondes": 5.184012499998062
+  }
+]

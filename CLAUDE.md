@@ -25,8 +25,8 @@
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
 | `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
 | `profils_dev/` | 10 profils de **développement** (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache) et diagnostics. |
-| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage). |
-| `prompts/` | Consignes données au modèle de langage (`decoupage.md`), séparées du code. |
+| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages). |
+| `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md` et `choix_final.md` (lot 3). |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
 | `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
 | `recherche.py` | La recherche par le sens avec BGE-M3 : `preparer_index()`, `rechercher()`, `rechercher_profil()` (fusion RRF), `analyser_profil()` et `candidates()`. Contient la constante `SEUIL_DEMARQUAGE`. |
@@ -50,12 +50,13 @@
   - Création et culture ;
   - Société (Éducation, Santé et services sociaux, Environnement, Sports et loisirs).
 - **Morceaux du profil** : les pistes du découpage par le modèle (ou, en plan B, chaque phrase des intérêts et des expériences), plus un morceau pour les compétences, qui compte seulement dans la fusion. Le découpage est gardé dans un cache **en mémoire seulement** (clé : texte exact envoyé au modèle). Le programme, l'année, la spécialisation et « ce que tu ne veux pas » ne sont pas utilisés.
-- **Ordre fixe des 5 pistes, avec étiquettes** :
+- **Choix final par le modèle (lot 3, 2026-11-24) :** un 2e appel (`llm.choisir_final`) choisit les 5 professions parmi les 20 candidates, avec une explication « Pourquoi : » sur chaque carte. Il reçoit les pistes et citations, « ce que tu ne veux pas », la spécialisation et l'année, et les 20 candidates. Le code exige 5 codes différents parmi les candidates, des étiquettes valides (pas « Dans ta spécialisation » sans spécialisation) et une explication non vide ; **sinon, retour aux règles ci-dessous**, avec le message « Nous avons classé les professions sans explication pour l'instant. ». Même réglage et même type de cache que le découpage. Affichage dans l'ordre fixe Proche, Spécialisation, Piste.
+- **Règles d'affichage (secours du choix final). Ordre fixe des 5 pistes, avec étiquettes** :
   - avec une spécialisation : 2 « Proche de ce que tu as écrit », 2 « Dans ta spécialisation », 1 « Piste moins évidente » ;
   - avec « Je ne sais pas encore » : 4 « Proche » et 1 « Piste moins évidente ».
   - **Depuis le lot 2 (2026-11-24) :** les places « Dans ta spécialisation » sont cherchées **seulement parmi les 20 candidates** ; une place libre revient à la candidate suivante, avec l'étiquette « Proche ».
   - La piste moins évidente vient d'une famille **absente des 4 autres** et différente de celle de la spécialisation, choisie parmi les candidates **reliées à une piste du découpage** (pas au bloc des compétences). S'il n'y en a aucune, règle de secours : parmi toutes les professions.
-- **Affichage (lot 2) :** « D'après » toujours affiché ; une carte reliée au bloc des compétences affiche « Liée aux compétences que tu as cochées : … » ; la section « Ce que nous avons compris de ton profil » est ouverte par défaut ; message du plan B : « Ton texte est court : nous avons utilisé tes phrases telles quelles. »
+- **Affichage (lot 2) :** « D'après » toujours affiché ; une carte reliée au bloc des compétences affiche « Liée aux compétences que tu as cochées : … » ; la section « Ce que nous avons compris de ton profil » est ouverte par défaut ; messages du plan B : « Ton texte est court : nous avons utilisé tes phrases telles quelles. » (réponse inutilisable) ou « Le service d'analyse ne répond pas pour l'instant : nous avons utilisé tes phrases telles quelles. » (service absent). Minimum de 2 pistes valides avant le plan B.
 - **Découpage (lot 2) :** citations comparées sans majuscules, accents, apostrophes, ponctuation ni s ou x final. Consignes : garder le verbe de l'étudiant, ne pas combiner une case cochée avec un intérêt, une piste par idée distincte (langues comprises), citation copiée fautes comprises, jamais de genre, d'origine, de religion, d'âge ni d'état de santé, moins de pistes si le profil est mince.
 - **Seuil provisoire `SEUIL_DEMARQUAGE = 2.5`**, fixé à partir de 11 exemples après un test raté. **Il doit être vérifié sur les 30 profils d'évaluation.**
 - **Thème inspiré de HEC Montréal (non officiel)** :
@@ -83,9 +84,8 @@ Pour recréer les données : `python scripts/creer_professions.py`, puis `python
 1. **Fait :** la clé OpenRouter est dans le fichier caché, protégé par `.claude/settings.json`. Ne jamais lire ni toucher ce fichier.
 2. **Fait le 2026-11-23 :** le découpage du profil par le modèle est branché dans l'application. **On n'ajuste plus les consignes sur les 4 profils de test** ; l'utilisateur teste d'autres profils dans le navigateur.
 3. **Tâches restantes du modèle de langage** (section « Pour la prochaine séance » de `notes_prototype.md`) :
-   - choisir et expliquer la piste moins évidente ;
+   - ~~choisir et expliquer la piste moins évidente~~ et ~~écarter les professions « Dans ta spécialisation » qui correspondent mal~~ : en partie faits par le choix final (lot 3) ; voir les défauts dans « Lot 3, 24 novembre » de `notes_prototype.md` ;
    - choisir les appellations les plus parlantes ;
-   - reformuler les énoncés peu lisibles ;
-   - écarter les professions « Dans ta spécialisation » qui correspondent mal.
+   - reformuler les énoncés peu lisibles.
 
    C'est une connexion externe : demander l'accord de l'utilisateur avant le premier appel et expliquer ce qui sera envoyé.

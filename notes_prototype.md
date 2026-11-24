@@ -252,6 +252,40 @@ Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai 
 - **Coût :** environ 1 400 jetons par appel, contre environ 1 000 avant, parce que les consignes sont plus longues. Temps : de 2,9 à 10,6 s.
 - ⚠️ Ces profils de développement ont servi à écrire les règles et les exemples des consignes. Leurs résultats sont donc **optimistes**. L'évaluation se fera sur les 30 profils séparés.
 
+## Lot 3, 24 novembre
+
+### Ce qui a changé
+
+- **A** (commit `eb043bb`). Un 2e appel au modèle, `llm.choisir_final()` avec les consignes de `prompts/choix_final.md`, choisit les 5 professions parmi les 20 candidates et explique chacune.
+  - **Ce que le modèle reçoit :** les pistes et leurs citations, ce que l'étudiant ne veut pas, la spécialisation et son domaine, l'année, et les 20 candidates (code, titre, début de l'énoncé en 220 caractères, domaine, famille, piste reliée).
+  - **Réglage :** le même que le découpage (fournisseur fixe, seed, température 0, `data_collection` deny).
+  - **Vérification par le code :** 5 codes différents, tous parmi les candidates, des étiquettes valides et une explication non vide. Sans spécialisation, « Dans ta spécialisation » est refusée. Sinon, retour aux règles d'affichage.
+- **B** (commit `cd03a55`).
+  - « **Pourquoi :** » sous le titre de chaque carte.
+  - Deux messages de plan B pour le découpage, l'un pour un texte court ou une réponse inutilisable, l'autre quand le service ne répond pas. Un message distinct si le choix final échoue : « Nous avons classé les professions sans explication pour l'instant. »
+  - Le choix final a son propre cache en mémoire, sur le même principe que celui du découpage.
+  - L'écran de consentement mentionne maintenant que la spécialisation et l'année sont aussi envoyées.
+- **C.** `rejouer.py` fait aussi le choix final, sans cache, et garde les 5 des règles pour comparer.
+  - Tests hors ligne : 27 dans `tester_lot3.py`, plus les 20, 26 et 17 existants, tous réussis.
+  - Mesure : `profils_dev/rejeu_2026-11-24_tous_x1_2.md`, 20 appels, tous servis par DeepInfra.
+
+### Résultats sur les 10 profils de développement
+
+- **Choix final accepté pour 8 profils sur 10.** Il y a eu 2 retours aux règles :
+  - profil 8 : un code en double ;
+  - profil 10 : un JSON mal fermé (un « ] » manquant).
+- **Cadre supérieur (commerce) : 1 seule fois** (profil 8, par les règles), contre 4 au lot 2. Le modèle ne l'a jamais choisi.
+- **Postes « Directeur » ou « Cadre » :** 4 avec le modèle, contre 8 avec les règles, sur les 8 profils acceptés.
+- **Pièges de mots écartés :** « Directeur des affaires électroniques » et « Directeur de services d'hébergement » ne sont plus montrés au profil 1.
+- **Défauts :**
+  - **Étiquette « Dans ta spécialisation » hors du domaine :** 4 fois (profils 2, 4, 5 et 7), par exemple Économiste pour Marketing et pour Finance. Le code ne le vérifie pas.
+  - **Piste moins évidente d'une famille absente des 4 autres : seulement 3 fois sur 8** (profils 6, 7 et 9).
+  - **Explications de plus de 25 mots :** 8 sur 40, surtout au profil 4.
+  - **Explications forcées :** Conservateur de musées pour « jouer à des jeux » (profil 3), Investigateur financier pour le comportement des consommateurs (profil 4), Technicien en comptabilité relié au théâtre (profil 6), Réviseur pour un modérateur Discord (profil 1).
+  - Une explication cite les cases cochées comme si l'étudiant les avait écrites (profil 6). Une autre corrige la citation : « j'aime les camion » au lieu de « jaime les camion » (profil 9).
+- **Coût :** environ 3 200 jetons par choix final, en plus des 1 400 du découpage. Temps : de 3,7 à 6,2 s de plus par profil.
+- ⚠️ Ces profils sont des profils de développement. Les exemples des consignes s'en inspirent, donc les résultats sont optimistes.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

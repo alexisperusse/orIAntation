@@ -8,13 +8,16 @@ Parcours, pour chaque profil (le même que app.py, avec les fonctions existantes
    SANS le cache de l'application) ; la réponse brute, le fournisseur, les pistes
    acceptées et rejetées et l'usage du plan B sont notés ;
 2. les 20 candidates (recherche.analyser_profil) ;
-3. les 5 professions affichées (choisir_resultats, lue dans app.py sans le modifier).
+3. le choix final des 5 professions par le modèle (llm.choisir_final, 1 vrai appel de plus,
+   SANS cache), avec une explication pour chacune ; si sa réponse est inutilisable,
+   les règles d'affichage (choisir_resultats, lue dans app.py sans le modifier).
+   Les 5 professions des règles sont aussi notées, pour comparer.
 
 Le rapport est écrit en Markdown dans profils_dev/ (avec un fichier .json des réponses brutes).
 
 Utilisation, dans le dossier du projet :
-    python profils_dev/rejouer.py                          -> les 10 profils, 1 fois (10 appels)
-    python profils_dev/rejouer.py --profil 7 --repetitions 2   -> profil 7, 2 fois (2 appels)
+    python profils_dev/rejouer.py                          -> les 10 profils, 1 fois (20 appels)
+    python profils_dev/rejouer.py --profil 7 --repetitions 2   -> profil 7, 2 fois (4 appels)
 """
 
 import argparse
@@ -121,8 +124,23 @@ def rejouer_un(p):
     morceaux = [piste["texte"] for piste in decoupage["pistes"]]
     analyse = recherche.analyser_profil(morceaux, list(morceau_competences(profil)), n=20)
     domaine = APP["SPECIALISATION_VERS_DOMAINE"].get(p["specialisation"])
-    choisies = APP["choisir_resultats"](analyse, domaine)
-    return {"profil": p, "decoupage": decoupage, "analyse": analyse, "choisies": choisies}
+    regles = APP["choisir_resultats"](analyse, domaine)
+    # Choix final, comme app.resultats_finaux, mais sans le cache de l'application.
+    fiches = [llm.fiche_candidate(c, APP["FAMILLES"].get(c["domaine"], "?"), APP["PREFIXE_COMPETENCES"])
+              for c in analyse["candidates"]]
+    choix = llm.choisir_final(decoupage, p["specialisation"], domaine, p["annee"], fiches)
+    explications = {}
+    if choix["plan_b"]:
+        choisies = regles
+    else:
+        par_code = {c["code"]: c for c in analyse["candidates"]}
+        etiquettes = {e[0]: e for e in (APP["PROCHE"], APP["SPECIALISATION"], APP["PISTE"])}
+        ordre = [APP["PROCHE"], APP["SPECIALISATION"], APP["PISTE"]]
+        choisies = sorted(((par_code[c["code"]], etiquettes[c["etiquette"]]) for c in choix["choix"]),
+                          key=lambda x: ordre.index(x[1]))
+        explications = {c["code"]: c["explication"] for c in choix["choix"]}
+    return {"profil": p, "decoupage": decoupage, "analyse": analyse, "choisies": choisies,
+            "choisies_regles": regles, "choix": choix, "explications": explications}
 
 
 def comparer_navigateur(numero, choisies):
@@ -180,9 +198,16 @@ def rapport(resultats, titre):
         l += ["", "**20 candidates :**", ""]
         l += [f"{i}. {c['titre']} ({c['code']}, {c['domaine']}) : {c['origine']}, « {c['morceau']} »"
               for i, c in enumerate(r["analyse"]["candidates"], 1)]
-        l += ["", "**5 professions affichées :**", "", "| # | Étiquette | Profession | Domaine | Lien |", "|---|---|---|---|---|"]
+        ch = r["choix"]
+        l += ["", f"**Choix final par le modèle :** {'règles d’affichage (plan B : ' + str(ch['detail']) + ')' if ch['plan_b'] else 'accepté'} ; "
+              f"fournisseur : {ch.get('fournisseur')} ; jetons : {ch.get('jetons_total')} ; temps : {(ch.get('secondes') or 0):.2f} s",
+              "", "````", (ch.get("brut") or "(aucune)").strip(), "````"]
+        l += ["", "**5 professions affichées :**", "", "| # | Étiquette | Profession | Domaine | Lien | Pourquoi |", "|---|---|---|---|---|---|"]
         for i, (prof, (etiquette, _)) in enumerate(r["choisies"], 1):
-            l.append(f"| {i} | {etiquette} | {prof['titre']} ({prof['code']}) | {prof['domaine']} | {bloc_du_lien(prof, d)} |")
+            l.append(f"| {i} | {etiquette} | {prof['titre']} ({prof['code']}) | {prof['domaine']} | "
+                     f"{bloc_du_lien(prof, d)} | {r['explications'].get(prof['code'], '-')} |")
+        l += ["", "**Pour comparer, les 5 des règles d'affichage :** " + " ; ".join(
+            f"{e[0]} : {prof['titre']}" for prof, e in r["choisies_regles"])]
         comp = comparer_navigateur(p["numero"], r["choisies"])
         if comp:
             l += ["", f"**Comparaison avec le navigateur :** mêmes 5 professions : "
@@ -224,7 +249,8 @@ def principal():
         profils = [p for p in profils if p["numero"] == args.profil]
         if not profils:
             sys.exit(f"Profil {args.profil} introuvable.")
-    print(f"{len(profils) * args.repetitions} appel(s) au modèle de langage vont être faits.")
+    print(f"{2 * len(profils) * args.repetitions} appel(s) au modèle de langage vont être faits "
+          "(découpage et choix final).")
 
     recherche.charger_modele()
     resultats = []
@@ -237,6 +263,7 @@ def principal():
             comp = comparer_navigateur(p["numero"], r["choisies"]) or {}
             print(f"  profil {p['numero']} (rép. {repetition}) : {d['methode']}, "
                   f"fournisseur {(d['brut'] or {}).get('fournisseur')}, "
+                  f"choix final : {'RÈGLES (' + str(r['choix']['detail']) + ')' if r['choix']['plan_b'] else 'modèle'}, "
                   f"mêmes 5 que le navigateur : {comp.get('memes_professions')}")
 
     jour = datetime.date.today().isoformat()
@@ -254,7 +281,12 @@ def principal():
     brut = [{"numero": r["profil"]["numero"], "repetition": r["repetition"], "methode": r["decoupage"]["methode"],
              "erreur": r["decoupage"]["erreur"], "brut": r["decoupage"]["brut"],
              "pistes": r["decoupage"]["pistes"], "rejetees": r["decoupage"]["rejetees"],
-             "cartes": [p["code"] for p, _ in r["choisies"]]} for r in resultats]
+             "cartes": [p["code"] for p, _ in r["choisies"]],
+             "etiquettes": [e[0] for _, e in r["choisies"]],
+             "cartes_regles": [p["code"] for p, _ in r["choisies_regles"]],
+             "choix_plan_b": r["choix"]["plan_b"], "choix_detail": r["choix"]["detail"],
+             "choix_brut": r["choix"]["brut"], "choix": r["choix"]["choix"],
+             "choix_jetons": r["choix"]["jetons_total"], "choix_secondes": r["choix"]["secondes"]} for r in resultats]
     base.with_suffix(".json").write_text(json.dumps(brut, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if args.repetitions > 1:
