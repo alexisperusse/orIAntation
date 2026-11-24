@@ -5,7 +5,9 @@ Les quatre profils ci-dessous sont FICTIFS.
 Utilisation, dans le dossier du projet :
     python scripts/tester_decoupage.py --montrer 1   -> affiche ce qui partirait chez OpenRouter
                                                        pour le profil 1, SANS rien envoyer
-    python scripts/tester_decoupage.py               -> lance la comparaison (4 appels au modèle)
+    python scripts/tester_decoupage.py --secours     -> teste le retour au découpage par phrases,
+                                                       avec de fausses réponses, SANS réseau
+    python scripts/tester_decoupage.py               -> lance le test des 4 profils (4 appels au modèle)
 """
 
 import ast
@@ -115,8 +117,14 @@ def cinq_professions(morceaux, profil):
 def afficher_cinq(titre, choisies):
     print(f"\n  {titre}")
     for position, (p, (etiquette, _style)) in enumerate(choisies, 1):
-        print(f"    {position}. {p['titre']} ({p['code']}) : {etiquette}")
+        print(f"    {position}. {p['titre']} ({p['code']}) [{p['domaine']}] : {etiquette}")
         print(f"       liée à : « {p['morceau']} »")
+
+
+def afficher_environnement(analyse, choisies):
+    affichees = sum(p["domaine"] == "Environnement" for p, _ in choisies)
+    candidates = [p["titre"] for p in analyse["candidates"] if p["domaine"] == "Environnement"]
+    print(f"       Environnement : {affichees} profession(s) affichée(s) ; parmi les 20 candidates : {candidates}")
 
 
 def afficher_surveilles(analyse, choisies):
@@ -140,28 +148,27 @@ def comparer():
         print(f"PROFIL {numero} : {profil['nom']}")
         print("=" * 78)
 
-        ancien = llm.decoupage_par_phrases(profil)
-        analyse_a, choisies_a = cinq_professions([p["texte"] for p in ancien["pistes"]], profil)
-
         nouveau = llm.decouper_profil(profil)
         if nouveau["message"]:
             print(f"\n  ({nouveau['message']} Raison : {nouveau['detail']})")
         else:
             total_jetons += nouveau["jetons_total"] or 0
             print(f"\n  Temps de réponse : {nouveau['secondes']:.2f} s ; jetons : {nouveau['jetons_total']}")
-        print("\n  Pistes produites par le modèle :")
+        print(f"\n  Pistes ({nouveau['methode']}) :")
         for piste in nouveau["pistes"]:
             print(f"    - {piste['texte']}  [{piste['source']}]")
+            print(f"        citation : « {piste['citation']} »")
+        print(f"  Pistes rejetées : {len(nouveau['rejetees'])}")
+        for piste in nouveau["rejetees"]:
+            print(f"    x {piste['texte']}  (citation : « {piste['citation']} » ; {piste['raison']})")
         print(f"  À éviter : {nouveau['a_eviter']}")
 
         analyse_n, choisies_n = cinq_professions([p["texte"] for p in nouveau["pistes"]], profil)
-
-        afficher_cinq("Ancienne méthode (phrases) :", choisies_a)
-        if numero == 1:
-            afficher_surveilles(analyse_a, choisies_a)
-        afficher_cinq("Nouvelle méthode (modèle de langage) :", choisies_n)
+        afficher_cinq("5 professions :", choisies_n)
         if numero == 1:
             afficher_surveilles(analyse_n, choisies_n)
+        if numero == 4:
+            afficher_environnement(analyse_n, choisies_n)
     print(f"\nTotal des jetons pour les {len(PROFILS)} appels : {total_jetons}")
 
 
@@ -171,8 +178,64 @@ def montrer(numero):
     print(json.dumps(contenu, ensure_ascii=False, indent=2))
 
 
+def tester_secours():
+    """Vérifie le retour au découpage par phrases avec de fausses réponses. AUCUN appel réseau."""
+    profil = PROFILS[0]
+    phrases = llm.decoupage_par_phrases(profil)["pistes"]
+    bonne = "J'ai déjà été vendeur chez Best Buy"
+    fausses = {
+        "texte qui n'est pas du JSON": "Voici les pistes : vente et technologie.",
+        "JSON sans liste « pistes »": '{"resultat": []}',
+        "citations inventées (0 valide)": json.dumps(
+            {"pistes": [{"texte": "a", "citation": "j'adore la finance"}, {"texte": "b", "citation": "pilote d'avion"}]}
+        ),
+        "1 seule citation valide sur 3": json.dumps(
+            {"pistes": [{"texte": "vente", "citation": bonne}, {"texte": "b", "citation": "x"}, {"texte": "c"}]}
+        ),
+        "appel réseau échoué": RuntimeError("connexion impossible"),
+    }
+    original = llm.demander
+    reussis = 0
+    try:
+        for nom, fausse in fausses.items():
+            def faux_demander(*_args, _fausse=fausse, **_kwargs):
+                if isinstance(_fausse, Exception):
+                    raise _fausse
+                return {"texte": _fausse, "jetons_total": 0, "secondes": 0.0}
+
+            llm.demander = faux_demander  # remplace l'appel réseau par la fausse réponse
+            resultat = llm.decouper_profil(profil)
+            ok = resultat["methode"] == "phrases" and resultat["pistes"] == phrases and resultat["message"]
+            reussis += bool(ok)
+            print(f"  {'OK ' if ok else 'ÉCHEC'} {nom} -> {resultat['methode']} ({resultat['detail']})")
+
+        # Contrôle inverse : 2 citations valides (majuscules et ponctuation différentes) -> acceptée.
+        valide = json.dumps(
+            {
+                "pistes": [
+                    {"texte": "vente", "citation": "J'AI DÉJÀ ÉTÉ VENDEUR, CHEZ BEST BUY!"},
+                    {"texte": "aide", "citation": "aider les gens à trouver ce dont ils ont besoin"},
+                    {"texte": "inventée", "citation": "je rêve d'être pilote"},
+                ],
+                "a_eviter": [],
+            }
+        )
+        llm.demander = lambda *_a, **_k: {"texte": valide, "jetons_total": 0, "secondes": 0.0}
+        resultat = llm.decouper_profil(profil)
+        ok = resultat["methode"] == "modele" and len(resultat["pistes"]) == 2 and len(resultat["rejetees"]) == 1
+        reussis += bool(ok)
+        print(f"  {'OK ' if ok else 'ÉCHEC'} 2 citations valides sur 3 -> {resultat['methode']}, "
+              f"{len(resultat['pistes'])} gardées, {len(resultat['rejetees'])} rejetée")
+    finally:
+        llm.demander = original
+    print(f"\n  {reussis} test(s) réussi(s) sur {len(fausses) + 1}.")
+    print(f"  Message affiché à l'étudiant : « {llm.MESSAGE_SECOURS} »")
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--montrer":
         montrer(int(sys.argv[2]))
+    elif len(sys.argv) == 2 and sys.argv[1] == "--secours":
+        tester_secours()
     else:
         comparer()

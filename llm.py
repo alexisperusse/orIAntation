@@ -26,6 +26,7 @@ PREFERENCE_FOURNISSEUR = {"provider": {"data_collection": "deny"}}
 
 DOSSIER_PROMPTS = Path(__file__).resolve().parent / "prompts"
 NOMBRE_MAX_PISTES = 6
+MIN_PISTES_VALIDES = 2  # en dessous, on revient au découpage par phrases
 MESSAGE_SECOURS = (
     "Le modèle de langage n'a pas pu découper ton profil : "
     "on utilise le découpage par phrases à la place."
@@ -99,18 +100,18 @@ def _liste(valeur) -> str:
 
 
 def message_profil(profil: dict) -> str:
-    """Met le profil du formulaire en texte pour le modèle."""
+    """Met en texte les SEULES parties du profil utiles au découpage.
+
+    Envoyés : intérêts, expériences, compétences et ce que l'étudiant ne veut pas.
+    NON envoyés : année, spécialisation et préférences de travail. Ils servent
+    ailleurs (règles d'affichage, puis choix final).
+    """
     return "\n".join(
         [
             "Profil de l'étudiant :",
-            f"- Année : {_liste(profil.get('annee'))}",
-            f"- Spécialisation envisagée : {_liste(profil.get('specialisation'))}",
             f"- Intérêts : {_liste(profil.get('interets'))}",
             f"- Expériences : {_liste(profil.get('experiences'))}",
             f"- Compétences : {_liste(profil.get('competences'))}",
-            f"- Environnement de travail préféré : {_liste(profil.get('environnement'))}",
-            f"- Rythme préféré : {_liste(profil.get('rythme'))}",
-            f"- Valeurs importantes : {_liste(profil.get('valeurs'))}",
             f"- Ce que l'étudiant ne veut pas : {_liste(profil.get('a_eviter'))}",
         ]
     )
@@ -125,42 +126,78 @@ def messages_decoupage(profil: dict) -> list[dict]:
     ]
 
 
-def lire_json_decoupage(texte: str) -> dict:
-    """Vérifie la réponse du modèle. Lève ValueError si elle ne respecte pas le format."""
+def normaliser(texte: str) -> str:
+    """Minuscules, sans ponctuation, espaces simples (les accents sont gardés)."""
+    texte = (texte or "").lower().replace("’", "'")
+    texte = re.sub(r"[^\w\s]", " ", texte)  # toute ponctuation devient une espace
+    return " ".join(texte.split())
+
+
+def textes_citables(profil: dict) -> list[str]:
+    """Les parties du profil où une citation peut être prise (pas « ce que tu ne veux pas »)."""
+    competences = profil.get("competences") or []
+    if isinstance(competences, str):
+        competences = [competences]
+    return [normaliser(t) for t in [profil.get("interets"), profil.get("experiences"), *competences] if t]
+
+
+def citation_trouvee(citation: str, profil: dict) -> bool:
+    """Vrai si la citation est copiée du profil, sans tenir compte des majuscules ni de la ponctuation."""
+    cible = normaliser(citation)
+    return bool(cible) and any(cible in texte for texte in textes_citables(profil))
+
+
+def lire_json_decoupage(texte: str, profil: dict) -> dict:
+    """Vérifie la réponse du modèle. Lève ValueError si elle n'est pas utilisable.
+
+    Une piste est rejetée (et comptée) si sa citation est absente ou introuvable
+    dans le profil. S'il reste moins de MIN_PISTES_VALIDES pistes, la réponse est
+    refusée.
+    """
     texte = texte.strip()
     # Certains modèles entourent le JSON d'un bloc de code ```json ... ``` : on l'enlève.
     texte = re.sub(r"^```(?:json)?\s*|\s*```$", "", texte)
     donnees = json.loads(texte)  # lève une ValueError si ce n'est pas du JSON
-    if not isinstance(donnees, dict):
-        raise ValueError("La réponse n'est pas un objet JSON.")
+    if not isinstance(donnees, dict) or not isinstance(donnees.get("pistes"), list):
+        raise ValueError("La réponse n'a pas de liste « pistes ».")
 
-    pistes = []
-    for piste in donnees.get("pistes") or []:
-        if isinstance(piste, dict) and isinstance(piste.get("texte"), str) and piste["texte"].strip():
-            source = piste.get("source")
-            pistes.append(
-                {
-                    "texte": piste["texte"].strip(),
-                    "source": source.strip() if isinstance(source, str) else "",
-                }
-            )
-    if not pistes:
-        raise ValueError("Aucune piste valide dans la réponse.")
+    pistes, rejetees = [], []
+    for piste in donnees["pistes"]:
+        if not isinstance(piste, dict) or not isinstance(piste.get("texte"), str) or not piste["texte"].strip():
+            rejetees.append({"texte": str(piste), "citation": "", "raison": "piste mal formée"})
+            continue
+        citation = piste.get("citation") if isinstance(piste.get("citation"), str) else ""
+        source = piste.get("source") if isinstance(piste.get("source"), str) else ""
+        propre = {"texte": piste["texte"].strip(), "citation": citation.strip(), "source": source.strip()}
+        if citation_trouvee(citation, profil):
+            pistes.append(propre)
+        else:
+            rejetees.append({**propre, "raison": "citation introuvable dans le profil"})
+
+    if len(pistes) < MIN_PISTES_VALIDES:
+        raise ValueError(
+            f"Seulement {len(pistes)} piste(s) valide(s) ; {len(rejetees)} rejetée(s)."
+        )
 
     a_eviter = donnees.get("a_eviter") or []
     if not isinstance(a_eviter, list):
         raise ValueError("« a_eviter » n'est pas une liste.")
     return {
         "pistes": pistes[:NOMBRE_MAX_PISTES],
+        "rejetees": rejetees,
         "a_eviter": [m.strip() for m in a_eviter if isinstance(m, str) and m.strip()],
     }
 
 
 def decoupage_par_phrases(profil: dict) -> dict:
     """La méthode de secours : une piste par phrase des intérêts et des expériences."""
-    pistes = [{"texte": p, "source": "intérêts"} for p in decouper_en_phrases(profil.get("interets"))]
-    pistes += [{"texte": p, "source": "expériences"} for p in decouper_en_phrases(profil.get("experiences"))]
-    return {"pistes": pistes, "a_eviter": decouper_en_phrases(profil.get("a_eviter"))}
+    pistes = [
+        {"texte": p, "citation": p, "source": "intérêts"} for p in decouper_en_phrases(profil.get("interets"))
+    ]
+    pistes += [
+        {"texte": p, "citation": p, "source": "expériences"} for p in decouper_en_phrases(profil.get("experiences"))
+    ]
+    return {"pistes": pistes, "rejetees": [], "a_eviter": decouper_en_phrases(profil.get("a_eviter"))}
 
 
 def decouper_profil(profil: dict) -> dict:
@@ -170,7 +207,8 @@ def decouper_profil(profil: dict) -> dict:
     automatiquement au découpage par phrases.
 
     Renvoie un dictionnaire :
-    - pistes   : liste de {"texte", "source"}
+    - pistes   : liste de {"texte", "citation", "source"}
+    - rejetees : pistes dont la citation est introuvable (avec leur raison)
     - a_eviter : liste de mots clés
     - methode  : « modele » ou « phrases »
     - message  : None, ou un court message à afficher discrètement
@@ -180,7 +218,7 @@ def decouper_profil(profil: dict) -> dict:
     resultat = None
     try:
         resultat = demander(messages_decoupage(profil), temperature=0, max_tokens=600)
-        decoupage = lire_json_decoupage(resultat["texte"])
+        decoupage = lire_json_decoupage(resultat["texte"], profil)
         return {
             **decoupage,
             "methode": "modele",
