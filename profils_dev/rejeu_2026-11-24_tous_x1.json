@@ -1,0 +1,387 @@
+[
+  {
+    "numero": 1,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1466,
+      "secondes": 4.458379291998426,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"modérer une communauté de joueurs en ligne\",\n      \"citation\": \"Modérateur d'une communauté Discord de 3 000 joueurs\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"composer de la musique électronique\",\n      \"citation\": \"je compose de la musique électronique\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser les facteurs de succès des jeux vidéo\",\n      \"citation\": \"J'aime comprendre pourquoi certains jeux deviennent des succès\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"animer des soirées en tant que DJ\",\n      \"citation\": \"DJ pour les soirées de mon association étudiante\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "modérer une communauté de joueurs en ligne",
+        "citation": "Modérateur d'une communauté Discord de 3 000 joueurs",
+        "source": "expériences"
+      },
+      {
+        "texte": "composer de la musique électronique",
+        "citation": "je compose de la musique électronique",
+        "source": "intérêts"
+      },
+      {
+        "texte": "analyser les facteurs de succès des jeux vidéo",
+        "citation": "J'aime comprendre pourquoi certains jeux deviennent des succès",
+        "source": "intérêts"
+      },
+      {
+        "texte": "animer des soirées en tant que DJ",
+        "citation": "DJ pour les soirées de mon association étudiante",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "10022.04",
+      "51120.01",
+      "60031.00",
+      "51111.02",
+      "50012.00"
+    ]
+  },
+  {
+    "numero": 2,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1446,
+      "secondes": 5.167379292000987,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"organiser le travail d'une équipe\",\n      \"citation\": \"J'aime organiser le travail d'une équipe\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"trouver des façons de faire plus efficaces\",\n      \"citation\": \"trouver des façons de faire plus efficaces\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"planifier les horaires et les commandes\",\n      \"citation\": \"Je faisais les horaires et les commandes\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": [\"travail les soirs\", \"travail les fins de semaine\"]\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "organiser le travail d'une équipe",
+        "citation": "J'aime organiser le travail d'une équipe",
+        "source": "intérêts"
+      },
+      {
+        "texte": "trouver des façons de faire plus efficaces",
+        "citation": "trouver des façons de faire plus efficaces",
+        "source": "intérêts"
+      },
+      {
+        "texte": "planifier les horaires et les commandes",
+        "citation": "Je faisais les horaires et les commandes",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "13201.01",
+      "12013.00",
+      "12100.00",
+      "13100.00",
+      "12103.00"
+    ]
+  },
+  {
+    "numero": 3,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1333,
+      "secondes": 2.88950154199847,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"servir la clientèle dans un commerce d'alimentation\",\n      \"citation\": \"commis dans une épicerie\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"jouer à des jeux\",\n      \"citation\": \"jouer à des jeux\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "servir la clientèle dans un commerce d'alimentation",
+        "citation": "commis dans une épicerie",
+        "source": "expériences"
+      },
+      {
+        "texte": "jouer à des jeux",
+        "citation": "jouer à des jeux",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "00014.00",
+      "51120.01",
+      "62101.00",
+      "21232.00",
+      "41406.01"
+    ]
+  },
+  {
+    "numero": 4,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1467,
+      "secondes": 6.673733791998529,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"analyser les statistiques de publications\",\n      \"citation\": \"Analyse des statistiques de publications\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"gérer une communauté en ligne pour une marque\",\n      \"citation\": \"Stage en gestion de communauté pour une marque de cosmétiques\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"comprendre le comportement des consommateurs\",\n      \"citation\": \"Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"créer des campagnes sur les réseaux sociaux\",\n      \"citation\": \"Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "analyser les statistiques de publications",
+        "citation": "Analyse des statistiques de publications",
+        "source": "expériences"
+      },
+      {
+        "texte": "gérer une communauté en ligne pour une marque",
+        "citation": "Stage en gestion de communauté pour une marque de cosmétiques",
+        "source": "expériences"
+      },
+      {
+        "texte": "comprendre le comportement des consommateurs",
+        "citation": "Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "créer des campagnes sur les réseaux sociaux",
+        "citation": "Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "21210.02",
+      "00014.00",
+      "11202.00",
+      "41402.00",
+      "41404.00"
+    ]
+  },
+  {
+    "numero": 5,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1465,
+      "secondes": 5.714674832997844,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"préparer des budgets pour des projets environnementaux\",\n      \"citation\": \"Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"analyser des données financières pour des projets durables\",\n      \"citation\": \"La finance durable et la lutte contre les changements climatiques. Je veux que l'argent serve à financer des projets utiles.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"rédaction de rapports sur des projets environnementaux\",\n      \"citation\": \"Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "préparer des budgets pour des projets environnementaux",
+        "citation": "Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.",
+        "source": "expériences"
+      },
+      {
+        "texte": "analyser des données financières pour des projets durables",
+        "citation": "La finance durable et la lutte contre les changements climatiques. Je veux que l'argent serve à financer des projets utiles.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "rédaction de rapports sur des projets environnementaux",
+        "citation": "Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "21202.00",
+      "21211.00",
+      "11101.02",
+      "11101.01",
+      "41401.00"
+    ]
+  },
+  {
+    "numero": 6,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1496,
+      "secondes": 6.716137082999921,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"jouer dans une troupe de théâtre amateur\",\n      \"citation\": \"je joue dans une troupe amateur depuis le secondaire\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"improviser sur scène\",\n      \"citation\": \"Le théâtre et l'improvisation\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"gérer les finances d'une organisation culturelle\",\n      \"citation\": \"Trésorier de ma troupe de théâtre\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"conseiller des clients sur des questions fiscales\",\n      \"citation\": \"Bénévole dans une clinique d'impôts pour des personnes à faible revenu\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"analyser des données financières\",\n      \"citation\": \"Analyse de données\",\n      \"source\": \"compétences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "jouer dans une troupe de théâtre amateur",
+        "citation": "je joue dans une troupe amateur depuis le secondaire",
+        "source": "intérêts"
+      },
+      {
+        "texte": "improviser sur scène",
+        "citation": "Le théâtre et l'improvisation",
+        "source": "intérêts"
+      },
+      {
+        "texte": "gérer les finances d'une organisation culturelle",
+        "citation": "Trésorier de ma troupe de théâtre",
+        "source": "expériences"
+      },
+      {
+        "texte": "conseiller des clients sur des questions fiscales",
+        "citation": "Bénévole dans une clinique d'impôts pour des personnes à faible revenu",
+        "source": "expériences"
+      },
+      {
+        "texte": "analyser des données financières",
+        "citation": "Analyse de données",
+        "source": "compétences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "50011.00",
+      "11102.00",
+      "11100.02",
+      "12200.00",
+      "00014.00"
+    ]
+  },
+  {
+    "numero": 7,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1399,
+      "secondes": 7.131450166001741,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"animer des ateliers et former des groupes\",\n      \"citation\": \"animateur d'ateliers pour les nouveaux étudiants\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"parler devant une foule\",\n      \"citation\": \"j'adore aussi animer des groupes et parler devant une foule\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"travailler de manière autonome et concentrée\",\n      \"citation\": \"j'aime travailler seul, concentré, sans interruption\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "animer des ateliers et former des groupes",
+        "citation": "animateur d'ateliers pour les nouveaux étudiants",
+        "source": "expériences"
+      },
+      {
+        "texte": "parler devant une foule",
+        "citation": "j'adore aussi animer des groupes et parler devant une foule",
+        "source": "intérêts"
+      },
+      {
+        "texte": "travailler de manière autonome et concentrée",
+        "citation": "j'aime travailler seul, concentré, sans interruption",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "41210.00",
+      "51114.03",
+      "41321.00",
+      "51113.00",
+      "50011.00"
+    ]
+  },
+  {
+    "numero": 8,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1354,
+      "secondes": 6.708097709000867,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"guider des touristes dans une ville\",\n      \"citation\": \"I worked two summers as a tour guide in Barcelona.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"communiquer en plusieurs langues : anglais, espagnol, catalan\",\n      \"citation\": \"I speak English, Spanish and Catalan.\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "guider des touristes dans une ville",
+        "citation": "I worked two summers as a tour guide in Barcelona.",
+        "source": "expériences"
+      },
+      {
+        "texte": "communiquer en plusieurs langues : anglais, espagnol, catalan",
+        "citation": "I speak English, Spanish and Catalan.",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "51101.02",
+      "51114.03",
+      "41403.04",
+      "11202.00",
+      "00014.00"
+    ]
+  },
+  {
+    "numero": 9,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1320,
+      "secondes": 5.430165917001432,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"livraison de marchandises\",\n      \"citation\": \"livreur 1 an\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"gestion de la logistique\",\n      \"citation\": \"jaime les camion pis la logistique\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "livraison de marchandises",
+        "citation": "livreur 1 an",
+        "source": "expériences"
+      },
+      {
+        "texte": "gestion de la logistique",
+        "citation": "jaime les camion pis la logistique",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "13201.02",
+      "13201.01",
+      "12013.00",
+      "10012.00",
+      "60010.00"
+    ]
+  },
+  {
+    "numero": 10,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1408,
+      "secondes": 10.617156666998198,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"travailler dans le domaine de la santé\",\n      \"citation\": \"j'aime le domaine de la santé\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"gérer des projets d'aide aux gens\",\n      \"citation\": \"j'aimerais gérer des projets qui aident les gens\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"coordonner des activités dans un centre communautaire\",\n      \"citation\": \"coordonnatrice bénévole dans un centre communautaire\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "travailler dans le domaine de la santé",
+        "citation": "j'aime le domaine de la santé",
+        "source": "intérêts"
+      },
+      {
+        "texte": "gérer des projets d'aide aux gens",
+        "citation": "j'aimerais gérer des projets qui aident les gens",
+        "source": "intérêts"
+      },
+      {
+        "texte": "coordonner des activités dans un centre communautaire",
+        "citation": "coordonnatrice bénévole dans un centre communautaire",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "21120.00",
+      "41403.05",
+      "40030.00",
+      "41404.00",
+      "40010.00"
+    ]
+  }
+]

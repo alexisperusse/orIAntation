@@ -23,7 +23,9 @@
 | Fichier ou dossier | Rôle |
 |---|---|
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
-| `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`). `decouper_profil()` : pistes avec citation vérifiée, et retour automatique au découpage par phrases. La clé est lue dans le fichier caché, jamais affichée. |
+| `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
+| `profils_dev/` | 10 profils de **développement** (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache) et diagnostics. |
+| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage). |
 | `prompts/` | Consignes données au modèle de langage (`decoupage.md`), séparées du code. |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
 | `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
@@ -47,11 +49,14 @@
   - International ;
   - Création et culture ;
   - Société (Éducation, Santé et services sociaux, Environnement, Sports et loisirs).
-- **Morceaux du profil** : chaque phrase des intérêts et des expériences, plus un morceau pour les compétences, qui compte seulement dans la fusion. Le programme, l'année, la spécialisation et « ce que tu ne veux pas » ne sont pas utilisés.
+- **Morceaux du profil** : les pistes du découpage par le modèle (ou, en plan B, chaque phrase des intérêts et des expériences), plus un morceau pour les compétences, qui compte seulement dans la fusion. Le découpage est gardé dans un cache **en mémoire seulement** (clé : texte exact envoyé au modèle). Le programme, l'année, la spécialisation et « ce que tu ne veux pas » ne sont pas utilisés.
 - **Ordre fixe des 5 pistes, avec étiquettes** :
-  - avec une spécialisation : 2 « Proche de ce que tu as écrit », 2 « Dans ta spécialisation » (cherchées parmi toutes les professions), 1 « Piste moins évidente » ;
+  - avec une spécialisation : 2 « Proche de ce que tu as écrit », 2 « Dans ta spécialisation », 1 « Piste moins évidente » ;
   - avec « Je ne sais pas encore » : 4 « Proche » et 1 « Piste moins évidente ».
-  - La piste moins évidente vient d'une famille **absente des 4 autres** et différente de celle de la spécialisation.
+  - **Depuis le lot 2 (2026-11-24) :** les places « Dans ta spécialisation » sont cherchées **seulement parmi les 20 candidates** ; une place libre revient à la candidate suivante, avec l'étiquette « Proche ».
+  - La piste moins évidente vient d'une famille **absente des 4 autres** et différente de celle de la spécialisation, choisie parmi les candidates **reliées à une piste du découpage** (pas au bloc des compétences). S'il n'y en a aucune, règle de secours : parmi toutes les professions.
+- **Affichage (lot 2) :** « D'après » toujours affiché ; une carte reliée au bloc des compétences affiche « Liée aux compétences que tu as cochées : … » ; la section « Ce que nous avons compris de ton profil » est ouverte par défaut ; message du plan B : « Ton texte est court : nous avons utilisé tes phrases telles quelles. »
+- **Découpage (lot 2) :** citations comparées sans majuscules, accents, apostrophes, ponctuation ni s ou x final. Consignes : garder le verbe de l'étudiant, ne pas combiner une case cochée avec un intérêt, une piste par idée distincte (langues comprises), citation copiée fautes comprises, jamais de genre, d'origine, de religion, d'âge ni d'état de santé, moins de pistes si le profil est mince.
 - **Seuil provisoire `SEUIL_DEMARQUAGE = 2.5`**, fixé à partir de 11 exemples après un test raté. **Il doit être vérifié sur les 30 profils d'évaluation.**
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;

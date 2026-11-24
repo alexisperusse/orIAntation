@@ -195,6 +195,63 @@ Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai 
   - le fait que les pistes changent pour un profil riche.
 - **Confidentialité :** rien n'est écrit sur le disque. En revanche, le contenu du cache, avec les pistes et les citations, reste en mémoire du serveur jusqu'à son arrêt, et il est partagé entre les sessions.
 
+## Lot 2, 23 novembre
+
+(Mesure faite le 24 novembre : `profils_dev/rejeu_2026-11-24_tous_x1.md`, 10 appels, fournisseur DeepInfra pour les 10.)
+
+### Ce qui a changé
+
+- **A. Citations tolérantes** (`llm.py`, commit `60ee476`). La citation et le profil sont nettoyés de la même façon : minuscules, sans accents, sans apostrophes, sans ponctuation, et sans s ou x final. « j'aime les camions » passe maintenant contre « jaime les camion pis la logistique ». Les citations inventées restent rejetées.
+- **B. Consignes** (`prompts/decoupage.md`, commit `d378195`). Six règles ajoutées, chacune avec un exemple :
+  - garder le verbe de l'étudiant ;
+  - ne pas combiner une case cochée avec un intérêt ;
+  - une piste par idée distincte, langues comprises, sans doublon ;
+  - copier la citation fautes comprises ;
+  - jamais de genre, d'origine, de religion, d'âge ni d'état de santé ;
+  - moins de pistes si le profil est mince.
+
+  Le nombre de pistes passe de « 3 à 6 » à « au plus 6, habituellement 3 à 6 ».
+- **C. Règles d'affichage** (`app.py`, commit `f9a90ec`).
+  - La piste moins évidente est choisie parmi les candidates reliées à une piste du découpage, et non au bloc des compétences, en gardant la règle de la famille absente.
+  - Les places « Dans ta spécialisation » sont prises seulement parmi les 20 candidates. Sinon, la place revient à la candidate suivante, avec l'étiquette « Proche ».
+- **D. Affichage** (`app.py` et `llm.py`, commit `b03bcd6`).
+  - « D'après » est toujours affiché.
+  - Une carte reliée au bloc des compétences affiche « Liée aux compétences que tu as cochées : … ».
+  - La section « Ce que nous avons compris » est ouverte par défaut.
+  - Nouveau message du plan B : « Ton texte est court : nous avons utilisé tes phrases telles quelles. »
+- **Tests hors ligne :** 63 tests, tous réussis : 20 dans `tester_decoupage.py --secours`, 26 dans `tester_stabilite.py` et 17 dans `tester_lot2.py`.
+
+### Résultats sur les 10 profils de développement
+
+| # | Plan B | Pistes | 5 professions (P = Proche, S = Spécialisation, M = Piste moins évidente) |
+|---|---|---|---|
+| 1 | non | modérer une communauté de joueurs ; composer de la musique électronique ; analyser les facteurs de succès des jeux vidéo ; animer des soirées en tant que DJ | P Directeur des affaires électroniques ; P Producteur de films, télé, radio et jeux vidéo ; P Directeur de services d'hébergement ; P Rédacteur (non technique) ; M Directeur de programmes de sports et de loisirs |
+| 2 | non | organiser le travail d'une équipe ; trouver des façons de faire plus efficaces ; planifier les horaires et les commandes | P Coordonnateur de la logistique de la production ; P Superviseur, chaîne d'approvisionnement ; S Adjoint de direction ; S Agent d'administration ; M Planificateur de congrès et d'événements |
+| 3 | non | servir la clientèle dans un commerce d'alimentation ; jouer à des jeux | P Cadre supérieur (commerce) ; P Producteur de films… et jeux vidéo ; P Acheteur des commerces de détail et de gros ; P Développeur de logiciels ; M Expert-conseil en programmes sportifs |
+| 4 | non | analyser les statistiques de publications ; gérer une communauté en ligne pour une marque ; comprendre le comportement des consommateurs ; créer des campagnes sur les réseaux sociaux | P Statisticien ; P Cadre supérieur (commerce) ; S Professionnel en publicité, marketing et RP ; S Agent de développement économique et analyste en marketing ; M Recherchiste en politiques de la santé |
+| 5 | non | préparer des budgets pour des projets environnementaux ; analyser des données financières pour des projets durables ; rédaction de rapports sur des projets environnementaux | P Urbaniste ; P Scientifique des données ; S Analyste en placements ; S Analyste financier ; M Économiste et analyste des politiques économiques |
+| 6 | non | jouer dans une troupe de théâtre amateur ; improviser sur scène ; gérer les finances d'une organisation culturelle ; conseiller des clients sur des questions fiscales ; analyser des données financières | P Directeur d'édition, de cinéma ou d'arts de la scène ; P Conseiller financier ; S Comptable (bloc des compétences) ; S Technicien en comptabilité ; M Cadre supérieur (commerce) |
+| 7 | non | animer des ateliers et former des groupes ; parler devant une foule ; travailler de manière autonome et concentrée | P Enseignant au collégial ou en formation professionnelle ; P Interprète ; S Conseiller en développement de carrière ; **P** Journaliste (place de spécialisation remplacée) ; M Directeur d'édition, de cinéma ou d'arts de la scène |
+| 8 | non | guider des touristes dans une ville ; **communiquer en plusieurs langues : anglais, espagnol, catalan** | P Conservateur de musées ; **P Interprète** ; S Consultant en immigration ; **P** Professionnel en publicité (place de spécialisation remplacée) ; M Cadre supérieur (commerce) |
+| 9 | **non** | livraison de marchandises ; gestion de la logistique | P Coordonnateur de la logistique du transport ; P Coordonnateur de la logistique de la production ; S Superviseur, chaîne d'approvisionnement ; S Directeur des achats ; M Directeur des ventes corporatives |
+| 10 | non | travailler dans le domaine de la santé ; gérer des projets d'aide aux gens ; coordonner des activités dans un centre communautaire | P Professionnel en santé et sécurité environnementale ; P Agent de projets d'aide internationaux ; P Directeur des services sociaux et communautaires ; P Recherchiste en politiques de la santé ; M Gestionnaire public en programmes sociaux et de santé |
+
+### Constats
+
+- **Le profil 9 passe sans plan B**, et le modèle a copié la citation fautes comprises. Aucun plan B sur les 10 profils, et aucune piste rejetée.
+- **« concevoir », « enseigner » et « diriger » n'apparaissent dans aucune piste.** Le profil 3 garde « jouer à des jeux ». Le profil 7 garde « animer ».
+- **Le profil 8 a enfin une piste sur les langues**, et Interprète est affichée.
+- **Aucune piste ne mentionne le genre ni l'origine** (profil 10).
+- **La piste moins évidente n'est plus jamais reliée au bloc des compétences.** La règle de secours n'a servi pour aucun profil. Gestionnaire de systèmes informatiques n'apparaît plus du tout, mais Cadre supérieur (commerce) reste dans 4 profils (3, 4, 6 et 8), dont 2 fois comme piste moins évidente (6 et 8).
+- **Places de spécialisation :** 2 places ont été remplacées par une « Proche » (profils 7 et 8). Courtier maritime et Actuaire ne sont plus affichés.
+- **Reste à voir :**
+  - les pistes en double avec la même citation (profils 4 et 5), malgré la règle 3 ;
+  - « Directeur des affaires électroniques » (piège de mot) et « Directeur de services d'hébergement » pour le profil 1 ;
+  - « Professionnel en santé et sécurité environnementale » 1er pour le profil 10 ;
+  - Développeur de logiciels relié à « jouer à des jeux » (profil 3).
+- **Coût :** environ 1 400 jetons par appel, contre environ 1 000 avant, parce que les consignes sont plus longues. Temps : de 2,9 à 10,6 s.
+- ⚠️ Ces profils de développement ont servi à écrire les règles et les exemples des consignes. Leurs résultats sont donc **optimistes**. L'évaluation se fera sur les 30 profils séparés.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
