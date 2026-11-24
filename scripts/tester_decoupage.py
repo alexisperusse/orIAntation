@@ -88,7 +88,7 @@ PROFILS = [
 def charger_choix_de_app():
     """Prend dans app.py les constantes et la fonction choisir_resultats, sans lancer Streamlit."""
     source = (RACINE / "app.py").read_text(encoding="utf-8")
-    noms = {"SPECIALISATION_VERS_DOMAINE", "FAMILLES", "PROCHE", "SPECIALISATION", "PISTE"}
+    noms = {"SPECIALISATION_VERS_DOMAINE", "FAMILLES", "PROCHE", "SPECIALISATION", "PISTE", "PREFIXE_COMPETENCES"}
     gardes = [
         noeud
         for noeud in ast.parse(source).body

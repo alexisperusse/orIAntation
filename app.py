@@ -107,6 +107,9 @@ FAMILLES = {
 }
 
 NOMBRE_CANDIDATES = 20
+# Début du morceau des compétences (texte cherché par BGE-M3 : ne pas le changer
+# sans recalculer les résultats). À l'écran, il est remplacé par une phrase plus claire.
+PREFIXE_COMPETENCES = "Mes compétences : "
 NOMBRE_APPELLATIONS = 3
 
 # Étiquettes affichées sur chaque profession : (texte, style de pilule dans interface.py).
@@ -351,7 +354,7 @@ def morceau_competences(profil):
     """Un seul texte avec les compétences. Trop général : il compte seulement dans la fusion."""
     if not profil["competences"]:
         return ()
-    return ("Mes compétences : " + ", ".join(profil["competences"]),)
+    return (PREFIXE_COMPETENCES + ", ".join(profil["competences"]),)
 
 
 @st.cache_resource(show_spinner="Chargement du modèle de recherche (une seule fois)...")
@@ -371,18 +374,24 @@ def choisir_resultats(analyse, domaine_specialisation):
     Avec une spécialisation :
       1-2. « Proche de ce que tu as écrit » : les 2 premières candidates ;
       3-4. « Dans ta spécialisation » : les 2 meilleures du domaine de la
-           spécialisation, cherchées parmi TOUTES les professions ;
-      5.   « Piste moins évidente » : la meilleure d'une famille absente des
-           professions 1 à 4 et différente de celle de la spécialisation,
-           cherchée parmi TOUTES les professions.
+           spécialisation, cherchées SEULEMENT parmi les 20 candidates (dans
+           l'ordre du classement fusionné). S'il en manque, chaque place libre
+           revient à la candidate suivante, avec l'étiquette « Proche » ;
+      5.   « Piste moins évidente » : voir plus bas.
     Sans spécialisation (« Je ne sais pas encore ») :
       1-4. « Proche de ce que tu as écrit » : les 4 premières candidates ;
-      5.   « Piste moins évidente » : la meilleure d'une famille absente des
-           professions 1 à 4, cherchée parmi TOUTES les professions.
+      5.   « Piste moins évidente » : voir plus bas.
+
+    Piste moins évidente : la meilleure (ordre du classement fusionné) d'une famille
+    absente des professions 1 à 4 et différente de celle de la spécialisation,
+    choisie parmi les candidates reliées à une piste du découpage (pas au bloc des
+    compétences). S'il n'y en a aucune, règle de secours : la meilleure d'une famille
+    absente parmi TOUTES les professions ; elle est alors marquée « piste_secours ».
 
     Renvoie une liste de (profession, étiquette).
     """
     candidates, classement = analyse["candidates"], analyse["classement"]
+    par_code = {p["code"]: p for p in candidates}
     choisies = []
     codes = set()
 
@@ -390,28 +399,40 @@ def choisir_resultats(analyse, domaine_specialisation):
         choisies.append((profession, etiquette))
         codes.add(profession["code"])
 
+    def candidate_suivante():
+        return next((p for p in candidates if p["code"] not in codes), None)
+
     nombre_proches = 4 if domaine_specialisation is None else 2
     for profession in candidates[:nombre_proches]:
         ajouter(profession, PROCHE)
 
     if domaine_specialisation is not None:
         dans_le_domaine = [
-            p for p in classement if p["domaine"] == domaine_specialisation and p["code"] not in codes
+            par_code[p["code"]]
+            for p in classement
+            if p["code"] in par_code and p["domaine"] == domaine_specialisation and p["code"] not in codes
         ]
-        for profession in dans_le_domaine[:2]:
-            ajouter(profession, SPECIALISATION)
+        for place in range(2):
+            if place < len(dans_le_domaine):
+                ajouter(dans_le_domaine[place], SPECIALISATION)
+            elif (suivante := candidate_suivante()) is not None:
+                ajouter(suivante, PROCHE)
 
     # La piste moins évidente vient d'une famille ABSENTE de toutes les professions
     # déjà choisies, et différente de la famille de la spécialisation.
-    # (Il y a 7 familles et au plus 5 familles à éviter : on trouve toujours une piste.)
     familles_a_eviter = {FAMILLES.get(p["domaine"]) for p, _ in choisies}
     if domaine_specialisation is not None:
         familles_a_eviter.add(FAMILLES.get(domaine_specialisation))
 
-    piste = next(
-        (p for p in classement if FAMILLES.get(p["domaine"]) not in familles_a_eviter and p["code"] not in codes),
-        None,
-    )
+    def permise(p):
+        return FAMILLES.get(p["domaine"]) not in familles_a_eviter and p["code"] not in codes
+
+    reliees = {
+        p["code"]: p for p in candidates if not p["morceau"].startswith(PREFIXE_COMPETENCES)
+    }
+    piste = next((reliees[p["code"]] for p in classement if p["code"] in reliees and permise(p)), None)
+    if piste is None:  # règle de secours (7 familles, au plus 5 à éviter : on trouve toujours)
+        piste = next((dict(p, piste_secours=True) for p in classement if permise(p)), None)
     if piste is not None:
         ajouter(piste, PISTE)
     return choisies
