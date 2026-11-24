@@ -119,6 +119,7 @@ SPECIALISATION = ("Dans ta spécialisation", "specialisation")
 PISTE = ("Piste moins évidente", "piste")
 
 MESSAGE_ATTENTE = "On lit attentivement ton profil… Ça prend quelques secondes, merci de ta patience !"
+MESSAGE_ATTENTE_CHOIX = "On choisit les métiers les plus parlants pour toi…"
 
 ACCROCHE = (
     "Tes intérêts, tes expériences et tes forces ont quelque chose à dire. "
@@ -168,8 +169,9 @@ def afficher_consentement():
         st.markdown(
             "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
             "- Tes réponses restent seulement dans cette session : rien n'est sauvegardé.\n"
-            "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences et ce que "
-            "tu ne veux pas sont envoyés à un modèle de langage (Mistral Small 3.2, par OpenRouter). "
+            "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
+            "tu ne veux pas, ta spécialisation et ton année sont envoyés à un modèle de langage "
+            "(Mistral Small 3.2, par OpenRouter). "
             "On demande un fournisseur qui ne collecte pas ces données. "
             "N'écris pas ton nom ni d'informations personnelles.\n"
             "- Les professions proposées sont des pistes à explorer, pas des verdicts."
@@ -333,21 +335,38 @@ def cache_decoupage():
     return {"donnees": collections.OrderedDict(), "verrou": threading.Lock()}
 
 
-def decoupage_en_cache(profil):
+def resultat_en_cache(texte_envoye, calcul, message_attente):
+    """Cherche dans le cache en mémoire (clé : empreinte du texte exact envoyé au modèle).
+
+    Sert au découpage et au choix final. Un résultat de plan B n'est jamais gardé.
+    """
     cache = cache_decoupage()
-    cle = hashlib.sha256(llm.texte_envoye(profil).encode("utf-8")).hexdigest()
+    cle = hashlib.sha256(texte_envoye.encode("utf-8")).hexdigest()
     with cache["verrou"]:
         if cle in cache["donnees"]:
             cache["donnees"].move_to_end(cle)
             return copy.deepcopy(cache["donnees"][cle])
-    with st.spinner(MESSAGE_ATTENTE):
-        resultat = llm.decouper_profil(profil)
+    with st.spinner(message_attente):
+        resultat = calcul()
     if not resultat.get("plan_b"):
         with cache["verrou"]:
             cache["donnees"][cle] = copy.deepcopy(resultat)
             while len(cache["donnees"]) > TAILLE_CACHE_DECOUPAGE:
                 cache["donnees"].popitem(last=False)
     return resultat
+
+
+def decoupage_en_cache(profil):
+    return resultat_en_cache(
+        "decoupage:" + llm.texte_envoye(profil), lambda: llm.decouper_profil(profil), MESSAGE_ATTENTE
+    )
+
+
+def choix_en_cache(decoupage, specialisation, domaine, annee, fiches):
+    arguments = (decoupage, specialisation, domaine, annee, fiches)
+    return resultat_en_cache(
+        "choix:" + llm.texte_envoye_choix(*arguments), lambda: llm.choisir_final(*arguments), MESSAGE_ATTENTE_CHOIX
+    )
 
 
 def morceau_competences(profil):
@@ -455,11 +474,33 @@ def afficher_compris(decoupage):
                 st.caption(decoupage["message"])
 
 
-def afficher_profession(position, profession, etiquette, specialisation, citations):
+def resultats_finaux(analyse, domaine, specialisation, decoupage):
+    """Les 5 professions affichées : (profession, étiquette, explication ou None), et un message.
+
+    D'abord le choix final par le modèle parmi les 20 candidates (llm.choisir_final).
+    Si sa réponse est inutilisable, retour aux règles d'affichage (choisir_resultats),
+    sans explication, avec le message llm.MESSAGE_CHOIX_SECOURS.
+    """
+    candidates = analyse["candidates"]
+    fiches = [llm.fiche_candidate(p, FAMILLES.get(p["domaine"], "?"), PREFIXE_COMPETENCES) for p in candidates]
+    annee = st.session_state.get("rep_annee")
+    choix = choix_en_cache(decoupage, specialisation, domaine, annee, fiches)
+    if choix["plan_b"]:
+        return [(p, e, None) for p, e in choisir_resultats(analyse, domaine)], choix["message"]
+    par_code = {p["code"]: p for p in candidates}
+    etiquettes = {PROCHE[0]: PROCHE, SPECIALISATION[0]: SPECIALISATION, PISTE[0]: PISTE}
+    ordre = [PROCHE, SPECIALISATION, PISTE]  # ordre fixe d'affichage
+    resultats = [(par_code[c["code"]], etiquettes[c["etiquette"]], c["explication"]) for c in choix["choix"]]
+    return sorted(resultats, key=lambda r: ordre.index(r[1])), None
+
+
+def afficher_profession(position, profession, etiquette, specialisation, citations, explication=None):
     texte, style_pilule = etiquette  # textes et styles fixes, jamais un texte de l'étudiant
     with st.container(key=f"carte_resultat_{position}"):
         html(interface.pilule(style_pilule, texte))
         st.subheader(profession["titre"], anchor=False)
+        if explication:  # écrite par le modèle (choix final)
+            st.write(f"**Pourquoi :** {explication}")
         st.caption(f"Domaine : {profession['domaine']}")
         st.write(profession["enonce"])
         appellations = profession["appellations"][:NOMBRE_APPELLATIONS]
@@ -507,8 +548,11 @@ def afficher_resultats():
             "Ce sont des pistes, pas des verdicts : prends le temps de lire chacune."
         )
         afficher_compris(decoupage)
-        for position, (profession, etiquette) in enumerate(choisir_resultats(analyse, domaine), 1):
-            afficher_profession(position, profession, etiquette, specialisation, citations)
+        resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
+        if message:
+            st.caption(message)
+        for position, (profession, etiquette, explication) in enumerate(resultats, 1):
+            afficher_profession(position, profession, etiquette, specialisation, citations, explication)
         html(
             '<p class="oria-source">Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '
             "Les titres au singulier et les domaines sont un classement propre à ce prototype.</p>"

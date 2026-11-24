@@ -122,8 +122,84 @@ def tests_appel():
         llm.client_openrouter = original
 
 
+def tests_page():
+    import re
+
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    print("\nB. Page de résultats (faux modèle, sans réseau)")
+    consignes_choix = (RACINE / "prompts/choix_final.md").read_text(encoding="utf-8")
+    decoupage = json.dumps({"pistes": [
+        {"texte": "organiser des événements", "citation": "J'aime organiser des événements", "source": "intérêts"},
+        {"texte": "bénévolat dans un festival", "citation": "Bénévole au festival de musique", "source": "expériences"},
+    ], "a_eviter": []})
+    appels = {"decoupage": 0, "choix": 0}
+
+    def faux(choix_valide=True, decoupage_en_panne=False):
+        def demander(messages, *_a, **_k):
+            if messages[0]["content"] == consignes_choix:
+                appels["choix"] += 1
+                if not choix_valide:
+                    return {"texte": '{"choix": []}', "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
+                codes = re.findall(r"^- code (\S+) \|", messages[1]["content"], flags=re.M)
+                # Donnés volontairement dans le désordre : l'application doit les remettre dans l'ordre fixe.
+                choix = [(codes[4], M, "Tu as écrit « Bénévole au festival »."), (codes[0], P, "Tu as écrit « organiser »."),
+                         (codes[1], P, "Lien avec ta piste."), (codes[2], P, "Autre lien."), (codes[3], P, "Encore un lien.")]
+                return {"texte": reponse(choix), "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
+            appels["decoupage"] += 1
+            if decoupage_en_panne:
+                raise RuntimeError("service absent")
+            return {"texte": decoupage, "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
+        return demander
+
+    def page(demander, vider=True):
+        llm.demander = demander
+        if vider:
+            st.cache_resource.clear()
+        at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=180)
+        at.session_state["ecran"] = 7
+        for cle, valeur in {"rep_annee": "1re année", "rep_specialisation": "Je ne sais pas encore",
+                            "rep_interets": "J'aime organiser des événements.",
+                            "rep_experiences": "Bénévole au festival de musique.", "rep_competence_4": True}.items():
+            at.session_state[cle] = valeur
+        at.run()
+        return at
+
+    original = llm.demander
+    try:
+        at = page(faux())
+        pourquoi = [m.value for m in at.markdown if m.value.startswith("**Pourquoi :**")]
+        verifier("aucune erreur", not at.exception, [e.value for e in at.exception])
+        verifier("5 cartes avec « Pourquoi : » et l'explication", len(pourquoi) == 5, pourquoi)
+        etiquettes = re.findall(r"oria-pilule[^>]*>([^<]+)<", "".join(m.value for m in at.markdown))
+        verifier("ordre fixe : les « Proche » d'abord, la piste moins évidente à la fin",
+                 etiquettes[-1] == M and set(etiquettes[:4]) == {P}, etiquettes)
+        verifier("pas de message de secours", not any(c.value == llm.MESSAGE_CHOIX_SECOURS for c in at.caption))
+
+        appels.update(decoupage=0, choix=0)
+        page(faux(), vider=False)
+        verifier("2e session, même profil : aucun nouvel appel (cache du découpage et du choix)",
+                 appels == {"decoupage": 0, "choix": 0}, appels)
+
+        at = page(faux(choix_valide=False))
+        verifier("choix final inutilisable -> message « Nous avons classé… »",
+                 any(c.value == llm.MESSAGE_CHOIX_SECOURS for c in at.caption))
+        verifier("… et 5 cartes sans « Pourquoi : » (règles d'affichage)",
+                 len([s for s in at.subheader]) == 5 and not any(m.value.startswith("**Pourquoi") for m in at.markdown))
+
+        at = page(faux(decoupage_en_panne=True))
+        discrets = [c.value for e in at.expander for c in e.caption]
+        verifier("service absent pour le découpage -> « Le service d'analyse ne répond pas… »",
+                 llm.MESSAGE_SECOURS_SERVICE in discrets, discrets)
+    finally:
+        llm.demander = original
+        st.cache_resource.clear()
+
+
 if __name__ == "__main__":
     tests_verification()
     tests_appel()
+    tests_page()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
