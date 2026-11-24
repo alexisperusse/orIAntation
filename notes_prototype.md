@@ -286,6 +286,44 @@ Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai 
 - **Coût :** environ 3 200 jetons par choix final, en plus des 1 400 du découpage. Temps : de 3,7 à 6,2 s de plus par profil.
 - ⚠️ Ces profils sont des profils de développement. Les exemples des consignes s'en inspirent, donc les résultats sont optimistes.
 
+## Lot 3b, 24 novembre
+
+### Ce qui a changé (commit `3cbac89`)
+
+1. **Deuxième essai.** Si la réponse du choix final est illisible ou invalide, `llm.choisir_final()` refait **un seul** essai avant de revenir aux règles d'affichage. Une erreur du service ne donne pas de 2e essai. Le résultat note `essais`, `deuxieme_essai` et la raison du 1er échec.
+2. **Étiquette corrigée.** « Dans ta spécialisation » donnée à une profession hors du domaine de la spécialisation devient « Proche de ce que tu as écrit ». Le domaine vient de la correspondance `SPECIALISATION_VERS_DOMAINE` déjà présente dans `app.py`. Le nombre de corrections est noté dans `etiquettes_changees`.
+3. La famille absente n'est **pas exigée** pour la piste moins évidente. Elle reste un objectif dans les consignes.
+4. **Consignes :** une explication = une seule phrase, 25 mots au plus, avec un exemple trop long et un exemple court. Les explications longues ne sont pas coupées.
+
+**Tests hors ligne :** 99 en tout, tous réussis. 9 sont nouveaux, dans `tester_lot3.py` (2e essai, pas de 2e essai si le service est absent, étiquettes corrigées).
+
+### Mesure (`profils_dev/rejeu_2026-11-24_tous_x1_3.md`, 21 appels, DeepInfra)
+
+- **Retours aux règles : 0 sur 10**, contre 2 au lot 3.
+- **2e essai : 1 fois** (profil 5 : un code en double au 1er essai, réponse valide au 2e).
+- **Étiquettes changées : 4** (1 au profil 2, 1 au profil 5, 2 au profil 8).
+- **Explications de plus de 25 mots : 1 sur 50**, contre 8 sur 40 au lot 3.
+- **Cadre supérieur (commerce) : 0.**
+- Pour garantir le plafond de 25 appels, la mesure a été lancée avec un compteur qui aurait bloqué tout appel au-delà de 25. Il n'a pas servi.
+
+| # | 5 professions (P = Proche, S = Spécialisation, M = Piste moins évidente ; * = étiquette changée) |
+|---|---|
+| 1 | P Producteur de films… et jeux vidéo ; P Planificateur d'événements ; P Développeur de logiciels ; P Directeur d'arts de la scène ; M Publicité, marketing et RP |
+| 2 | P Logistique de la production ; P Adjoint de direction ; P* Logistique du transport ; S Services-conseils en gestion ; M Directeur des ressources humaines |
+| 3 | P Acheteur ; P Producteur de films… et jeux vidéo ; P Superviseur du service à la clientèle ; P Agent en approvisionnement ; M Conservateur de musées |
+| 4 | P Publicité, marketing et RP ; P Analyste en marketing ; S Concepteur-rédacteur publicitaire ; S Représentant des ventes de gros ; M Journaliste |
+| 5 | P Analyste financier ; P Analyste en placements ; P* Économiste ; P Santé et sécurité environnementale ; M Urbaniste |
+| 6 | P Analyste financier ; P Conseiller financier ; P Directeur financier ; S Comptable ; M Directeur d'arts de la scène |
+| 7 | P Enseignant au collégial ; P Journaliste ; P Agent en approvisionnement ; S Conseiller en carrière ; M Directeur d'arts de la scène |
+| 8 | P Consultant en immigration ; P Interprète ; P* Publicité, marketing et RP ; P* Journaliste ; M Conservateur de musées |
+| 9 | P Logistique du transport ; P Logistique de la production ; S Chaîne d'approvisionnement ; S Agent en approvisionnement ; M Adjoint de direction |
+| 10 | P Projets d'aide internationaux ; P Services sociaux et communautaires ; P Planificateur de services sociaux ; P Recherchiste en santé ; M Superviseur de programmes de sports et de loisirs |
+
+**Reste à voir :**
+- Agent en approvisionnement pour le profil 7 (contradictoire) ;
+- Conservateur de musées comme piste moins évidente pour le profil 3 ;
+- au profil 8, deux places « Dans ta spécialisation » remplacées par des « Proche ». Affaires internationales ne compte que 5 professions.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
