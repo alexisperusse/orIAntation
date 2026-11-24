@@ -132,7 +132,7 @@ def tests_llm():
         ]:
             avec_client(FauxClient(erreur=erreur))
             d = llm.decouper_profil(PROFIL)
-            ok = d["plan_b"] and d["pistes"] == phrases and d["message"] == llm.MESSAGE_SECOURS and d["brut"] is None
+            ok = d["plan_b"] and d["pistes"] == phrases and d["message"] == llm.MESSAGE_SECOURS_SERVICE and d["brut"] is None
             verifier(f"{nom} -> plan B", ok, d.get("detail"))
         verifier("le code HTTP est noté dans le détail", "503" in str(
             (avec_client(FauxClient(erreur=erreur_http(503))), llm.decouper_profil(PROFIL))[1]["detail"]))

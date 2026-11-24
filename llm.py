@@ -39,7 +39,15 @@ PREFERENCE_FOURNISSEUR = {
 DOSSIER_PROMPTS = Path(__file__).resolve().parent / "prompts"
 NOMBRE_MAX_PISTES = 6
 MIN_PISTES_VALIDES = 2  # en dessous, on revient au découpage par phrases
-MESSAGE_SECOURS = "Ton texte est court : nous avons utilisé tes phrases telles quelles."
+# Messages du plan B du découpage : texte trop court (ou réponse inutilisable),
+# ou service qui ne répond pas (erreur de connexion, d'OpenRouter ou clé absente).
+MESSAGE_SECOURS_COURT = "Ton texte est court : nous avons utilisé tes phrases telles quelles."
+MESSAGE_SECOURS_SERVICE = (
+    "Le service d'analyse ne répond pas pour l'instant : nous avons utilisé tes phrases telles quelles."
+)
+MESSAGE_SECOURS = MESSAGE_SECOURS_COURT  # ancien nom, gardé pour les tests existants
+# Message quand le choix final échoue : on revient aux règles d'affichage.
+MESSAGE_CHOIX_SECOURS = "Nous avons classé les professions sans explication pour l'instant."
 
 
 class CleManquante(RuntimeError):
@@ -274,6 +282,16 @@ def decoupage_par_phrases(profil: dict) -> dict:
     return {"pistes": pistes, "rejetees": [], "a_eviter": decouper_en_phrases(profil.get("a_eviter"))}
 
 
+def _detail_erreur(erreur: Exception) -> tuple[str, str]:
+    """(détail pour le terminal, raison) ; raison = « texte » (réponse inutilisable) ou « service »."""
+    if isinstance(erreur, ValueError):  # JSON illisible, trop peu de pistes valides…
+        return f"{type(erreur).__name__} : {erreur}", "texte"
+    if isinstance(erreur, CleManquante):
+        return f"{type(erreur).__name__} : {erreur}", "service"
+    code = getattr(erreur, "status_code", None)  # erreur de connexion ou d'OpenRouter
+    return type(erreur).__name__ + (f" (HTTP {code})" if code else ""), "service"
+
+
 def decouper_profil(profil: dict) -> dict:
     """Découpe le profil avec le modèle de langage (température 0).
 
@@ -305,19 +323,17 @@ def decouper_profil(profil: dict) -> dict:
             "secondes": resultat.get("secondes"),
         }
         decoupage = lire_json_decoupage(resultat["texte"], profil)
-        return {**decoupage, "methode": "modele", "plan_b": False, "message": None, "detail": None, **suivi}
+        return {**decoupage, "methode": "modele", "plan_b": False, "raison_plan_b": None,
+                "message": None, "detail": None, **suivi}
     except Exception as erreur:  # appel raté, fournisseur absent, clé manquante ou JSON invalide
-        if isinstance(erreur, (ValueError, CleManquante)):
-            detail = f"{type(erreur).__name__} : {erreur}"
-        else:  # erreur de connexion ou d'OpenRouter : le code HTTP aide au diagnostic
-            code = getattr(erreur, "status_code", None)
-            detail = type(erreur).__name__ + (f" (HTTP {code})" if code else "")
+        detail, raison = _detail_erreur(erreur)
         return {
             **decoupage_par_phrases(profil),
             "rejetees": getattr(erreur, "rejetees", []),
             "methode": "phrases",
             "plan_b": True,
-            "message": MESSAGE_SECOURS,
+            "raison_plan_b": raison,
+            "message": MESSAGE_SECOURS_COURT if raison == "texte" else MESSAGE_SECOURS_SERVICE,
             "detail": detail,
             "brut": None,
             "fournisseur": None,
@@ -326,6 +342,143 @@ def decouper_profil(profil: dict) -> dict:
             "secondes": None,
             **suivi,
         }
+
+
+# ---------------------------------------------------------------------------
+# Choix final : le modèle choisit et explique les 5 professions parmi les 20 candidates
+# ---------------------------------------------------------------------------
+
+ETIQUETTE_PROCHE = "Proche de ce que tu as écrit"
+ETIQUETTE_SPECIALISATION = "Dans ta spécialisation"
+ETIQUETTE_PISTE = "Piste moins évidente"
+ETIQUETTES = (ETIQUETTE_PROCHE, ETIQUETTE_SPECIALISATION, ETIQUETTE_PISTE)
+NOMBRE_CHOIX = 5
+LONGUEUR_DESCRIPTION = 220  # caractères de l'énoncé officiel envoyés pour chaque candidate
+
+
+def fiche_candidate(profession: dict, famille: str, prefixe_competences: str) -> dict:
+    """Ce qui est envoyé au modèle pour une candidate (préparé par app.py et rejouer.py)."""
+    enonce = " ".join((profession.get("enonce") or "").split())
+    if len(enonce) > LONGUEUR_DESCRIPTION:
+        enonce = enonce[:LONGUEUR_DESCRIPTION].rsplit(" ", 1)[0] + "…"
+    morceau = profession.get("morceau") or ""
+    if morceau.startswith(prefixe_competences):
+        piste = "compétences cochées : " + morceau[len(prefixe_competences):]
+    else:
+        piste = morceau
+    return {
+        "code": profession["code"],
+        "titre": profession["titre"],
+        "description": enonce,
+        "domaine": profession["domaine"],
+        "famille": famille,
+        "piste": piste,
+    }
+
+
+def message_choix(decoupage: dict, specialisation, domaine_specialisation, annee, fiches: list[dict]) -> str:
+    lignes = ["Pistes tirées du profil de l'étudiant :"]
+    lignes += [f"- {p['texte']} (d'après : « {p.get('citation') or p['texte']} »)" for p in decoupage.get("pistes", [])]
+    if not decoupage.get("pistes"):
+        lignes.append("- (aucune piste : l'étudiant a seulement coché des compétences)")
+    a_eviter = decoupage.get("a_eviter") or []
+    lignes += [
+        f"Ce que l'étudiant ne veut pas : {', '.join(a_eviter) if a_eviter else '(rien)'}",
+        f"Spécialisation envisagée : {specialisation or 'Je ne sais pas encore'}"
+        + (f" (domaine de professions : {domaine_specialisation})" if domaine_specialisation else
+           " (aucune spécialisation : n'utilise pas l'étiquette « Dans ta spécialisation »)"),
+        f"Année d'études : {annee or '(non précisée)'}",
+        "",
+        "Les 20 candidates :",
+    ]
+    for f in fiches:
+        lignes.append(
+            f"- code {f['code']} | {f['titre']} | domaine : {f['domaine']} | famille : {f['famille']} | "
+            f"reliée à : « {f['piste']} » | {f['description']}"
+        )
+    return "\n".join(lignes)
+
+
+def messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches) -> list[dict]:
+    consignes = (DOSSIER_PROMPTS / "choix_final.md").read_text(encoding="utf-8")
+    return [
+        {"role": "system", "content": consignes},
+        {"role": "user", "content": message_choix(decoupage, specialisation, domaine_specialisation, annee, fiches)},
+    ]
+
+
+def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation: bool = True) -> list[dict]:
+    """Vérifie la réponse du choix final. Lève ValueError si elle n'est pas utilisable.
+
+    Exigé : exactement 5 choix, 5 codes différents, tous parmi les candidates,
+    une étiquette valide et une explication non vide pour chacun. Sans spécialisation
+    (« Je ne sais pas encore »), l'étiquette « Dans ta spécialisation » n'est pas valide.
+    """
+    texte = re.sub(r"^```(?:json)?\s*|\s*```$", "", (texte or "").strip())
+    donnees = json.loads(texte)  # lève une ValueError si ce n'est pas du JSON
+    choix = donnees.get("choix") if isinstance(donnees, dict) else None
+    if not isinstance(choix, list):
+        raise ValueError("La réponse n'a pas de liste « choix ».")
+    if len(choix) != NOMBRE_CHOIX:
+        raise ValueError(f"{len(choix)} choix au lieu de {NOMBRE_CHOIX}.")
+    permises = set(ETIQUETTES) if avec_specialisation else {ETIQUETTE_PROCHE, ETIQUETTE_PISTE}
+    propres, vus = [], set()
+    for c in choix:
+        if not isinstance(c, dict):
+            raise ValueError("Un choix n'est pas un objet.")
+        code = str(c.get("code") or "").strip()
+        etiquette = str(c.get("etiquette") or "").strip()
+        explication = c.get("explication").strip() if isinstance(c.get("explication"), str) else ""
+        if code not in codes_candidates:
+            raise ValueError(f"Code inconnu : {code!r}.")
+        if code in vus:
+            raise ValueError(f"Code en double : {code}.")
+        if etiquette not in permises:
+            raise ValueError(f"Étiquette invalide : {etiquette!r}.")
+        if not explication:
+            raise ValueError(f"Explication vide pour {code}.")
+        vus.add(code)
+        propres.append({"code": code, "etiquette": etiquette, "explication": explication})
+    return propres
+
+
+def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fiches) -> dict:
+    """Demande au modèle les 5 professions finales parmi les candidates, avec une explication.
+
+    Renvoie un dictionnaire :
+    - choix   : liste de {"code", "etiquette", "explication"} (vide si plan B)
+    - plan_b  : True si la réponse est inutilisable : app.py revient alors aux règles d'affichage
+    - message : None, ou MESSAGE_CHOIX_SECOURS
+    - detail, brut, fournisseur, fin, jetons_total, secondes : pour le suivi
+    """
+    suivi = {"brut": None, "fournisseur": None, "fin": None, "jetons_total": None, "secondes": None}
+    try:
+        resultat = demander(
+            messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches),
+            temperature=0,
+            max_tokens=800,
+        )
+        suivi = {
+            "brut": resultat.get("texte"),
+            "fournisseur": resultat.get("fournisseur"),
+            "fin": resultat.get("fin"),
+            "jetons_total": resultat.get("jetons_total"),
+            "secondes": resultat.get("secondes"),
+        }
+        choix = lire_json_choix(resultat["texte"], [f["code"] for f in fiches], domaine_specialisation is not None)
+        return {"choix": choix, "plan_b": False, "message": None, "detail": None, **suivi}
+    except Exception as erreur:  # appel raté ou réponse invalide : retour aux règles d'affichage
+        detail, _raison = _detail_erreur(erreur)
+        return {"choix": [], "plan_b": True, "message": MESSAGE_CHOIX_SECOURS, "detail": detail, **suivi}
+
+
+def texte_envoye_choix(decoupage, specialisation, domaine_specialisation, annee, fiches) -> str:
+    """Le texte exact envoyé au modèle pour le choix final. Sert de clé de cache."""
+    return json.dumps(
+        messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches),
+        ensure_ascii=False,
+        sort_keys=True,
+    )
 
 
 def tester_connexion() -> None:
