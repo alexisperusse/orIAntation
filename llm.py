@@ -442,34 +442,69 @@ def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation
     return propres
 
 
+ESSAIS_CHOIX = 2  # 1 essai + 1 seul nouvel essai si la réponse est illisible ou invalide
+
+
+def corriger_etiquettes(choix: list[dict], fiches: list[dict], domaine_specialisation) -> int:
+    """« Dans ta spécialisation » donnée hors du domaine de la spécialisation -> « Proche ».
+
+    Le domaine de la spécialisation vient de SPECIALISATION_VERS_DOMAINE (app.py).
+    Modifie la liste en place et renvoie le nombre d'étiquettes changées.
+    """
+    domaines = {f["code"]: f["domaine"] for f in fiches}
+    changees = 0
+    for c in choix:
+        if c["etiquette"] == ETIQUETTE_SPECIALISATION and domaines.get(c["code"]) != domaine_specialisation:
+            c["etiquette"] = ETIQUETTE_PROCHE
+            c["etiquette_changee"] = True
+            changees += 1
+    return changees
+
+
 def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fiches) -> dict:
     """Demande au modèle les 5 professions finales parmi les candidates, avec une explication.
 
+    Si la réponse est illisible ou invalide (ValueError), un seul nouvel essai est fait.
+    Une erreur du service (connexion, OpenRouter) ne donne pas de nouvel essai.
+
     Renvoie un dictionnaire :
     - choix   : liste de {"code", "etiquette", "explication"} (vide si plan B)
-    - plan_b  : True si la réponse est inutilisable : app.py revient alors aux règles d'affichage
+    - plan_b  : True si la réponse reste inutilisable : app.py revient alors aux règles d'affichage
     - message : None, ou MESSAGE_CHOIX_SECOURS
-    - detail, brut, fournisseur, fin, jetons_total, secondes : pour le suivi
+    - essais  : nombre d'appels faits (1 ou 2) ; deuxieme_essai : True si un 2e appel a été fait
+    - etiquettes_changees : « Dans ta spécialisation » hors du domaine, changées en « Proche »
+    - detail, brut, fournisseur, fin, jetons_total, secondes : pour le suivi (dernier essai ;
+      detail_premier_essai garde la raison du 1er échec)
     """
     suivi = {"brut": None, "fournisseur": None, "fin": None, "jetons_total": None, "secondes": None}
-    try:
-        resultat = demander(
-            messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches),
-            temperature=0,
-            max_tokens=800,
-        )
-        suivi = {
-            "brut": resultat.get("texte"),
-            "fournisseur": resultat.get("fournisseur"),
-            "fin": resultat.get("fin"),
-            "jetons_total": resultat.get("jetons_total"),
-            "secondes": resultat.get("secondes"),
-        }
-        choix = lire_json_choix(resultat["texte"], [f["code"] for f in fiches], domaine_specialisation is not None)
-        return {"choix": choix, "plan_b": False, "message": None, "detail": None, **suivi}
-    except Exception as erreur:  # appel raté ou réponse invalide : retour aux règles d'affichage
-        detail, _raison = _detail_erreur(erreur)
-        return {"choix": [], "plan_b": True, "message": MESSAGE_CHOIX_SECOURS, "detail": detail, **suivi}
+    messages = messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches)
+    detail_premier = None
+    jetons = 0
+    for essai in range(1, ESSAIS_CHOIX + 1):
+        try:
+            resultat = demander(messages, temperature=0, max_tokens=800)
+            jetons += resultat.get("jetons_total") or 0
+            suivi = {
+                "brut": resultat.get("texte"),
+                "fournisseur": resultat.get("fournisseur"),
+                "fin": resultat.get("fin"),
+                "jetons_total": jetons,
+                "secondes": resultat.get("secondes"),
+            }
+            choix = lire_json_choix(resultat["texte"], [f["code"] for f in fiches], domaine_specialisation is not None)
+            changees = corriger_etiquettes(choix, fiches, domaine_specialisation)
+            return {"choix": choix, "plan_b": False, "message": None, "detail": None, "essais": essai,
+                    "deuxieme_essai": essai > 1, "detail_premier_essai": detail_premier,
+                    "etiquettes_changees": changees, **suivi}
+        except Exception as erreur:
+            detail, _raison = _detail_erreur(erreur)
+            if essai == 1:
+                detail_premier = detail
+            if not isinstance(erreur, ValueError) or essai == ESSAIS_CHOIX:
+                # erreur du service, ou 2e réponse encore inutilisable : retour aux règles d'affichage
+                return {"choix": [], "plan_b": True, "message": MESSAGE_CHOIX_SECOURS, "detail": detail,
+                        "essais": essai, "deuxieme_essai": essai > 1, "detail_premier_essai": detail_premier,
+                        "etiquettes_changees": 0, **suivi}
 
 
 def texte_envoye_choix(decoupage, specialisation, domaine_specialisation, annee, fiches) -> str:

@@ -197,9 +197,67 @@ def tests_page():
         st.cache_resource.clear()
 
 
+def tests_lot3b():
+    print("\nLot 3b. Deuxième essai et étiquettes corrigées (faux modèle, sans réseau)")
+    fiches = [{"code": c, "titre": c, "description": "x", "domaine": "Finance" if i < 3 else "Culture",
+               "famille": "?", "piste": "p"} for i, c in enumerate(CODES)]
+    decoupage = {"pistes": [{"texte": "t", "citation": "c"}], "a_eviter": []}
+    original = llm.demander
+    appels = []
+
+    def faux(*reponses):
+        suite = list(reponses)
+
+        def demander(*_a, **_k):
+            appels.append(1)
+            r = suite.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return {"texte": r, "fournisseur": "Faux", "fin": "stop", "jetons_total": 10, "secondes": 0}
+        return demander
+
+    try:
+        appels.clear()
+        llm.demander = faux("pas du JSON", reponse(BON))
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "2e année", fiches)
+        verifier("1re réponse illisible, 2e valide -> choix accepté", not r["plan_b"] and len(r["choix"]) == 5)
+        verifier("le 2e essai est noté (essais = 2, deuxieme_essai, raison du 1er échec)",
+                 r["essais"] == 2 and r["deuxieme_essai"] and "JSONDecodeError" in r["detail_premier_essai"], r)
+        verifier("2 appels en tout, jetons additionnés", len(appels) == 2 and r["jetons_total"] == 20)
+
+        appels.clear()
+        llm.demander = faux(reponse([BON[0], BON[0]] + BON[2:]), '{"choix": []}')
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "2e année", fiches)
+        verifier("2 réponses invalides -> retour aux règles après 2 appels exactement",
+                 r["plan_b"] and len(appels) == 2 and r["essais"] == 2 and r["message"] == llm.MESSAGE_CHOIX_SECOURS)
+
+        appels.clear()
+        llm.demander = faux(reponse(BON))
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "2e année", fiches)
+        verifier("réponse valide du 1er coup -> 1 seul appel", len(appels) == 1 and r["essais"] == 1 and not r["deuxieme_essai"])
+
+        appels.clear()
+        llm.demander = faux(RuntimeError("service absent"), reponse(BON))
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "2e année", fiches)
+        verifier("service absent -> pas de 2e essai, retour aux règles", r["plan_b"] and len(appels) == 1)
+
+        # Correction 2 : CODES[0..2] sont du domaine Finance, les autres de Culture.
+        choix = [(CODES[5], P, "x"), (CODES[6], P, "x"), (CODES[0], S, "x"), (CODES[7], S, "x"), (CODES[8], M, "x")]
+        llm.demander = faux(reponse(choix))
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "2e année", fiches)
+        etiquettes = {c["code"]: c["etiquette"] for c in r["choix"]}
+        verifier("« Dans ta spécialisation » du bon domaine (Finance) : gardée", etiquettes[CODES[0]] == S)
+        verifier("« Dans ta spécialisation » hors du domaine (Culture) : changée en « Proche »",
+                 etiquettes[CODES[7]] == P and r["etiquettes_changees"] == 1, r["choix"])
+        verifier("les autres étiquettes ne changent pas", etiquettes[CODES[8]] == M and etiquettes[CODES[5]] == P)
+    finally:
+        llm.demander = original
+
+
 if __name__ == "__main__":
     tests_verification()
     tests_appel()
     tests_page()
+    tests_lot3b()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

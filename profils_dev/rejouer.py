@@ -200,7 +200,9 @@ def rapport(resultats, titre):
               for i, c in enumerate(r["analyse"]["candidates"], 1)]
         ch = r["choix"]
         l += ["", f"**Choix final par le modèle :** {'règles d’affichage (plan B : ' + str(ch['detail']) + ')' if ch['plan_b'] else 'accepté'} ; "
-              f"fournisseur : {ch.get('fournisseur')} ; jetons : {ch.get('jetons_total')} ; temps : {(ch.get('secondes') or 0):.2f} s",
+              f"fournisseur : {ch.get('fournisseur')} ; jetons : {ch.get('jetons_total')} ; temps : {(ch.get('secondes') or 0):.2f} s ; "
+              f"essais : {ch.get('essais')}" + (f" (1er échec : {ch.get('detail_premier_essai')})" if ch.get('deuxieme_essai') else "")
+              + f" ; étiquettes « Dans ta spécialisation » changées en « Proche » : {ch.get('etiquettes_changees', 0)}",
               "", "````", (ch.get("brut") or "(aucune)").strip(), "````"]
         l += ["", "**5 professions affichées :**", "", "| # | Étiquette | Profession | Domaine | Lien | Pourquoi |", "|---|---|---|---|---|---|"]
         for i, (prof, (etiquette, _)) in enumerate(r["choisies"], 1):
@@ -249,8 +251,8 @@ def principal():
         profils = [p for p in profils if p["numero"] == args.profil]
         if not profils:
             sys.exit(f"Profil {args.profil} introuvable.")
-    print(f"{2 * len(profils) * args.repetitions} appel(s) au modèle de langage vont être faits "
-          "(découpage et choix final).")
+    print(f"{2 * len(profils) * args.repetitions} à {3 * len(profils) * args.repetitions} appel(s) au modèle "
+          "de langage vont être faits (découpage, choix final, et 2e essai du choix final si besoin).")
 
     recherche.charger_modele()
     resultats = []
@@ -263,7 +265,8 @@ def principal():
             comp = comparer_navigateur(p["numero"], r["choisies"]) or {}
             print(f"  profil {p['numero']} (rép. {repetition}) : {d['methode']}, "
                   f"fournisseur {(d['brut'] or {}).get('fournisseur')}, "
-                  f"choix final : {'RÈGLES (' + str(r['choix']['detail']) + ')' if r['choix']['plan_b'] else 'modèle'}, "
+                  f"choix final : {'RÈGLES (' + str(r['choix']['detail']) + ')' if r['choix']['plan_b'] else 'modèle'}"
+                  f" en {r['choix'].get('essais')} essai(s), étiquettes changées : {r['choix'].get('etiquettes_changees', 0)}, "
                   f"mêmes 5 que le navigateur : {comp.get('memes_professions')}")
 
     jour = datetime.date.today().isoformat()
@@ -286,7 +289,10 @@ def principal():
              "cartes_regles": [p["code"] for p, _ in r["choisies_regles"]],
              "choix_plan_b": r["choix"]["plan_b"], "choix_detail": r["choix"]["detail"],
              "choix_brut": r["choix"]["brut"], "choix": r["choix"]["choix"],
-             "choix_jetons": r["choix"]["jetons_total"], "choix_secondes": r["choix"]["secondes"]} for r in resultats]
+             "choix_jetons": r["choix"]["jetons_total"], "choix_secondes": r["choix"]["secondes"],
+             "choix_essais": r["choix"].get("essais"), "choix_deuxieme_essai": r["choix"].get("deuxieme_essai"),
+             "choix_detail_premier_essai": r["choix"].get("detail_premier_essai"),
+             "etiquettes_changees": r["choix"].get("etiquettes_changees", 0)} for r in resultats]
     base.with_suffix(".json").write_text(json.dumps(brut, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if args.repetitions > 1:
