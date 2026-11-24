@@ -5,6 +5,11 @@
 # compétences et « ce que tu ne veux pas » sont envoyés au modèle Mistral Small 3.2
 # par OpenRouter (llm.py), avec un fournisseur qui ne collecte pas les données.
 
+import collections
+import copy
+import hashlib
+import threading
+
 import streamlit as st
 
 import interface
@@ -305,9 +310,40 @@ def decouper(profil):
     if not profil["interets"] and not profil["experiences"]:
         resultat = {"pistes": [], "rejetees": [], "a_eviter": [], "methode": "aucune", "message": None}
     else:
-        with st.spinner(MESSAGE_ATTENTE):
-            resultat = llm.decouper_profil(profil)
+        resultat = decoupage_en_cache(profil)
     st.session_state["memo_decoupage"] = (cle, resultat)
+    return resultat
+
+
+TAILLE_CACHE_DECOUPAGE = 200  # au-delà, on oublie le découpage le plus ancien
+
+
+@st.cache_resource(show_spinner=False)
+def cache_decoupage():
+    """Cache du découpage, EN MÉMOIRE SEULEMENT, partagé par les sessions de ce serveur.
+
+    Rien n'est écrit sur le disque : le cache disparaît quand l'application s'arrête.
+    Clé : l'empreinte SHA-256 du texte exact envoyé au modèle (llm.texte_envoye).
+    Le même profil donne donc toujours le même découpage pendant une démonstration.
+    Les résultats du plan B ne sont pas gardés : on réessaie le modèle la fois suivante.
+    """
+    return {"donnees": collections.OrderedDict(), "verrou": threading.Lock()}
+
+
+def decoupage_en_cache(profil):
+    cache = cache_decoupage()
+    cle = hashlib.sha256(llm.texte_envoye(profil).encode("utf-8")).hexdigest()
+    with cache["verrou"]:
+        if cle in cache["donnees"]:
+            cache["donnees"].move_to_end(cle)
+            return copy.deepcopy(cache["donnees"][cle])
+    with st.spinner(MESSAGE_ATTENTE):
+        resultat = llm.decouper_profil(profil)
+    if not resultat.get("plan_b"):
+        with cache["verrou"]:
+            cache["donnees"][cle] = copy.deepcopy(resultat)
+            while len(cache["donnees"]) > TAILLE_CACHE_DECOUPAGE:
+                cache["donnees"].popitem(last=False)
     return resultat
 
 

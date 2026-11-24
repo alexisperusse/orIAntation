@@ -149,6 +149,52 @@ Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai 
   - la section « Ce que nous avons compris » est repliée par défaut.
 - **Hubs :** seul Gestionnaire de systèmes informatiques est central dans la base (9e sur 118). Cadre supérieur (commerce) et Économiste sont dans la moyenne : ils montent à cause de la fusion RRF, du bloc des compétences et de la règle de la piste moins évidente.
 
+## Stabilité du découpage, 23 novembre
+
+### Ce qui a changé
+
+- **Observable.** `llm.decouper_profil()` renvoie maintenant :
+  - la réponse brute (`brut`) ;
+  - le fournisseur qui a répondu (`fournisseur`) et la raison de fin (`fin`) ;
+  - les pistes rejetées avec leur raison (`rejetees`), aussi quand le plan B est utilisé ;
+  - l'indication du plan B (`plan_b`).
+
+  `profils_dev/rejouer.py` utilise ces informations au lieu de refaire l'appel lui-même.
+- **Fournisseur fixe.** `provider.order = ["deepinfra"]`, avec `allow_fallbacks = false` et `seed = 2026`, en gardant `data_collection = "deny"`. Si DeepInfra ne répond pas, le plan B prend le relais. C'est vérifié hors ligne, avec une erreur HTTP 503, une erreur HTTP 404 et une connexion impossible.
+- **Cache en mémoire dans `app.py`.**
+  - La clé est l'empreinte SHA-256 du texte exact envoyé au modèle (`llm.texte_envoye`).
+  - Il garde au plus 200 profils, est partagé par les sessions du même serveur, et n'écrit rien sur le disque.
+  - Les résultats du plan B ne sont pas gardés.
+  - `rejouer.py` ne passe pas par ce cache.
+- **Tests.** `python scripts/tester_stabilite.py` : 26 tests hors ligne, tous réussis. Les 13 tests de `python scripts/tester_decoupage.py --secours` réussissent toujours.
+
+### Mesure, sans cache (18 appels, plus 1 appel court pour vérifier le réglage)
+
+| Mesure | Appels | Réponses brutes différentes | Découpages différents | Jeux de 5 cartes différents |
+|---|---|---|---|---|
+| Profil 7, 5 répétitions | 5 | 3 | 3 | 2 |
+| Profil 7, en comptant le rejeu des 10 profils | 6 | 3 | 3 | 2. Le même jeu 5 fois sur 6, celui du navigateur |
+| Profil 1, 3 répétitions | 3 | 3 | 3 | 3 |
+| Profil 1, en comptant le rejeu des 10 profils | 4 | **4** | **4** | **4** |
+
+- **Fournisseur :** DeepInfra pour les 18 appels, comme hier.
+- **Comparaison avec le rejeu d'hier** (même profil, 1 appel chacun) : la réponse est identique pour **4 profils sur 10**, les profils 5, 8, 9 et 10. Les 6 autres diffèrent. Hier, sans fournisseur fixe ni seed, les mêmes 4 profils étaient déjà identiques au navigateur.
+- **Profil 7 :** hier, 3 appels donnaient 3 découpages différents. Aujourd'hui, une même version revient 4 fois sur 6. Seule la 3e piste change de mots : « travail concentré et autonome », « travailler de manière autonome et concentrée », « travailler seul et concentré ».
+- **Profil 1 :** les 4 découpages ont des pistes différentes, et parfois un nombre de pistes différent (4 ou 5). On obtient 4 jeux de cartes différents.
+- **Conclusion :** fixer le fournisseur et le seed **ne rend pas le découpage stable**. Les profils courts sont stables ; les profils riches ne le sont pas. Le seed ne semble pas respecté de façon déterministe par DeepInfra, probablement parce que les calculs sont faits en lots sur le serveur ; ce n'est pas vérifié.
+- **Temps :** de 1,4 à 4,4 s par appel, contre 6,6 à 25 s hier. On ne sait pas si cela vient du fournisseur fixe ou de l'heure.
+- **Profil 9 :** toujours le plan B, à cause de la citation « j'aime » au lieu de « jaime ». Ce n'est pas corrigé dans ce lot.
+
+### Ce que le cache règle, et ce qu'il ne règle pas
+
+- **Il règle :** pendant une démonstration, sur le même serveur, le même profil donne toujours le même découpage et les mêmes 5 cartes, d'un onglet ou d'une session à l'autre, sans nouvel appel.
+- **Il ne règle pas :**
+  - le premier appel de chaque profil, qui reste aléatoire parmi plusieurs versions possibles ;
+  - les résultats après un redémarrage de l'application, puisque le cache est vidé ;
+  - l'évaluation : les 30 profils doivent être mesurés sans cache, avec plusieurs répétitions, et noter la variabilité ;
+  - le fait que les pistes changent pour un profil riche.
+- **Confidentialité :** rien n'est écrit sur le disque. En revanche, le contenu du cache, avec les pistes et les citations, reste en mémoire du serveur jusqu'à son arrêt, et il est partagé entre les sessions.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

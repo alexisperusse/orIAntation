@@ -4,9 +4,9 @@ Profils de développement : servent à ajuster le prototype. Ne jamais les utili
 pour l'évaluation finale.
 
 Parcours, pour chaque profil (le même que app.py, avec les fonctions existantes) :
-1. découpage par le modèle de langage (1 appel par profil et par répétition) ;
-   la réponse brute, le fournisseur, les pistes acceptées et rejetées sont notés ;
-   si la réponse n'est pas utilisable, plan B par phrases, comme dans llm.decouper_profil ;
+1. découpage par llm.decouper_profil (1 vrai appel par profil et par répétition,
+   SANS le cache de l'application) ; la réponse brute, le fournisseur, les pistes
+   acceptées et rejetées et l'usage du plan B sont notés ;
 2. les 20 candidates (recherche.analyser_profil) ;
 3. les 5 professions affichées (choisir_resultats, lue dans app.py sans le modifier).
 
@@ -21,7 +21,6 @@ import argparse
 import datetime
 import json
 import sys
-import time
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -52,34 +51,6 @@ def morceau_competences(profil):
     if not profil["competences"]:
         return ()
     return ("Mes compétences : " + ", ".join(profil["competences"]),)
-
-
-def appel_brut(profil):
-    """Le même appel que llm.decouper_profil (température 0, 600 jetons), en gardant la réponse brute.
-
-    llm.demander() ne renvoie ni le fournisseur ni la raison de fin : on refait donc
-    l'appel avec le même contenu (llm.requete) et le même client (llm.client_openrouter).
-    """
-    contenu = llm.requete(llm.messages_decoupage(profil), temperature=0, max_tokens=600)
-    client = llm.client_openrouter()
-    debut = time.perf_counter()
-    reponse = client.chat.completions.create(
-        model=contenu["model"],
-        messages=contenu["messages"],
-        temperature=contenu["temperature"],
-        max_tokens=contenu["max_tokens"],
-        extra_body=llm.PREFERENCE_FOURNISSEUR,
-    )
-    duree = time.perf_counter() - debut
-    usage = reponse.usage
-    return {
-        "texte": reponse.choices[0].message.content or "",
-        "fournisseur": getattr(reponse, "provider", None),
-        "modele_servi": reponse.model,
-        "fin": reponse.choices[0].finish_reason,
-        "jetons_total": usage.total_tokens if usage else None,
-        "secondes": duree,
-    }
 
 
 def diagnostic_pistes(texte, profil):
@@ -114,22 +85,20 @@ def diagnostic_pistes(texte, profil):
 
 
 def decouper(profil):
-    """Comme llm.decouper_profil, mais en gardant tout ce qui sert au diagnostic."""
-    brut, erreur = None, None
-    try:
-        brut = appel_brut(profil)
-        decoupage = llm.lire_json_decoupage(brut["texte"], profil)
-        methode = "modele"
-    except Exception as e:  # même règle que decouper_profil : plan B par phrases
-        erreur = f"{type(e).__name__} : {e}"
-        decoupage = llm.decoupage_par_phrases(profil)
-        methode = "phrases"
+    """Appelle directement llm.decouper_profil, SANS le cache de l'application.
+
+    Chaque répétition fait donc un vrai appel au modèle : les mesures restent honnêtes.
+    """
+    d = llm.decouper_profil(profil)
+    brut = None
+    if d.get("brut") is not None:
+        brut = {k: d.get(k) for k in ("fournisseur", "fin", "jetons_total", "secondes")}
+        brut["texte"] = d["brut"]
     return {
-        **decoupage,
-        "methode": methode,
-        "erreur": erreur,
+        **d,
+        "erreur": d.get("detail") if d.get("plan_b") else None,
         "brut": brut,
-        "diagnostic": diagnostic_pistes(brut["texte"], profil) if brut else None,
+        "diagnostic": diagnostic_pistes(d["brut"], profil) if brut else None,
     }
 
 
@@ -188,9 +157,10 @@ def rapport(resultats, titre):
         l += [f"## Profil {p['numero']} : {p['nom']} (répétition {r['repetition']})", ""]
         l += [f"- Spécialisation : {p['specialisation']}",
               f"- Découpage : **{d['methode']}**" + (f" (plan B : {d['erreur']})" if d["erreur"] else ""),
-              f"- Fournisseur : {brut.get('fournisseur')} ; modèle servi : {brut.get('modele_servi')} ; "
+              f"- Plan B utilisé : {'oui' if d.get('plan_b') else 'non'}",
+              f"- Fournisseur : {brut.get('fournisseur')} ; "
               f"fin : {brut.get('fin')} ; jetons : {brut.get('jetons_total')} ; "
-              f"temps : {brut.get('secondes', 0):.2f} s", ""]
+              f"temps : {(brut.get('secondes') or 0):.2f} s", ""]
         # Quatre accents graves : la réponse du modèle contient souvent elle-même un bloc ```json.
         l += ["**Réponse brute du modèle :**", "", "````", (brut.get("texte") or "(aucune)").strip(), "````", ""]
         if d["diagnostic"] is not None:
@@ -200,6 +170,10 @@ def rapport(resultats, titre):
             for x in d["diagnostic"]:
                 l.append(f"| {x['texte']} | {x['citation']} | {x.get('source', '')} | "
                          f"{'oui' if x['acceptee'] else '**non**'} | {', '.join(x['manquants']) or '-'} |")
+            l.append("")
+        l += [f"**Pistes rejetées par llm.py : {len(d['rejetees'])}**", ""]
+        l += [f"- {x['texte']} : « {x.get('citation', '')} » ({x['raison']})" for x in d["rejetees"]]
+        if d["rejetees"]:
             l.append("")
         l += ["**Pistes utilisées par la recherche :**", ""]
         l += [f"- {x['texte']} ({x['source']}) : « {x['citation']} »" for x in d["pistes"]] or ["- (aucune)"]
@@ -218,6 +192,24 @@ def rapport(resultats, titre):
             if comp["seulement_rejeu"]:
                 l.append("- Seulement dans le rejeu : " + " ; ".join(titres.get(c, c) for c in comp["seulement_rejeu"]))
         l.append("")
+    return "\n".join(l)
+
+
+def stabilite(profils, resultats):
+    """Résumé : les répétitions d'un même profil donnent-elles la même chose ?"""
+    l = ["## Stabilité entre les répétitions", "",
+         "| Profil | Répétitions | Réponses brutes différentes | Découpages (pistes) différents | Jeux de 5 cartes différents | Fournisseurs | Plan B |",
+         "|---|---|---|---|---|---|---|"]
+    for p in profils:
+        rs = [r for r in resultats if r["profil"]["numero"] == p["numero"]]
+        bruts = {(r["decoupage"]["brut"] or {}).get("texte") for r in rs}
+        pistes = {json.dumps(r["decoupage"]["pistes"], ensure_ascii=False, sort_keys=True) for r in rs}
+        cartes = {tuple(c["code"] for c, _ in r["choisies"]) for r in rs}
+        fournisseurs = [str((r["decoupage"]["brut"] or {}).get("fournisseur")) for r in rs]
+        plan_b = sum(bool(r["decoupage"].get("plan_b")) for r in rs)
+        l.append(f"| {p['numero']} | {len(rs)} | {len(bruts)} | {len(pistes)} | {len(cartes)} | "
+                 f"{', '.join(fournisseurs)} | {plan_b} |")
+    l.append("")
     return "\n".join(l)
 
 
@@ -250,18 +242,23 @@ def principal():
     jour = datetime.date.today().isoformat()
     cible = f"profil{args.profil}" if args.profil else "tous"
     base = ICI / f"rejeu_{jour}_{cible}_x{args.repetitions}"
+    numero = 2
+    while base.with_suffix(".md").exists():  # ne jamais écraser un rapport déjà écrit
+        base = ICI / f"rejeu_{jour}_{cible}_x{args.repetitions}_{numero}"
+        numero += 1
     titre = f"Rejeu du {jour} : {'profil ' + str(args.profil) if args.profil else '10 profils'}, {args.repetitions} fois"
-    base.with_suffix(".md").write_text(rapport(resultats, titre), encoding="utf-8")
+    texte = rapport(resultats, titre)
+    if args.repetitions > 1:
+        texte = texte.replace("\n## Profil", "\n" + stabilite(profils, resultats) + "\n## Profil", 1)
+    base.with_suffix(".md").write_text(texte, encoding="utf-8")
     brut = [{"numero": r["profil"]["numero"], "repetition": r["repetition"], "methode": r["decoupage"]["methode"],
              "erreur": r["decoupage"]["erreur"], "brut": r["decoupage"]["brut"],
+             "pistes": r["decoupage"]["pistes"], "rejetees": r["decoupage"]["rejetees"],
              "cartes": [p["code"] for p, _ in r["choisies"]]} for r in resultats]
     base.with_suffix(".json").write_text(json.dumps(brut, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if args.repetitions > 1:
-        for p in profils:
-            textes = [r["decoupage"]["brut"]["texte"] if r["decoupage"]["brut"] else None
-                      for r in resultats if r["profil"]["numero"] == p["numero"]]
-            print(f"  profil {p['numero']} : réponses brutes identiques entre les répétitions : {len(set(textes)) == 1}")
+        print(stabilite(profils, resultats))
     print(f"Rapport : {base.with_suffix('.md').relative_to(RACINE)}")
 
 

@@ -1,0 +1,136 @@
+[
+  {
+    "numero": 1,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1085,
+      "secondes": 3.289824375002354,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"modérer des communautés en ligne\",\n      \"citation\": \"Modérateur d'une communauté Discord de 3 000 joueurs\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"composer de la musique électronique\",\n      \"citation\": \"je compose de la musique électronique\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser les tendances des jeux vidéo\",\n      \"citation\": \"J'aime comprendre pourquoi certains jeux deviennent des succès\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"programmer des jeux vidéo\",\n      \"citation\": \"Programmation ou outils numériques\",\n      \"source\": \"compétences\"\n    },\n    {\n      \"texte\": \"organiser des événements musicaux\",\n      \"citation\": \"DJ pour les soirées de mon association étudiante\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "modérer des communautés en ligne",
+        "citation": "Modérateur d'une communauté Discord de 3 000 joueurs",
+        "source": "expériences"
+      },
+      {
+        "texte": "composer de la musique électronique",
+        "citation": "je compose de la musique électronique",
+        "source": "intérêts"
+      },
+      {
+        "texte": "analyser les tendances des jeux vidéo",
+        "citation": "J'aime comprendre pourquoi certains jeux deviennent des succès",
+        "source": "intérêts"
+      },
+      {
+        "texte": "programmer des jeux vidéo",
+        "citation": "Programmation ou outils numériques",
+        "source": "compétences"
+      },
+      {
+        "texte": "organiser des événements musicaux",
+        "citation": "DJ pour les soirées de mon association étudiante",
+        "source": "expériences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "51111.02",
+      "10022.04",
+      "21211.00",
+      "21232.00",
+      "51120.01"
+    ]
+  },
+  {
+    "numero": 1,
+    "repetition": 2,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1050,
+      "secondes": 4.438642500001151,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"modérer des communautés de joueurs en ligne\",\n      \"citation\": \"Modérateur d'une communauté Discord de 3 000 joueurs\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"composer de la musique électronique\",\n      \"citation\": \"compose de la musique électronique\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser les facteurs de succès des jeux vidéo\",\n      \"citation\": \"J'aime comprendre pourquoi certains jeux deviennent des succès\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"programmer des outils pour les jeux vidéo\",\n      \"citation\": \"Programmation ou outils numériques\",\n      \"source\": \"compétences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "modérer des communautés de joueurs en ligne",
+        "citation": "Modérateur d'une communauté Discord de 3 000 joueurs",
+        "source": "expériences"
+      },
+      {
+        "texte": "composer de la musique électronique",
+        "citation": "compose de la musique électronique",
+        "source": "intérêts"
+      },
+      {
+        "texte": "analyser les facteurs de succès des jeux vidéo",
+        "citation": "J'aime comprendre pourquoi certains jeux deviennent des succès",
+        "source": "intérêts"
+      },
+      {
+        "texte": "programmer des outils pour les jeux vidéo",
+        "citation": "Programmation ou outils numériques",
+        "source": "compétences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "20012.00",
+      "10022.04",
+      "51120.01",
+      "21232.00",
+      "51111.02"
+    ]
+  },
+  {
+    "numero": 1,
+    "repetition": 3,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "fournisseur": "DeepInfra",
+      "fin": "stop",
+      "jetons_total": 1051,
+      "secondes": 3.8405597080018197,
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"modérer des communautés de joueurs en ligne\",\n      \"citation\": \"Modérateur d'une communauté Discord de 3 000 joueurs\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"composer de la musique électronique\",\n      \"citation\": \"compose de la musique électronique\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser les tendances des jeux vidéo\",\n      \"citation\": \"J'aime comprendre pourquoi certains jeux deviennent des succès\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"programmer des outils numériques pour les jeux vidéo\",\n      \"citation\": \"Programmation ou outils numériques\",\n      \"source\": \"compétences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```"
+    },
+    "pistes": [
+      {
+        "texte": "modérer des communautés de joueurs en ligne",
+        "citation": "Modérateur d'une communauté Discord de 3 000 joueurs",
+        "source": "expériences"
+      },
+      {
+        "texte": "composer de la musique électronique",
+        "citation": "compose de la musique électronique",
+        "source": "intérêts"
+      },
+      {
+        "texte": "analyser les tendances des jeux vidéo",
+        "citation": "J'aime comprendre pourquoi certains jeux deviennent des succès",
+        "source": "intérêts"
+      },
+      {
+        "texte": "programmer des outils numériques pour les jeux vidéo",
+        "citation": "Programmation ou outils numériques",
+        "source": "compétences"
+      }
+    ],
+    "rejetees": [],
+    "cartes": [
+      "20012.00",
+      "10022.04",
+      "21211.00",
+      "21232.00",
+      "51120.01"
+    ]
+  }
+]

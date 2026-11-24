@@ -4,7 +4,10 @@ La clé est lue dans le fichier caché du projet (variable OPENROUTER_API_KEY)
 avec load_dotenv(). Elle n'est jamais affichée.
 
 Chaque requête demande un fournisseur qui ne collecte pas les données
-(provider: data_collection = "deny").
+(provider: data_collection = "deny"), toujours le même fournisseur (DeepInfra),
+sans repli vers un autre (allow_fallbacks = false), avec une valeur fixe de seed.
+Si ce fournisseur ne répond pas, decouper_profil() passe au plan B (découpage
+par phrases).
 
 Test rapide, dans le terminal :
     python llm.py
@@ -22,7 +25,15 @@ from openai import OpenAI
 
 URL_OPENROUTER = "https://openrouter.ai/api/v1"
 MODELE = "mistralai/mistral-small-3.2-24b-instruct"
-PREFERENCE_FOURNISSEUR = {"provider": {"data_collection": "deny"}}
+FOURNISSEUR = "deepinfra"  # celui qui a servi les 12 appels du 23 novembre
+SEED = 2026  # valeur fixe : même seed à chaque appel
+PREFERENCE_FOURNISSEUR = {
+    "provider": {
+        "data_collection": "deny",  # aucun fournisseur qui collecte les données
+        "order": [FOURNISSEUR],  # toujours ce fournisseur…
+        "allow_fallbacks": False,  # …et jamais un autre s'il ne répond pas
+    }
+}
 
 DOSSIER_PROMPTS = Path(__file__).resolve().parent / "prompts"
 NOMBRE_MAX_PISTES = 6
@@ -56,12 +67,13 @@ def requete(messages: list[dict], temperature: float = 0.2, max_tokens: int = 50
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
+        "seed": SEED,
         **PREFERENCE_FOURNISSEUR,
     }
 
 
 def demander(messages: list[dict], temperature: float = 0.2, max_tokens: int = 500) -> dict:
-    """Envoie des messages au modèle et renvoie la réponse, les jetons et le temps."""
+    """Envoie des messages au modèle et renvoie la réponse, le fournisseur, les jetons et le temps."""
     client = client_openrouter()
     debut = time.perf_counter()
     reponse = client.chat.completions.create(
@@ -69,12 +81,16 @@ def demander(messages: list[dict], temperature: float = 0.2, max_tokens: int = 5
         messages=messages,
         temperature=temperature,
         max_tokens=max_tokens,
+        seed=SEED,
         extra_body=PREFERENCE_FOURNISSEUR,
     )
     duree = time.perf_counter() - debut
     usage = reponse.usage
     return {
         "texte": (reponse.choices[0].message.content or "").strip(),
+        # OpenRouter indique le fournisseur qui a vraiment répondu (champ hors norme « provider »).
+        "fournisseur": getattr(reponse, "provider", None),
+        "fin": reponse.choices[0].finish_reason,  # « stop », ou « length » si la réponse est coupée
         "jetons_entree": usage.prompt_tokens if usage else None,
         "jetons_sortie": usage.completion_tokens if usage else None,
         "jetons_total": usage.total_tokens if usage else None,
@@ -124,6 +140,11 @@ def messages_decoupage(profil: dict) -> list[dict]:
         {"role": "system", "content": consignes},
         {"role": "user", "content": message_profil(profil)},
     ]
+
+
+def texte_envoye(profil: dict) -> str:
+    """Le texte exact envoyé au modèle pour ce profil (consignes + profil). Sert de clé de cache."""
+    return json.dumps(messages_decoupage(profil), ensure_ascii=False, sort_keys=True)
 
 
 def normaliser(texte: str) -> str:
@@ -182,6 +203,14 @@ def citation_trouvee(citation: str, profil: dict) -> bool:
     return bool(importants) and any(importants <= phrase for phrase in phrases_citables(profil))
 
 
+class PistesInsuffisantes(ValueError):
+    """Trop peu de pistes valides. Garde la liste des pistes rejetées, pour le diagnostic."""
+
+    def __init__(self, message: str, rejetees: list[dict]):
+        super().__init__(message)
+        self.rejetees = rejetees
+
+
 def lire_json_decoupage(texte: str, profil: dict) -> dict:
     """Vérifie la réponse du modèle. Lève ValueError si elle n'est pas utilisable.
 
@@ -210,8 +239,8 @@ def lire_json_decoupage(texte: str, profil: dict) -> dict:
             rejetees.append({**propre, "raison": "citation introuvable dans le profil"})
 
     if len(pistes) < MIN_PISTES_VALIDES:
-        raise ValueError(
-            f"Seulement {len(pistes)} piste(s) valide(s) ; {len(rejetees)} rejetée(s)."
+        raise PistesInsuffisantes(
+            f"Seulement {len(pistes)} piste(s) valide(s) ; {len(rejetees)} rejetée(s).", rejetees
         )
 
     a_eviter = donnees.get("a_eviter") or []
@@ -243,33 +272,49 @@ def decouper_profil(profil: dict) -> dict:
 
     Renvoie un dictionnaire :
     - pistes   : liste de {"texte", "citation", "source"}
-    - rejetees : pistes dont la citation est introuvable (avec leur raison)
+    - rejetees : pistes de la réponse du modèle dont la citation est introuvable,
+                 avec leur raison (aussi quand le plan B a été utilisé)
     - a_eviter : liste de mots clés
     - methode  : « modele » ou « phrases »
+    - plan_b   : True si le découpage par phrases a été utilisé
     - message  : None, ou un court message à afficher discrètement
     - detail   : la raison du retour au découpage par phrases (pour le terminal)
+    - brut     : la réponse brute du modèle (None s'il n'a pas répondu)
+    - fournisseur, fin : le fournisseur qui a répondu et la raison de fin de la réponse
     - jetons_total, secondes : pour le suivi (None si le modèle n'a pas répondu)
     """
     resultat = None
+    suivi = {}
     try:
         resultat = demander(messages_decoupage(profil), temperature=0, max_tokens=600)
-        decoupage = lire_json_decoupage(resultat["texte"], profil)
-        return {
-            **decoupage,
-            "methode": "modele",
-            "message": None,
-            "detail": None,
-            "jetons_total": resultat["jetons_total"],
-            "secondes": resultat["secondes"],
+        suivi = {
+            "brut": resultat.get("texte"),
+            "fournisseur": resultat.get("fournisseur"),
+            "fin": resultat.get("fin"),
+            "jetons_total": resultat.get("jetons_total"),
+            "secondes": resultat.get("secondes"),
         }
-    except Exception as erreur:  # appel raté, clé manquante ou JSON invalide
+        decoupage = lire_json_decoupage(resultat["texte"], profil)
+        return {**decoupage, "methode": "modele", "plan_b": False, "message": None, "detail": None, **suivi}
+    except Exception as erreur:  # appel raté, fournisseur absent, clé manquante ou JSON invalide
+        if isinstance(erreur, (ValueError, CleManquante)):
+            detail = f"{type(erreur).__name__} : {erreur}"
+        else:  # erreur de connexion ou d'OpenRouter : le code HTTP aide au diagnostic
+            code = getattr(erreur, "status_code", None)
+            detail = type(erreur).__name__ + (f" (HTTP {code})" if code else "")
         return {
             **decoupage_par_phrases(profil),
+            "rejetees": getattr(erreur, "rejetees", []),
             "methode": "phrases",
+            "plan_b": True,
             "message": MESSAGE_SECOURS,
-            "detail": f"{type(erreur).__name__} : {erreur}" if isinstance(erreur, (ValueError, CleManquante)) else type(erreur).__name__,
-            "jetons_total": resultat["jetons_total"] if resultat else None,
-            "secondes": resultat["secondes"] if resultat else None,
+            "detail": detail,
+            "brut": None,
+            "fournisseur": None,
+            "fin": None,
+            "jetons_total": None,
+            "secondes": None,
+            **suivi,
         }
 
 
