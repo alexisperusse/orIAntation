@@ -1,0 +1,212 @@
+[
+  {
+    "numero": 1,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"modérer des communautés de joueurs en ligne\",\n      \"citation\": \"Modérateur d'une communauté Discord de 3 000 joueurs\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"composer de la musique électronique\",\n      \"citation\": \"compose de la musique électronique\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser les tendances des jeux vidéo\",\n      \"citation\": \"J'aime comprendre pourquoi certains jeux deviennent des succès\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"programmer des outils pour les jeux vidéo\",\n      \"citation\": \"Programmation ou outils numériques\",\n      \"source\": \"compétences\"\n    },\n    {\n      \"texte\": \"organiser des événements musicaux\",\n      \"citation\": \"DJ pour les soirées de mon association étudiante\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 1090,
+      "secondes": 25.185037916999136
+    },
+    "cartes": [
+      "20012.00",
+      "10022.04",
+      "21211.00",
+      "21232.00",
+      "51120.01"
+    ]
+  },
+  {
+    "numero": 2,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"organiser le travail d'une équipe\",\n      \"citation\": \"J'aime organiser le travail d'une équipe\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"optimiser les processus de travail\",\n      \"citation\": \"trouver des façons de faire plus efficaces\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"planifier les horaires et les commandes\",\n      \"citation\": \"Je faisais les horaires et les commandes\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"gérer une équipe en restauration\",\n      \"citation\": \"gérante adjointe d'un restaurant de 40 places\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": [\"travail les soirs\", \"travail les fins de semaine\"]\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 1071,
+      "secondes": 21.251247834003152
+    },
+    "cartes": [
+      "13201.01",
+      "20012.00",
+      "11201.00",
+      "13100.00",
+      "12103.00"
+    ]
+  },
+  {
+    "numero": 3,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"servir des clients dans un commerce de détail\",\n      \"citation\": \"commis dans une épicerie\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"organiser des activités sociales\",\n      \"citation\": \"j'aime ça sortir avec mes amis\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 921,
+      "secondes": 7.63524091599902
+    },
+    "cartes": [
+      "62101.00",
+      "41403.07",
+      "62010.00",
+      "40030.00",
+      "22221.00"
+    ]
+  },
+  {
+    "numero": 4,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"analyser les données de réseaux sociaux\",\n      \"citation\": \"Analyse des statistiques de publications.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"gérer la communauté d'une marque sur les réseaux sociaux\",\n      \"citation\": \"Stage en gestion de communauté pour une marque de cosmétiques.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"créer des campagnes marketing sur les réseaux sociaux\",\n      \"citation\": \"Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyser le comportement des consommateurs\",\n      \"citation\": \"Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 1057,
+      "secondes": 16.36221470899909
+    },
+    "cartes": [
+      "21211.00",
+      "00014.00",
+      "11202.00",
+      "41402.00",
+      "41401.00"
+    ]
+  },
+  {
+    "numero": 5,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"analyse de données financières pour des projets environnementaux\",\n      \"citation\": \"préparé le budget d'une campagne de plantation d'arbres\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"rédaction de rapports sur la finance durable\",\n      \"citation\": \"La finance durable et la lutte contre les changements climatiques\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"analyse de données pour des projets environnementaux\",\n      \"citation\": \"préparé le budget d'une campagne de plantation d'arbres\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 1008,
+      "secondes": 14.636137792000227
+    },
+    "cartes": [
+      "11101.01",
+      "21211.00",
+      "11101.02",
+      "21210.03",
+      "41401.00"
+    ]
+  },
+  {
+    "numero": 6,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"jouer dans des pièces de théâtre\",\n      \"citation\": \"Le théâtre et l'improvisation. Je joue dans une troupe amateur depuis le secondaire.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"improviser sur scène\",\n      \"citation\": \"Le théâtre et l'improvisation. Je joue dans une troupe amateur depuis le secondaire.\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"gérer les finances d'une organisation\",\n      \"citation\": \"Trésorier de ma troupe de théâtre.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"conseiller des clients sur des questions fiscales\",\n      \"citation\": \"Bénévole dans une clinique d'impôts pour des personnes à faible revenu.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"analyser des données financières\",\n      \"citation\": \"Analyse de données\",\n      \"source\": \"compétences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 1100,
+      "secondes": 21.140690749998612
+    },
+    "cartes": [
+      "50011.00",
+      "10010.00",
+      "11100.02",
+      "12200.00",
+      "00014.00"
+    ]
+  },
+  {
+    "numero": 7,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"animer des ateliers et former des groupes\",\n      \"citation\": \"J'adore aussi animer des groupes et parler devant une foule\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"travail en solo et concentration\",\n      \"citation\": \"J'aime travailler seul, concentré, sans interruption\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"animation d'ateliers et formation de nouveaux étudiants\",\n      \"citation\": \"Animateur d'ateliers pour les nouveaux étudiants\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 989,
+      "secondes": 12.2201415419986
+    },
+    "cartes": [
+      "41210.00",
+      "40020.01",
+      "41321.00",
+      "12101.00",
+      "12103.00"
+    ]
+  },
+  {
+    "numero": 8,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"guider des touristes dans une ville\",\n      \"citation\": \"I worked two summers as a tour guide in Barcelona.\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"enseigner des langues\",\n      \"citation\": \"I love traveling and learning languages.\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 932,
+      "secondes": 6.628402792000998
+    },
+    "cartes": [
+      "51101.02",
+      "41210.00",
+      "41403.04",
+      "13200.02",
+      "11202.00"
+    ]
+  },
+  {
+    "numero": 9,
+    "repetition": 1,
+    "methode": "phrases",
+    "erreur": "ValueError : Seulement 1 piste(s) valide(s) ; 1 rejetée(s).",
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"livraison de marchandises\",\n      \"citation\": \"livreur 1 an\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"gestion de la logistique\",\n      \"citation\": \"j'aime les camion pis la logistique\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 907,
+      "secondes": 12.825625958001183
+    },
+    "cartes": [
+      "13201.02",
+      "12013.00",
+      "13201.01",
+      "70020.01",
+      "20012.00"
+    ]
+  },
+  {
+    "numero": 10,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"gestion de projets dans le domaine de la santé\",\n      \"citation\": \"j'aimerais gérer des projets qui aident les gens\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"coordination d'activités dans un centre communautaire\",\n      \"citation\": \"coordonnatrice bénévole dans un centre communautaire\",\n      \"source\": \"expériences\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 954,
+      "secondes": 9.927416792001168
+    },
+    "cartes": [
+      "40010.00",
+      "40030.00",
+      "30010.00",
+      "11201.00",
+      "20012.00"
+    ]
+  }
+]

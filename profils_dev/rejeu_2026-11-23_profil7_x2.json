@@ -1,0 +1,44 @@
+[
+  {
+    "numero": 7,
+    "repetition": 1,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"animer des ateliers et des formations\",\n      \"citation\": \"animateur d'ateliers pour les nouveaux étudiants\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"parler devant une foule\",\n      \"citation\": \"j'adore aussi animer des groupes et parler devant une foule\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"travail concentré et autonome\",\n      \"citation\": \"j'aime travailler seul, concentré, sans interruption\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 983,
+      "secondes": 8.181426041999657
+    },
+    "cartes": [
+      "12103.00",
+      "51114.03",
+      "41321.00",
+      "12101.00",
+      "00013.00"
+    ]
+  },
+  {
+    "numero": 7,
+    "repetition": 2,
+    "methode": "modele",
+    "erreur": null,
+    "brut": {
+      "texte": "```json\n{\n  \"pistes\": [\n    {\n      \"texte\": \"animer des ateliers et former des groupes\",\n      \"citation\": \"animateur d'ateliers pour les nouveaux étudiants\",\n      \"source\": \"expériences\"\n    },\n    {\n      \"texte\": \"parler devant une foule\",\n      \"citation\": \"j'adore aussi animer des groupes et parler devant une foule\",\n      \"source\": \"intérêts\"\n    },\n    {\n      \"texte\": \"travailler seul et concentré\",\n      \"citation\": \"j'aime travailler seul, concentré, sans interruption\",\n      \"source\": \"intérêts\"\n    }\n  ],\n  \"a_eviter\": []\n}\n```",
+      "fournisseur": "DeepInfra",
+      "modele_servi": "mistralai/mistral-small-3.2-24b-instruct",
+      "fin": "stop",
+      "jetons_total": 984,
+      "secondes": 8.125583959001233
+    },
+    "cartes": [
+      "41210.00",
+      "51114.03",
+      "41321.00",
+      "12101.00",
+      "50011.00"
+    ]
+  }
+]

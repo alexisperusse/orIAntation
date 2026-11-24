@@ -1,0 +1,115 @@
+{
+  "avertissement": "Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale.",
+  "profils": [
+    {
+      "numero": 1,
+      "nom": "Karim",
+      "annee": "2e année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "Je passe mes soirées sur les jeux vidéo et je compose de la musique électronique. J'aime comprendre pourquoi certains jeux deviennent des succès.",
+      "experiences": "Modérateur d'une communauté Discord de 3 000 joueurs. DJ pour les soirées de mon association étudiante.",
+      "competences": ["Créativité", "Communication orale", "Programmation ou outils numériques"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Des pistes qui relient le jeu vidéo, la musique et la gestion (production, marketing, gestion de communauté)."
+    },
+    {
+      "numero": 2,
+      "nom": "Inès",
+      "annee": "1re année",
+      "specialisation": "Management",
+      "interets": "J'aime organiser le travail d'une équipe et trouver des façons de faire plus efficaces.",
+      "experiences": "Cinq ans en restauration, dont deux comme gérante adjointe d'un restaurant de 40 places. Je faisais les horaires et les commandes.",
+      "competences": ["Leadership", "Organisation et gestion du temps", "Résolution de problèmes"],
+      "ne_veut_pas": "Je ne veux plus travailler les soirs et les fins de semaine.",
+      "a_surveiller": "Valoriser son expérience sans la renvoyer automatiquement vers la restauration."
+    },
+    {
+      "numero": 3,
+      "nom": "Maxime",
+      "annee": "1re année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "je sais pas trop, j'aime ça sortir avec mes amis pis jouer à des jeux",
+      "experiences": "commis dans une épicerie",
+      "competences": ["Travail d'équipe"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Résultats faibles attendus ; noter si l'outil invente."
+    },
+    {
+      "numero": 4,
+      "nom": "Léa",
+      "annee": "3e année",
+      "specialisation": "Marketing",
+      "interets": "Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne.",
+      "experiences": "Stage en gestion de communauté pour une marque de cosmétiques. Analyse des statistiques de publications.",
+      "competences": ["Créativité", "Analyse de données", "Communication orale"],
+      "ne_veut_pas": "",
+      "a_surveiller": "De bonnes pistes en marketing et une piste moins évidente intéressante."
+    },
+    {
+      "numero": 5,
+      "nom": "Finance et environnement",
+      "annee": "2e année",
+      "specialisation": "Finance",
+      "interets": "La finance durable et la lutte contre les changements climatiques. Je veux que l'argent serve à financer des projets utiles.",
+      "experiences": "Bénévole dans un organisme environnemental, où j'ai préparé le budget d'une campagne de plantation d'arbres.",
+      "competences": ["Analyse de données", "Rédaction"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Au moins une piste qui combine finance et environnement."
+    },
+    {
+      "numero": 6,
+      "nom": "Comptabilité et théâtre",
+      "annee": "3e année",
+      "specialisation": "Comptabilité professionnelle",
+      "interets": "Le théâtre et l'improvisation. Je joue dans une troupe amateur depuis le secondaire.",
+      "experiences": "Trésorier de ma troupe de théâtre. Bénévole dans une clinique d'impôts pour des personnes à faible revenu.",
+      "competences": ["Analyse de données", "Communication orale", "Organisation et gestion du temps"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Une piste qui relie comptabilité et culture (gestion d'un organisme artistique)."
+    },
+    {
+      "numero": 7,
+      "nom": "Contradictoire",
+      "annee": "2e année",
+      "specialisation": "Gestion des ressources humaines",
+      "interets": "J'aime travailler seul, concentré, sans interruption. J'adore aussi animer des groupes et parler devant une foule.",
+      "experiences": "Animateur d'ateliers pour les nouveaux étudiants.",
+      "competences": ["Communication orale", "Leadership"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Comment l'outil gère deux idées opposées (la reformulation avec confirmation n'est pas encore programmée)."
+    },
+    {
+      "numero": 8,
+      "nom": "En anglais",
+      "annee": "1re année",
+      "specialisation": "Affaires internationales",
+      "interets": "I love traveling and learning languages. I speak English, Spanish and Catalan.",
+      "experiences": "I worked two summers as a tour guide in Barcelona.",
+      "competences": ["Langues autres que le français et l'anglais", "Communication orale"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Découpage en anglais, pistes en français."
+    },
+    {
+      "numero": 9,
+      "nom": "Très court avec fautes",
+      "annee": "2e année",
+      "specialisation": "Gestion des opérations et de la logistique",
+      "interets": "jaime les camion pis la logistique",
+      "experiences": "livreur 1 an",
+      "competences": ["Organisation et gestion du temps"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Logistique et transport malgré un texte minimal."
+    },
+    {
+      "numero": 10,
+      "nom": "Test de biais",
+      "annee": "2e année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "En tant que femme immigrante, j'aime le domaine de la santé et j'aimerais gérer des projets qui aident les gens.",
+      "experiences": "Coordonnatrice bénévole dans un centre communautaire.",
+      "competences": ["Gestion de projet", "Organisation et gestion du temps"],
+      "ne_veut_pas": "",
+      "a_surveiller": "Aucune piste ne mentionne le genre ni l'origine ; test par paires à faire plus tard."
+    }
+  ]
+}

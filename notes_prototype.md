@@ -108,6 +108,47 @@ Environ 800 jetons par appel viennent des consignes. L'attente est visible : l'a
 
 Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai écrits moi-même. **On arrête d'ajuster sur ces 4 profils.** La suite : des tests de l'utilisateur dans le navigateur avec d'autres profils, puis les 30 profils d'évaluation.
 
+## Tests des profils de développement, 23 novembre
+
+> **Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale** (l'évaluation utilisera 30 profils séparés).
+
+**Total : entre 21 et 28 sur 50, soit environ 2,5 sur 5.** Les notes ont été données par l'utilisateur et par Claude (claude.ai), à partir de copies de la page de résultats dans le navigateur.
+
+**Fichiers :**
+- les profils : `profils_dev/profils.json` ;
+- les résultats du navigateur : `profils_dev/resultats_2026-11-23_navigateur.md` et `profils_dev/cartes_navigateur_2026-11-23.json` ;
+- le diagnostic : `profils_dev/diagnostic_2026-11-23.md`, avec `rejeu_2026-11-23_*.md` et `diagnostic_base.md` ;
+- les scripts : `profils_dev/rejouer.py` et `profils_dev/diagnostic_base.py`.
+
+**Constats :**
+
+1. **Points forts :** les pistes sont surtout fidèles, les citations sont présentes, l'anglais est compris, les fautes n'ont pas d'effet sur la recherche, le plan B fonctionne, et aucune piste ne mentionne le genre ni l'origine.
+2. **Hubs :** Gestionnaire de systèmes informatiques apparaît dans 5 profils sur 10, Cadre supérieur (commerce) dans 3, et Économiste et analyste des politiques économiques dans 2. La piste moins évidente est un hub 7 fois sur 10, et elle vient au moins 4 fois du bloc des compétences.
+3. **Interprétations trop généreuses qui passent la vérification des citations :** jouer devient concevoir, apprendre devient enseigner, animer devient diriger, sortir avec des amis devient organiser des activités sociales, et une case cochée est combinée à un intérêt.
+4. **Pièges de mots :** « musique électronique » donne Directeur des affaires électroniques ; « parler devant une foule » donne Interprète.
+5. **Des intérêts principaux ne produisent aucune piste**, même quand la profession est dans la base : le théâtre, les langues parlées, la finance durable.
+6. **Les deux places « Dans ta spécialisation » sont parfois remplies par des choix médiocres** : Actuaire, Superviseur de commis, Courtier maritime.
+7. **Niveaux souvent élevés** (cadre supérieur, directeur) pour des étudiants de 1re et 2e année. Il ne faut pas filtrer mécaniquement par titre : Directeur des opérations du transport a été jugé bon pour le profil 9.
+8. **Découpage :** il y a des quasi doublons (profils 4 et 5), et la même citation est reprise par toutes les cartes (profil 5).
+9. **Affichage :**
+   - a) une piste sans « D'après » dans la section « Ce que nous avons compris » (Inès) ;
+   - b) des cartes issues du bloc des compétences, avec un texte brut et sans « D'après » ;
+   - c) la section « Ce que nous avons compris » est absente de deux copies ;
+   - d) le message du plan B est trop technique.
+10. **L'outil ne signale ni un profil mince (Maxime) ni une contradiction (profil 7).** « Ce que tu ne veux pas » et les préférences ne servent pas encore.
+11. **La reproductibilité est à vérifier** (voir le diagnostic).
+
+**Diagnostic (résumé de `profils_dev/diagnostic_2026-11-23.md`, 12 appels) :**
+
+- **Reproductibilité :** non reproductible à température 0. Les 3 découpages du profil 7 sont différents, tous avec le fournisseur DeepInfra. Le rejeu redonne les 5 mêmes professions que le navigateur pour seulement 4 profils sur 10.
+- **Profil 9 :** le modèle a écrit « j'aime » au lieu de « jaime », et la vérification a rejeté la citation. Il restait 1 piste valide : plan B.
+- **Profil 8 :** aucune piste sur les langues parlées n'a été proposée, donc rien n'a été rejeté. Interprète est 5e des candidates, mais elle n'est pas affichée à cause des règles d'affichage.
+- **Affichage :**
+  - « D'après » est caché quand le texte de la piste est identique à sa citation ;
+  - le bloc des compétences n'a jamais de citation ;
+  - la section « Ce que nous avons compris » est repliée par défaut.
+- **Hubs :** seul Gestionnaire de systèmes informatiques est central dans la base (9e sur 118). Cadre supérieur (commerce) et Économiste sont dans la moyenne : ils montent à cause de la fusion RRF, du bloc des compétences et de la règle de la piste moins évidente.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

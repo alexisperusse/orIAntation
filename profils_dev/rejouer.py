@@ -1,0 +1,269 @@
+"""Rejoue les profils de développement en suivant le même parcours que l'application.
+
+Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser
+pour l'évaluation finale.
+
+Parcours, pour chaque profil (le même que app.py, avec les fonctions existantes) :
+1. découpage par le modèle de langage (1 appel par profil et par répétition) ;
+   la réponse brute, le fournisseur, les pistes acceptées et rejetées sont notés ;
+   si la réponse n'est pas utilisable, plan B par phrases, comme dans llm.decouper_profil ;
+2. les 20 candidates (recherche.analyser_profil) ;
+3. les 5 professions affichées (choisir_resultats, lue dans app.py sans le modifier).
+
+Le rapport est écrit en Markdown dans profils_dev/ (avec un fichier .json des réponses brutes).
+
+Utilisation, dans le dossier du projet :
+    python profils_dev/rejouer.py                          -> les 10 profils, 1 fois (10 appels)
+    python profils_dev/rejouer.py --profil 7 --repetitions 2   -> profil 7, 2 fois (2 appels)
+"""
+
+import argparse
+import datetime
+import json
+import sys
+import time
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parent
+sys.path.insert(0, str(RACINE))
+sys.path.insert(0, str(RACINE / "scripts"))
+
+import llm  # noqa: E402
+import recherche  # noqa: E402
+from tester_decoupage import charger_choix_de_app  # noqa: E402  (lit app.py sans lancer Streamlit)
+
+APP = charger_choix_de_app()
+FICHIER_CARTES = ICI / "cartes_navigateur_2026-11-23.json"
+
+
+def profil_application(p):
+    """Le profil sous la forme que construit app.py (construire_profil)."""
+    return {
+        "interets": (p["interets"] or "").strip(),
+        "experiences": (p["experiences"] or "").strip(),
+        "competences": list(p["competences"]),
+        "a_eviter": (p["ne_veut_pas"] or "").strip(),
+    }
+
+
+def morceau_competences(profil):
+    """Même texte que morceau_competences() dans app.py."""
+    if not profil["competences"]:
+        return ()
+    return ("Mes compétences : " + ", ".join(profil["competences"]),)
+
+
+def appel_brut(profil):
+    """Le même appel que llm.decouper_profil (température 0, 600 jetons), en gardant la réponse brute.
+
+    llm.demander() ne renvoie ni le fournisseur ni la raison de fin : on refait donc
+    l'appel avec le même contenu (llm.requete) et le même client (llm.client_openrouter).
+    """
+    contenu = llm.requete(llm.messages_decoupage(profil), temperature=0, max_tokens=600)
+    client = llm.client_openrouter()
+    debut = time.perf_counter()
+    reponse = client.chat.completions.create(
+        model=contenu["model"],
+        messages=contenu["messages"],
+        temperature=contenu["temperature"],
+        max_tokens=contenu["max_tokens"],
+        extra_body=llm.PREFERENCE_FOURNISSEUR,
+    )
+    duree = time.perf_counter() - debut
+    usage = reponse.usage
+    return {
+        "texte": reponse.choices[0].message.content or "",
+        "fournisseur": getattr(reponse, "provider", None),
+        "modele_servi": reponse.model,
+        "fin": reponse.choices[0].finish_reason,
+        "jetons_total": usage.total_tokens if usage else None,
+        "secondes": duree,
+    }
+
+
+def diagnostic_pistes(texte, profil):
+    """Pour chaque piste de la réponse brute : citation acceptée ou non, et les mots qui manquent."""
+    try:
+        donnees = json.loads(texte.strip().removeprefix("```json").removesuffix("```"))
+        pistes = donnees.get("pistes") or []
+    except Exception:
+        return None
+    phrases = llm.phrases_citables(profil)
+    lignes = []
+    for piste in pistes:
+        if not isinstance(piste, dict):
+            lignes.append({"texte": str(piste), "citation": "", "acceptee": False, "manquants": []})
+            continue
+        citation = piste.get("citation") if isinstance(piste.get("citation"), str) else ""
+        acceptee = llm.citation_trouvee(citation, profil)
+        manquants = []
+        if not acceptee:  # seulement pour les citations rejetées : quels mots bloquent ?
+            importants = llm.mots_importants(citation)
+            manquants = min((sorted(importants - ph) for ph in phrases), key=len, default=sorted(importants))
+        lignes.append(
+            {
+                "texte": piste.get("texte", ""),
+                "citation": citation,
+                "source": piste.get("source", ""),
+                "acceptee": acceptee,
+                "manquants": manquants,
+            }
+        )
+    return lignes
+
+
+def decouper(profil):
+    """Comme llm.decouper_profil, mais en gardant tout ce qui sert au diagnostic."""
+    brut, erreur = None, None
+    try:
+        brut = appel_brut(profil)
+        decoupage = llm.lire_json_decoupage(brut["texte"], profil)
+        methode = "modele"
+    except Exception as e:  # même règle que decouper_profil : plan B par phrases
+        erreur = f"{type(e).__name__} : {e}"
+        decoupage = llm.decoupage_par_phrases(profil)
+        methode = "phrases"
+    return {
+        **decoupage,
+        "methode": methode,
+        "erreur": erreur,
+        "brut": brut,
+        "diagnostic": diagnostic_pistes(brut["texte"], profil) if brut else None,
+    }
+
+
+def bloc_du_lien(profession, decoupage):
+    """D'où vient la ligne « Liée à ce que tu as écrit » de la carte."""
+    morceau = profession["morceau"]
+    if morceau.startswith("Mes compétences"):
+        return "bloc des compétences (sans « D'après »)"
+    for piste in decoupage["pistes"]:
+        if piste["texte"] == morceau:
+            if decoupage["methode"] == "phrases":
+                return f"phrase ({piste['source']})"
+            return f"piste ({piste['source'] or '?'}) d'après « {piste['citation']} »"
+    return "?"
+
+
+def rejouer_un(p):
+    profil = profil_application(p)
+    decoupage = decouper(profil)
+    morceaux = [piste["texte"] for piste in decoupage["pistes"]]
+    analyse = recherche.analyser_profil(morceaux, list(morceau_competences(profil)), n=20)
+    domaine = APP["SPECIALISATION_VERS_DOMAINE"].get(p["specialisation"])
+    choisies = APP["choisir_resultats"](analyse, domaine)
+    return {"profil": p, "decoupage": decoupage, "analyse": analyse, "choisies": choisies}
+
+
+def comparer_navigateur(numero, choisies):
+    if not FICHIER_CARTES.exists():
+        return None
+    cartes = json.loads(FICHIER_CARTES.read_text(encoding="utf-8"))["cartes"].get(str(numero))
+    if not cartes:
+        return None
+    codes = [p["code"] for p, _ in choisies]
+    return {
+        "navigateur": cartes,
+        "rejeu": codes,
+        "meme_ordre": codes == cartes,
+        "memes_professions": set(codes) == set(cartes),
+        "seulement_navigateur": [c for c in cartes if c not in codes],
+        "seulement_rejeu": [c for c in codes if c not in cartes],
+    }
+
+
+def titres_par_code():
+    return {p["code"]: p["titre"] for p in recherche._lire_professions()}
+
+
+def rapport(resultats, titre):
+    titres = titres_par_code()
+    l = [f"# {titre}", "",
+         "> **Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale.**",
+         "", f"Modèle demandé : `{llm.MODELE}`, température 0. Généré par `profils_dev/rejouer.py`.", ""]
+    for r in resultats:
+        p, d = r["profil"], r["decoupage"]
+        brut = d["brut"] or {}
+        l += [f"## Profil {p['numero']} : {p['nom']} (répétition {r['repetition']})", ""]
+        l += [f"- Spécialisation : {p['specialisation']}",
+              f"- Découpage : **{d['methode']}**" + (f" (plan B : {d['erreur']})" if d["erreur"] else ""),
+              f"- Fournisseur : {brut.get('fournisseur')} ; modèle servi : {brut.get('modele_servi')} ; "
+              f"fin : {brut.get('fin')} ; jetons : {brut.get('jetons_total')} ; "
+              f"temps : {brut.get('secondes', 0):.2f} s", ""]
+        # Quatre accents graves : la réponse du modèle contient souvent elle-même un bloc ```json.
+        l += ["**Réponse brute du modèle :**", "", "````", (brut.get("texte") or "(aucune)").strip(), "````", ""]
+        if d["diagnostic"] is not None:
+            l += ["**Vérification de chaque piste de la réponse brute :**", "",
+                  "| Piste | Citation | Source | Acceptée | Mots importants absents de la phrase la plus proche |",
+                  "|---|---|---|---|---|"]
+            for x in d["diagnostic"]:
+                l.append(f"| {x['texte']} | {x['citation']} | {x.get('source', '')} | "
+                         f"{'oui' if x['acceptee'] else '**non**'} | {', '.join(x['manquants']) or '-'} |")
+            l.append("")
+        l += ["**Pistes utilisées par la recherche :**", ""]
+        l += [f"- {x['texte']} ({x['source']}) : « {x['citation']} »" for x in d["pistes"]] or ["- (aucune)"]
+        l += ["", "**20 candidates :**", ""]
+        l += [f"{i}. {c['titre']} ({c['code']}, {c['domaine']}) : {c['origine']}, « {c['morceau']} »"
+              for i, c in enumerate(r["analyse"]["candidates"], 1)]
+        l += ["", "**5 professions affichées :**", "", "| # | Étiquette | Profession | Domaine | Lien |", "|---|---|---|---|---|"]
+        for i, (prof, (etiquette, _)) in enumerate(r["choisies"], 1):
+            l.append(f"| {i} | {etiquette} | {prof['titre']} ({prof['code']}) | {prof['domaine']} | {bloc_du_lien(prof, d)} |")
+        comp = comparer_navigateur(p["numero"], r["choisies"])
+        if comp:
+            l += ["", f"**Comparaison avec le navigateur :** mêmes 5 professions : "
+                  f"{'oui' if comp['memes_professions'] else 'non'} ; même ordre : {'oui' if comp['meme_ordre'] else 'non'}."]
+            if comp["seulement_navigateur"]:
+                l.append("- Seulement dans le navigateur : " + " ; ".join(titres.get(c, c) for c in comp["seulement_navigateur"]))
+            if comp["seulement_rejeu"]:
+                l.append("- Seulement dans le rejeu : " + " ; ".join(titres.get(c, c) for c in comp["seulement_rejeu"]))
+        l.append("")
+    return "\n".join(l)
+
+
+def principal():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--profil", type=int, help="numéro du profil (par défaut : tous)")
+    parser.add_argument("--repetitions", type=int, default=1, help="nombre de répétitions (par défaut : 1)")
+    args = parser.parse_args()
+
+    profils = json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]
+    if args.profil:
+        profils = [p for p in profils if p["numero"] == args.profil]
+        if not profils:
+            sys.exit(f"Profil {args.profil} introuvable.")
+    print(f"{len(profils) * args.repetitions} appel(s) au modèle de langage vont être faits.")
+
+    recherche.charger_modele()
+    resultats = []
+    for repetition in range(1, args.repetitions + 1):
+        for p in profils:
+            r = rejouer_un(p)
+            r["repetition"] = repetition
+            resultats.append(r)
+            d = r["decoupage"]
+            comp = comparer_navigateur(p["numero"], r["choisies"]) or {}
+            print(f"  profil {p['numero']} (rép. {repetition}) : {d['methode']}, "
+                  f"fournisseur {(d['brut'] or {}).get('fournisseur')}, "
+                  f"mêmes 5 que le navigateur : {comp.get('memes_professions')}")
+
+    jour = datetime.date.today().isoformat()
+    cible = f"profil{args.profil}" if args.profil else "tous"
+    base = ICI / f"rejeu_{jour}_{cible}_x{args.repetitions}"
+    titre = f"Rejeu du {jour} : {'profil ' + str(args.profil) if args.profil else '10 profils'}, {args.repetitions} fois"
+    base.with_suffix(".md").write_text(rapport(resultats, titre), encoding="utf-8")
+    brut = [{"numero": r["profil"]["numero"], "repetition": r["repetition"], "methode": r["decoupage"]["methode"],
+             "erreur": r["decoupage"]["erreur"], "brut": r["decoupage"]["brut"],
+             "cartes": [p["code"] for p, _ in r["choisies"]]} for r in resultats]
+    base.with_suffix(".json").write_text(json.dumps(brut, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if args.repetitions > 1:
+        for p in profils:
+            textes = [r["decoupage"]["brut"]["texte"] if r["decoupage"]["brut"] else None
+                      for r in resultats if r["profil"]["numero"] == p["numero"]]
+            print(f"  profil {p['numero']} : réponses brutes identiques entre les répétitions : {len(set(textes)) == 1}")
+    print(f"Rapport : {base.with_suffix('.md').relative_to(RACINE)}")
+
+
+if __name__ == "__main__":
+    principal()
