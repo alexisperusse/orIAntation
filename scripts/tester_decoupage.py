@@ -248,7 +248,26 @@ def tester_secours():
         reussis += ok
         print(f"  {'OK ' if ok else 'ÉCHEC'} « {citation} » -> {'acceptée' if accepte else 'rejetée'}")
 
-    print(f"\n  {reussis} test(s) réussi(s) sur {len(fausses) + 1 + len(citations)}.")
+    # Citations tolérantes (lot 2) : texte court avec fautes, comme le profil de développement 9.
+    profil_9 = {"interets": "jaime les camion pis la logistique", "experiences": "livreur 1 an",
+                "competences": ["Organisation et gestion du temps"], "a_eviter": ""}
+    citations_9 = {
+        "j'aime les camions": True,  # apostrophe et pluriel ajoutés par le modèle
+        "J'aime les camion pis la logistique": True,  # apostrophe et majuscule ajoutées
+        "jaime la logistique": True,  # raccourcie
+        "Livreur, 1 an.": True,  # ponctuation
+        "j'aime conduire des camions": False,  # mot inventé (« conduire »)
+        "j'adore la mécanique": False,  # citation inventée
+        "gestion des stocks": False,  # citation inventée
+    }
+    print("\n  Citations tolérantes (texte court avec fautes) :")
+    for citation, attendu in citations_9.items():
+        accepte = llm.citation_trouvee(citation, profil_9)
+        ok = accepte == attendu
+        reussis += ok
+        print(f"  {'OK ' if ok else 'ÉCHEC'} « {citation} » -> {'acceptée' if accepte else 'rejetée'}")
+
+    print(f"\n  {reussis} test(s) réussi(s) sur {len(fausses) + 1 + len(citations) + len(citations_9)}.")
     print(f"  Message affiché à l'étudiant : « {llm.MESSAGE_SECOURS} »")
 
 

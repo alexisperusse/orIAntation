@@ -18,6 +18,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -148,20 +149,31 @@ def texte_envoye(profil: dict) -> str:
 
 
 def normaliser(texte: str) -> str:
-    """Minuscules, sans ponctuation, espaces simples (les accents sont gardés)."""
-    texte = (texte or "").lower().replace("’", "'")
-    texte = re.sub(r"[^\w\s]", " ", texte)  # toute ponctuation devient une espace
-    return " ".join(texte.split())
+    """Nettoie un texte pour comparer une citation au profil (les deux de la même façon).
 
-
-# Petits mots qui ne comptent pas comme « mots importants » d'une citation.
-MOTS_OUTILS = set(
+    - minuscules ;
+    - accents retirés (« données » -> « donnees ») ;
+    - apostrophes retirées (« j'aime » -> « jaime », comme l'écrivent certains étudiants) ;
+    - autre ponctuation remplacée par une espace, espaces multiples réduits ;
+    - un s ou un x final retiré de chaque mot (« camions » -> « camion », « jeux » -> « jeu »).
     """
+    texte = unicodedata.normalize("NFD", (texte or "").lower())
+    texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")  # retire les accents
+    texte = re.sub(r"['’`´]", "", texte)  # apostrophes retirées, sans espace
+    texte = re.sub(r"[^\w\s]|_", " ", texte)  # toute autre ponctuation devient une espace
+    return " ".join(re.sub(r"(?<=\w)[sx]$", "", mot) for mot in texte.split())
+
+
+# Petits mots qui ne comptent pas comme « mots importants » d'une citation
+# (nettoyés comme les citations : « les » devient « le », « où » devient « ou »).
+MOTS_OUTILS = {
+    normaliser(mot)
+    for mot in """
     a à au aux avec ce ces cet cette d dans de des du elle en et il ils j je l la le les leur leurs
     m ma mais me mes mon n ne nos notre nous on ou où par pas pour qu que qui s sa se ses son sur
     t ta te tes toi ton tu un une vos votre vous y
     """.split()
-)
+}
 
 
 def _competences(profil: dict) -> list[str]:
@@ -185,7 +197,8 @@ def mots_importants(texte: str) -> set[str]:
 
 
 def citation_trouvee(citation: str, profil: dict) -> bool:
-    """Vrai si la citation vient du profil (sans tenir compte des majuscules ni de la ponctuation).
+    """Vrai si la citation vient du profil, une fois les deux textes nettoyés par normaliser()
+    (sans majuscules, accents, apostrophes, ponctuation ni s ou x final).
 
     Une citation est acceptée dans deux cas :
     1. elle est copiée mot pour mot d'une partie du profil ;
