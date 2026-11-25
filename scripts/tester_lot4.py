@@ -85,8 +85,11 @@ def tests_c():
         verifier("un seul bloc d'avancement", len(at.status) == 1, len(at.status))
         statut = at.status[0]
         etapes = [m.value for m in statut.markdown]
-        verifier("les trois étapes sont affichées et cochées", etapes == [
-            "✅ Lecture de ton profil", "✅ Recherche parmi 118 professions", "✅ Choix de tes cinq pistes"], etapes)
+        import interface
+
+        verifier("les trois étapes sont affichées et cochées (icône SVG)", etapes == [
+            f"{interface.icone_crochet(18)} {e}" for e in
+            ("Lecture de ton profil", "Recherche parmi 118 professions", "Choix de tes cinq pistes")], etapes)
         verifier("le bloc est terminé et fermé", statut.state == "complete" and statut.proto.expanded is False)
         verifier("les 5 cartes s'affichent après le bloc", len(at.subheader) == 5)
     finally:

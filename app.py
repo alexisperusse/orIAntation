@@ -16,7 +16,7 @@ import interface
 import llm
 import recherche
 
-st.set_page_config(page_title="orIAtation", page_icon="🧭")
+st.set_page_config(page_title="orIAtation", page_icon=interface.icone_onglet())
 
 NOMBRE_ECRANS_FORMULAIRE = 6
 
@@ -573,35 +573,37 @@ def afficher_profession(position, profession, etiquette, specialisation, citatio
 def analyser_profil_avec_avancement(profil, morceaux_fusion):
     """Fait les trois étapes dans un seul bloc d'avancement, puis le ferme.
 
-    Chaque étape est cochée (✅) quand elle est finie. Renvoie
+    Chaque étape reçoit une icône SVG (à venir, en cours, finie). Renvoie
     (decoupage, analyse, resultats, message) ; analyse vaut None si le profil est vide.
     """
     analyse = resultats = message = None
     with st.status(TITRE_ANALYSE_EN_COURS, expanded=True) as statut:
         zones = [st.empty() for _ in ETAPES_ANALYSE]
 
-        def marquer(numero, symbole):
-            zones[numero].write(f"{symbole} {ETAPES_ANALYSE[numero]}")
+        icones = {"a_venir": interface.icone_a_venir, "en_cours": interface.icone_en_cours, "fait": interface.icone_crochet}
+
+        def marquer(numero, etat):
+            zones[numero].markdown(f"{icones[etat](18)} {ETAPES_ANALYSE[numero]}", unsafe_allow_html=True)
 
         for numero in range(len(ETAPES_ANALYSE)):
-            marquer(numero, "⬜")
+            marquer(numero, "a_venir")
 
-        marquer(0, "⏳")
+        marquer(0, "en_cours")
         decoupage = decouper(profil)
-        marquer(0, "✅")
+        marquer(0, "fait")
         morceaux = tuple(piste["texte"] for piste in decoupage["pistes"])
 
         if morceaux or morceaux_fusion:
-            marquer(1, "⏳")
+            marquer(1, "en_cours")
             charger_modele()  # garde son propre message au tout premier chargement
             analyse = analyser(morceaux, morceaux_fusion)
-            marquer(1, "✅")
+            marquer(1, "fait")
 
-            marquer(2, "⏳")
+            marquer(2, "en_cours")
             specialisation = st.session_state.get("rep_specialisation")
             domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
             resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
-            marquer(2, "✅")
+            marquer(2, "fait")
         statut.update(label=TITRE_ANALYSE_TERMINEE, state="complete", expanded=False)
     return decoupage, analyse, resultats, message
 

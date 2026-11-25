@@ -98,7 +98,7 @@ header[data-testid="stHeader"] { background: transparent; }
     padding-top: 1.25rem;
     padding-bottom: 2rem;
 }
-.stApp *:not([data-testid="stIconMaterial"]):not(code):not(pre) {
+.stApp *:not(code):not(pre) {
     font-family: "Outfit", Arial, sans-serif !important;
 }
 .stApp { color: #161616; font-size: 1.05rem; }
@@ -267,6 +267,16 @@ header[data-testid="stHeader"] { background: transparent; }
 .oria-pied p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #ffffff; }
 .oria-pied .oria-logo { margin-left: -8px; }  /* compense la marge transparente du fichier du logo */
 
+/* ---------- Icônes SVG ---------- */
+.oria-icone { display: inline-block; flex: none; vertical-align: middle; }
+.oria-tourne { animation: oria-tourne 0.9s linear infinite; transform-origin: 50% 50%; }
+@keyframes oria-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .oria-tourne { animation-duration: 2.5s; } }
+
+/* Les icônes Material de Streamlit ne se chargent pas (on verrait leur nom, par exemple
+   « check » ou « expand_more ») : on les masque partout. Règle : icônes en SVG seulement. */
+.stApp [data-testid="stIconMaterial"] { display: none !important; }
+
 /* ---------- Écrans étroits (téléphone) ---------- */
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding-left: 0.9rem; padding-right: 0.9rem; }
@@ -356,6 +366,53 @@ def pied_de_page():
         + "<p>Prototype conçu pour le Service de gestion de carrière de HEC Montréal. "
         "Projet de cours, non officiel.</p></footer>"
     )
+
+
+# ---------- Icônes en SVG (aucun emoji, aucune police d'icônes) ----------
+# Couleurs de l'application : bleu vif #0072ce, bleu principal #002855, gris #9aa4b2.
+
+def icone_crochet(taille=22):
+    """Cercle bleu plein avec un crochet blanc : étape finie."""
+    return (
+        f'<svg class="oria-icone" width="{taille}" height="{taille}" viewBox="0 0 24 24" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="11" fill="#0072ce"/>'
+        '<path d="M7 12.4l3.3 3.3L17.2 8.8" fill="none" stroke="#ffffff" stroke-width="2.4" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    )
+
+
+def icone_a_venir(taille=22):
+    """Cercle gris vide : étape à venir."""
+    return (
+        f'<svg class="oria-icone" width="{taille}" height="{taille}" viewBox="0 0 24 24" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="10" fill="none" stroke="#9aa4b2" stroke-width="2"/></svg>'
+    )
+
+
+def icone_en_cours(taille=22):
+    """Petit cercle qui tourne (animation CSS « oria-tourne ») : étape en cours."""
+    return (
+        f'<svg class="oria-icone oria-tourne" width="{taille}" height="{taille}" viewBox="0 0 24 24" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="10" fill="none" stroke="#d0d5dd" stroke-width="2.6"/>'
+        '<path d="M12 2a10 10 0 0 1 10 10" fill="none" stroke="#0072ce" stroke-width="2.6" stroke-linecap="round"/>'
+        "</svg>"
+    )
+
+
+def icone_onglet():
+    """Icône de l'onglet du navigateur, dessinée dans le code (remplace l'emoji de boussole).
+
+    Cercle bleu foncé #002855 avec un crochet bleu poudre #92c1e9. Renvoie None si Pillow manque.
+    """
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    image = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    dessin = ImageDraw.Draw(image)
+    dessin.ellipse((2, 2, 62, 62), fill=(0, 40, 85, 255))
+    dessin.line([(19, 33), (28, 42), (46, 23)], fill=(146, 193, 233, 255), width=7, joint="curve")
+    return image
 
 
 def pilule(etiquette_classe, texte):
