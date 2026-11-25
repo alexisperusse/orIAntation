@@ -93,8 +93,44 @@ def tests_c():
         llm.demander = original
 
 
+def tests_d():
+    print("\nD. « Modifier mes réponses » et « Recommencer à zéro »")
+    original = llm.demander
+    try:
+        llm.demander = faux_modele(DECOUPAGE_COURT)
+        etat = {**ETAT_RESULTATS, "rep_annee": "2e année", "rep_specialisation": "Finance", "rep_competence_1": True,
+                "rep_autre_competence": "Photographie", "rep_a_eviter": "vente à froid", "consentement": True}
+        at = nouvelle_page(etat, ecran=7)
+        verifier("les deux boutons sont présents",
+                 at.button(key="bouton_modifier").label == "Modifier mes réponses"
+                 and at.button(key="bouton_suivant_recommencer").label == "Recommencer à zéro")
+        verifier("un découpage est gardé dans la session avant", "memo_decoupage" in at.session_state)
+
+        at.button(key="bouton_modifier").click().run()
+        verifier("« Modifier mes réponses » -> écran 1", at.session_state["ecran"] == 1)
+        verifier("… toutes les réponses sont gardées",
+                 all(at.session_state[c] == v for c, v in etat.items() if c.startswith("rep_")),
+                 {c: at.session_state[c] if c in at.session_state else None for c in etat})
+
+        at = nouvelle_page(etat, ecran=7)
+        at.button(key="bouton_suivant_recommencer").click().run()
+        cles = list(at.session_state.keys())
+        verifier("« Recommencer à zéro » -> écran du consentement", at.session_state["ecran"] == 0)
+        verifier("… aucune réponse n'est gardée", not [c for c in cles if str(c).startswith("rep_")], cles)
+        verifier("… le découpage mémorisé est vidé", "memo_decoupage" not in cles, cles)
+        verifier("… le consentement est décoché", at.checkbox[0].value is False and at.button[0].disabled is True)
+        visible = " ".join([m.value for m in at.markdown] + [c.value for c in at.caption])
+        verifier("… rien de la personne d'avant n'est visible",
+                 not any(mot in visible for mot in ("festival de musique", "Photographie", "vente à froid")))
+        autres = [c for c in cles if c not in ("ecran", "consentement") and not str(c).startswith("$$")]
+        verifier("… plus rien d'autre dans la session", autres == [], autres)
+    finally:
+        llm.demander = original
+
+
 if __name__ == "__main__":
     tests_b()
     tests_c()
+    tests_d()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

@@ -165,6 +165,18 @@ def aller_a(numero):
     st.session_state.ecran = numero
 
 
+def recommencer_a_zero():
+    """Vide TOUT ce que la session garde : réponses, découpage mémorisé, consentement, écran.
+
+    Le visiteur suivant ne doit rien voir de la personne d'avant. Les caches du
+    serveur (st.cache_resource et st.cache_data) ne sont pas vidés : ils sont
+    partagés entre les sessions et ne contiennent aucun lien avec une personne.
+    """
+    for cle in list(st.session_state.keys()):
+        del st.session_state[cle]
+    # À la prochaine exécution, « ecran » est recréé à 0 (écran du consentement).
+
+
 def boutons_navigation(numero, suivant_permis=True):
     colonne_gauche, colonne_droite = st.columns(2)
     with colonne_gauche:
@@ -194,7 +206,7 @@ def afficher_consentement():
             "N'écris pas ton nom ni d'informations personnelles.\n"
             "- Les professions proposées sont des pistes à explorer, pas des verdicts."
         )
-        accepte = st.checkbox("J'ai lu ces informations et j'accepte de continuer.")
+        accepte = st.checkbox("J'ai lu ces informations et j'accepte de continuer.", key="consentement")
         st.button("Commencer", on_click=aller_a, args=(1,), disabled=not accepte, type="primary")
 
 
@@ -625,11 +637,15 @@ def afficher_resultats():
             "Les titres au singulier et les domaines sont un classement propre à ce prototype.</p>"
         )
 
-    colonne_gauche, colonne_droite = st.columns(2)
+    colonne_gauche, colonne_centre, colonne_droite = st.columns(3)
     with colonne_gauche:
         st.button("Précédent", on_click=aller_a, args=(NOMBRE_ECRANS_FORMULAIRE,), key="bouton_precedent")
+    with colonne_centre:
+        # Retour à l'écran 1, toutes les réponses gardées.
+        st.button("Modifier mes réponses", on_click=aller_a, args=(1,), key="bouton_modifier")
     with colonne_droite:
-        st.button("Recommencer", on_click=aller_a, args=(0,), key="bouton_suivant_recommencer")
+        # Efface tout et revient au consentement (la clé commence par « bouton_suivant » : bouton à droite).
+        st.button("Recommencer à zéro", on_click=recommencer_a_zero, type="primary", key="bouton_suivant_recommencer")
 
     html(interface.banniere_fin())
 
