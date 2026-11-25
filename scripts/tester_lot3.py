@@ -145,8 +145,11 @@ def tests_page():
                     return {"texte": '{"choix": []}', "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
                 codes = re.findall(r"^- code (\S+) \|", messages[1]["content"], flags=re.M)
                 # Donnés volontairement dans le désordre : l'application doit les remettre dans l'ordre fixe.
+                # Lot 4c : chaque explication commence par une citation qui se trouve dans le profil.
                 choix = [(codes[4], M, "Tu as écrit « Bénévole au festival »."), (codes[0], P, "Tu as écrit « organiser »."),
-                         (codes[1], P, "Lien avec ta piste."), (codes[2], P, "Autre lien."), (codes[3], P, "Encore un lien.")]
+                         (codes[1], P, "« J'aime organiser » : lien avec ta piste."),
+                         (codes[2], P, "« festival de musique » : autre lien."),
+                         (codes[3], P, "« des événements » : encore un lien.")]
                 return {"texte": reponse(choix), "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
             appels["decoupage"] += 1
             if decoupage_en_panne:

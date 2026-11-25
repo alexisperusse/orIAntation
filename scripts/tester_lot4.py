@@ -67,7 +67,10 @@ def faux_modele(decoupage_json):
     def demander(messages, *_a, **_k):
         if messages[0]["content"] == consignes_choix:
             codes = re.findall(r"^- code (\S+) \|", messages[1]["content"], flags=re.M)
-            choix = [{"code": c, "etiquette": llm.ETIQUETTE_PROCHE, "explication": "Lien avec ta piste."} for c in codes[:5]]
+            # Lot 4c : chaque explication commence par une citation du profil (la 1re piste reçue).
+            cites = re.findall(r"\(d'après : « (.+?) »\)", messages[1]["content"]) or ["?"]
+            choix = [{"code": c, "etiquette": llm.ETIQUETTE_PROCHE, "explication": f"« {cites[0]} » : lien avec ta piste."}
+                     for c in codes[:5]]
             return {"texte": json.dumps({"choix": choix}), "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
         return {"texte": decoupage_json, "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
 

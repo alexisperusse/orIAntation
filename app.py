@@ -430,10 +430,13 @@ def decoupage_en_cache(profil):
     )
 
 
-def choix_en_cache(decoupage, specialisation, domaine, annee, fiches):
+def choix_en_cache(decoupage, specialisation, domaine, annee, fiches, profil):
+    """Choix final gardé en cache. La clé contient aussi le profil : la citation de chaque
+    explication est vérifiée dans le profil (lot 4c), qui n'est pas dans le texte du choix."""
     arguments = (decoupage, specialisation, domaine, annee, fiches)
     return resultat_en_cache(
-        "choix:" + llm.texte_envoye_choix(*arguments), lambda: llm.choisir_final(*arguments)
+        "choix:" + llm.texte_envoye_choix(*arguments) + "\nprofil:" + llm.texte_envoye(profil),
+        lambda: llm.choisir_final(*arguments, profil=profil),
     )
 
 
@@ -537,7 +540,7 @@ def afficher_compris(decoupage):
         ))
 
 
-def resultats_finaux(analyse, domaine, specialisation, decoupage):
+def resultats_finaux(analyse, domaine, specialisation, decoupage, profil):
     """Les 5 professions affichées : (profession, étiquette, explication ou None), et un message.
 
     D'abord le choix final par le modèle parmi les 20 candidates (llm.choisir_final).
@@ -547,7 +550,7 @@ def resultats_finaux(analyse, domaine, specialisation, decoupage):
     candidates = analyse["candidates"]
     fiches = [llm.fiche_candidate(p, FAMILLES.get(p["domaine"], "?"), PREFIXE_COMPETENCES) for p in candidates]
     annee = st.session_state.get("rep_annee")
-    choix = choix_en_cache(decoupage, specialisation, domaine, annee, fiches)
+    choix = choix_en_cache(decoupage, specialisation, domaine, annee, fiches, profil)
     if choix["plan_b"]:
         return [(p, e, None) for p, e in choisir_resultats(analyse, domaine)], choix["message"]
     par_code = {p["code"]: p for p in candidates}
@@ -609,7 +612,7 @@ def analyser_profil_avec_avancement(profil, morceaux_fusion):
     montrer(2)
     specialisation = st.session_state.get("rep_specialisation")
     domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
-    resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
+    resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage, profil)
     etats[2] = "fait"
     zone.markdown(interface.analyse_terminee(), unsafe_allow_html=True)
     return decoupage, analyse, resultats, message

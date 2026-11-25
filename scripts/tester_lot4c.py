@@ -80,7 +80,71 @@ def tests_a():
         verifier(f"écran {ecran} : Précédent et Suivant présents, aucune erreur", ok)
 
 
+PROFIL_B = {"interets": "J'aime travailler en équipe et créer des affiches.",
+            "experiences": "Caissière dans une épicerie.", "competences": ["Rédaction"], "a_eviter": ""}
+CODES_B = ["11", "22", "33", "44", "55"]
+
+
+def reponse_choix(explications):
+    import llm
+
+    return json.dumps({"choix": [{"code": c, "etiquette": llm.ETIQUETTE_PROCHE, "explication": x}
+                                 for c, x in zip(CODES_B, explications)]}, ensure_ascii=False)
+
+
+def tests_b():
+    import llm
+
+    print("\nB. Citation au début de l'explication")
+    bonnes = ["« créer des affiches » : ce métier conçoit des affiches.",
+              "Tu as écrit « caissiere dans une epicerie » : ce métier sert la clientèle.",  # sans accents : toléré
+              "« J’aime travailler en équipe » : ce métier travaille en équipe.",           # apostrophe courbe
+              "« redaction » : ce métier rédige des textes.",                              # une compétence cochée
+              "« travailler en équipe et créer » : ce métier crée."]
+    verifier("5 explications avec une citation du profil : acceptées",
+             len(llm.lire_json_choix(reponse_choix(bonnes), CODES_B, True, PROFIL_B)) == 5)
+    verifier("citation_explication lit la citation après « Tu as écrit »",
+             llm.citation_explication(bonnes[1]) == "caissiere dans une epicerie")
+
+    def rejetee(explication):
+        try:
+            llm.lire_json_choix(reponse_choix([explication] + bonnes[1:]), CODES_B, True, PROFIL_B)
+            return False
+        except ValueError:
+            return True
+
+    verifier("citation introuvable dans le profil : refusée", rejetee("« j'adore la finance » : ce métier gère des budgets."))
+    verifier("pas de citation entre « » : refusée", rejetee("Tu aimes créer : ce métier conçoit des affiches."))
+    verifier("citation entre « » pas au début : refusée", rejetee("Ce métier conçoit des affiches, comme « créer des affiches »."))
+    verifier("sans profil (anciens appels) : pas de vérification de la citation",
+             len(llm.lire_json_choix(reponse_choix(["Lien avec ta piste."] * 5), CODES_B)) == 5)
+
+    print("\nB. Deuxième essai, puis règles")
+    fiches = [{"code": c, "titre": f"P{c}", "domaine": "Finance", "famille": "x", "description": "", "piste": ""} for c in CODES_B]
+    decoupage = {"pistes": [{"texte": "créer", "citation": "créer des affiches"}], "a_eviter": []}
+    original = llm.demander
+    try:
+        reponses = iter([reponse_choix(["« j'adore la finance » : non."] + bonnes[1:]), reponse_choix(bonnes)])
+        llm.demander = lambda *_a, **_k: {"texte": next(reponses), "fournisseur": "F", "fin": "stop",
+                                          "jetons_total": 0, "secondes": 0}
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "1re année", fiches, profil=PROFIL_B)
+        verifier("citation introuvable au 1er essai -> 2e essai, accepté", not r["plan_b"] and r["essais"] == 2
+                 and "introuvable" in (r["detail_premier_essai"] or ""), r.get("detail_premier_essai"))
+        llm.demander = lambda *_a, **_k: {"texte": reponse_choix(["sans citation"] * 5), "fournisseur": "F",
+                                          "fin": "stop", "jetons_total": 0, "secondes": 0}
+        r = llm.choisir_final(decoupage, "Finance", "Finance", "1re année", fiches, profil=PROFIL_B)
+        verifier("deux essais sans citation -> règles d'affichage", r["plan_b"] and r["essais"] == 2
+                 and r["message"] == llm.MESSAGE_CHOIX_SECOURS)
+    finally:
+        llm.demander = original
+    consignes = (RACINE / "prompts/choix_final.md").read_text(encoding="utf-8")
+    verifier("consignes : deux parties, mots de CETTE profession, bon et mauvais exemple",
+             "deux parties" in consignes and "**cette** profession" in consignes
+             and "- Bien, pour" in consignes and "- Mauvais, pour" in consignes)
+
+
 if __name__ == "__main__":
     tests_a()
+    tests_b()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

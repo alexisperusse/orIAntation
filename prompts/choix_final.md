@@ -20,14 +20,25 @@ Tu aides un outil d'exploration de carrière destiné à des étudiants du bacca
 
 ## L'explication
 
-- Pour chaque choix, une explication **courte : une seule phrase, 25 mots au plus**, adressée à l'étudiant avec « tu ». C'est une limite stricte : compte les mots. Si la citation de l'étudiant est longue, n'en garde que les quelques mots les plus parlants.
-  - Trop long (31 mots) : « Tu as écrit "Le comportement des consommateurs et les réseaux sociaux. J'aime comprendre ce qui fait qu'une campagne fonctionne." : ce métier consiste à élaborer et à appliquer des stratégies de communication. »
-  - Bien (16 mots) : « Tu as écrit "comprendre ce qui fait qu'une campagne fonctionne" : ce métier conçoit justement des campagnes. »
-- Elle **reprend les mots de l'étudiant** (ses citations), pour qu'il voie le lien. Exemple : « Tu as écrit "Je faisais les horaires et les commandes" : ce métier consiste justement à planifier les approvisionnements. »
-- N'invente rien sur l'étudiant. Ne mentionne jamais son genre, son origine, sa religion, son âge ni son état de santé.
+Pour chaque choix, une explication **courte : une seule phrase, 25 mots au plus**, adressée à l'étudiant. C'est une limite stricte : compte les mots. Elle a **deux parties, dans cet ordre** :
+
+1. **La citation de l'étudiant entre « et »,** tout au début de l'explication. Copie ses mots tels qu'il les a écrits, fautes comprises, sans les reformuler. Si sa phrase est longue, garde seulement quelques mots qui se suivent.
+2. **Ce que fait la profession choisie,** après un deux-points. Reprends des mots de la description de **cette** profession (celle du même code), **jamais** ceux d'une autre candidate.
+
+Exemple, avec deux candidates :
+- code 99001.01 | Gestionnaire des stocks | « Ils contrôlent les niveaux de stock et commandent le matériel. »
+- code 99002.01 | Acheteur | « Ils négocient les contrats avec les fournisseurs. »
+
+L'étudiant a écrit : « je tiens à jour l'inventaire du local de mon club de plein air ».
+
+- Bien, pour 99001.01 : « « je tiens à jour l'inventaire du local » : ce métier contrôle les niveaux de stock et commande le matériel. »
+- Mauvais, pour 99001.01 : « « je tiens à jour l'inventaire du local » : ce métier négocie les contrats avec les fournisseurs. » Ces mots viennent de la description de l'Acheteur, pas de celle du Gestionnaire des stocks.
+- Mauvais : « Tu aimes l'organisation : ce métier contrôle les stocks. » Il n'y a pas de citation entre « et ».
+
+N'invente rien sur l'étudiant. Ne mentionne jamais son genre, son origine, sa religion, son âge ni son état de santé.
 
 ## Format de la réponse
 
 Réponds en français, **seulement avec du JSON valide**, sans texte avant ni après et sans bloc de code. Exactement 5 choix, 5 codes différents, tous pris parmi les 20 candidates, avec l'une de ces trois étiquettes écrite exactement ainsi : "Proche de ce que tu as écrit", "Dans ta spécialisation", "Piste moins évidente".
 
-{"choix": [{"code": "13201.02", "etiquette": "Proche de ce que tu as écrit", "explication": "Tu as écrit « livreur 1 an » : ce métier organise justement le transport des marchandises."}]}
+{"choix": [{"code": "13201.02", "etiquette": "Proche de ce que tu as écrit", "explication": "« livreur 1 an » : ce métier organise le transport des marchandises."}]}

@@ -128,7 +128,7 @@ def rejouer_un(p):
     # Choix final, comme app.resultats_finaux, mais sans le cache de l'application.
     fiches = [llm.fiche_candidate(c, APP["FAMILLES"].get(c["domaine"], "?"), APP["PREFIXE_COMPETENCES"])
               for c in analyse["candidates"]]
-    choix = llm.choisir_final(decoupage, p["specialisation"], domaine, p["annee"], fiches)
+    choix = llm.choisir_final(decoupage, p["specialisation"], domaine, p["annee"], fiches, profil=profil)
     explications = {}
     if choix["plan_b"]:
         choisies = regles

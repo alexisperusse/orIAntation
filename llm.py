@@ -412,12 +412,26 @@ def messages_choix(decoupage, specialisation, domaine_specialisation, annee, fic
     ]
 
 
-def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation: bool = True) -> list[dict]:
+# La citation au début d'une explication : « ... », éventuellement après « Tu as écrit ».
+_CITATION_EXPLICATION = re.compile(r"^\W*?(?:tu as écrit\s*:?\s*)?«\s*([^«»]+?)\s*»", re.IGNORECASE)
+
+
+def citation_explication(explication: str) -> str | None:
+    """La citation entre « » au début de l'explication, ou None s'il n'y en a pas."""
+    m = _CITATION_EXPLICATION.match(explication or "")
+    return m.group(1).strip() if m else None
+
+
+def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation: bool = True,
+                    profil: dict | None = None) -> list[dict]:
     """Vérifie la réponse du choix final. Lève ValueError si elle n'est pas utilisable.
 
     Exigé : exactement 5 choix, 5 codes différents, tous parmi les candidates,
     une étiquette valide et une explication non vide pour chacun. Sans spécialisation
     (« Je ne sais pas encore »), l'étiquette « Dans ta spécialisation » n'est pas valide.
+    Si le profil est donné (lot 4c), chaque explication doit commencer par une citation
+    entre « » qui se retrouve dans le profil (même nettoyage tolérant que le découpage,
+    citation_trouvee).
     """
     texte = re.sub(r"^```(?:json)?\s*|\s*```$", "", (texte or "").strip())
     donnees = json.loads(texte)  # lève une ValueError si ce n'est pas du JSON
@@ -442,6 +456,12 @@ def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation
             raise ValueError(f"Étiquette invalide : {etiquette!r}.")
         if not explication:
             raise ValueError(f"Explication vide pour {code}.")
+        if profil is not None:
+            citation = citation_explication(explication)
+            if citation is None:
+                raise ValueError(f"Explication sans citation entre « » au début pour {code}.")
+            if not citation_trouvee(citation, profil):
+                raise ValueError(f"Citation de l'explication introuvable dans le profil pour {code} : « {citation} ».")
         vus.add(code)
         propres.append({"code": code, "etiquette": etiquette, "explication": explication})
     return propres
@@ -466,10 +486,12 @@ def corriger_etiquettes(choix: list[dict], fiches: list[dict], domaine_specialis
     return changees
 
 
-def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fiches) -> dict:
+def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fiches, profil=None) -> dict:
     """Demande au modèle les 5 professions finales parmi les candidates, avec une explication.
 
     Si la réponse est illisible ou invalide (ValueError), un seul nouvel essai est fait.
+    profil : le profil de l'étudiant (comme pour decouper_profil). S'il est donné, la citation
+    au début de chaque explication est vérifiée (lire_json_choix). Il n'est pas envoyé au modèle.
     Une erreur du service (connexion, OpenRouter) ne donne pas de nouvel essai.
 
     Renvoie un dictionnaire :
@@ -496,7 +518,8 @@ def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fich
                 "jetons_total": jetons,
                 "secondes": resultat.get("secondes"),
             }
-            choix = lire_json_choix(resultat["texte"], [f["code"] for f in fiches], domaine_specialisation is not None)
+            choix = lire_json_choix(resultat["texte"], [f["code"] for f in fiches], domaine_specialisation is not None,
+                                    profil)
             changees = corriger_etiquettes(choix, fiches, domaine_specialisation)
             return {"choix": choix, "plan_b": False, "message": None, "detail": None, "essais": essai,
                     "deuxieme_essai": essai > 1, "detail_premier_essai": detail_premier,
