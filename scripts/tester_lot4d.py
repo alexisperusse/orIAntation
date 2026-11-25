@@ -104,7 +104,20 @@ def tests_a():
         st.cache_resource.clear()
 
 
+def tests_b():
+    print("\nB. Consignes du choix final")
+    c = (RACINE / "prompts/choix_final.md").read_text(encoding="utf-8")
+    verifier("préférences : seulement pour départager, n'écartent jamais une profession",
+             "servent seulement à départager" in c and "n'écarte **jamais** une profession à elle seule" in c)
+    verifier("pas de conditions de travail inventées, avec un bon et un mauvais exemple",
+             "Ne dis jamais comment se déroule un métier" in c and "- Mauvais : « « je donne des cours de natation" in c)
+    verifier("une valeur en une demi-phrase, sans inventer", "en une demi-phrase" in c)
+    verifier("verbes au singulier après « ce métier »", "conjugue au singulier" in c and "ce métier commentent" in c)
+    verifier("limite de 35 mots inchangée", "35 mots au plus" in c)
+
+
 if __name__ == "__main__":
     tests_a()
+    tests_b()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
