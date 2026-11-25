@@ -4,6 +4,8 @@
 # Service externe : à la page de résultats, les intérêts, les expériences, les
 # compétences et « ce que tu ne veux pas » sont envoyés au modèle Mistral Small 3.2
 # par OpenRouter (llm.py), avec un fournisseur qui ne collecte pas les données.
+# Le choix final reçoit aussi la spécialisation, l'année et les préférences de travail
+# (environnement, rythme, valeurs : contexte secondaire, lot 4d).
 
 import collections
 import copy
@@ -437,13 +439,24 @@ def decoupage_en_cache(profil):
     )
 
 
-def choix_en_cache(decoupage, specialisation, domaine, annee, fiches, profil):
-    """Choix final gardé en cache. La clé contient aussi le profil : la citation de chaque
-    explication est vérifiée dans le profil (lot 4c), qui n'est pas dans le texte du choix."""
-    arguments = (decoupage, specialisation, domaine, annee, fiches)
+def preferences_travail():
+    """Les réponses de l'écran 5, envoyées au choix final comme contexte secondaire (lot 4d).
+    llm.preferences_donnees retire « Peu importe » et les champs vides."""
+    etat = st.session_state
+    return {
+        "environnement": etat.get("rep_environnement"),
+        "rythme": etat.get("rep_rythme"),
+        "valeurs": list(etat.get("rep_valeurs") or []),
+    }
+
+
+def choix_en_cache(decoupage, specialisation, domaine, annee, fiches, profil, preferences):
+    """Choix final gardé en cache. La clé est le texte exact envoyé (préférences comprises, lot 4d),
+    plus le profil : la citation de chaque explication y est vérifiée (lot 4c)."""
+    arguments = (decoupage, specialisation, domaine, annee, fiches, preferences)
     return resultat_en_cache(
         "choix:" + llm.texte_envoye_choix(*arguments) + "\nprofil:" + llm.texte_envoye(profil),
-        lambda: llm.choisir_final(*arguments, profil=profil),
+        lambda: llm.choisir_final(*arguments[:5], profil=profil, preferences=preferences),
     )
 
 
@@ -557,7 +570,7 @@ def resultats_finaux(analyse, domaine, specialisation, decoupage, profil):
     candidates = analyse["candidates"]
     fiches = [llm.fiche_candidate(p, FAMILLES.get(p["domaine"], "?"), PREFIXE_COMPETENCES) for p in candidates]
     annee = st.session_state.get("rep_annee")
-    choix = choix_en_cache(decoupage, specialisation, domaine, annee, fiches, profil)
+    choix = choix_en_cache(decoupage, specialisation, domaine, annee, fiches, profil, preferences_travail())
     if choix["plan_b"]:
         return [(p, e, None) for p, e in choisir_resultats(analyse, domaine)], choix["message"]
     par_code = {p["code"]: p for p in candidates}

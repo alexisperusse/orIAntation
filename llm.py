@@ -465,7 +465,29 @@ def fiche_candidate(profession: dict, famille: str, prefixe_competences: str) ->
     }
 
 
-def message_choix(decoupage: dict, specialisation, domaine_specialisation, annee, fiches: list[dict]) -> str:
+VALEUR_INDIFFERENTE = "Peu importe"
+
+
+def preferences_donnees(preferences: dict | None) -> list[tuple[str, str]]:
+    """Les préférences de travail vraiment données : (libellé, valeur), dans un ordre fixe.
+
+    « Peu importe » et les champs vides sont omis. Liste vide si rien n'est donné.
+    """
+    preferences = preferences or {}
+    lignes = []
+    for cle, libelle in (("environnement", "Environnement"), ("rythme", "Rythme")):
+        valeur = str(preferences.get(cle) or "").strip()
+        if valeur and valeur != VALEUR_INDIFFERENTE:
+            lignes.append((libelle, valeur))
+    valeurs = [str(v).strip() for v in (preferences.get("valeurs") or []) if str(v or "").strip()]
+    valeurs = [v for v in valeurs if v != VALEUR_INDIFFERENTE]
+    if valeurs:
+        lignes.append(("Valeurs importantes", ", ".join(valeurs)))
+    return lignes
+
+
+def message_choix(decoupage: dict, specialisation, domaine_specialisation, annee, fiches: list[dict],
+                  preferences: dict | None = None) -> str:
     lignes = ["Pistes tirées du profil de l'étudiant :"]
     lignes += [f"- {p['texte']} (d'après : « {p.get('citation') or p['texte']} »)" for p in decoupage.get("pistes", [])]
     if not decoupage.get("pistes"):
@@ -477,9 +499,12 @@ def message_choix(decoupage: dict, specialisation, domaine_specialisation, annee
         + (f" (domaine de professions : {domaine_specialisation})" if domaine_specialisation else
            " (aucune spécialisation : n'utilise pas l'étiquette « Dans ta spécialisation »)"),
         f"Année d'études : {annee or '(non précisée)'}",
-        "",
-        "Les 20 candidates :",
     ]
+    donnees = preferences_donnees(preferences)  # lot 4d : rubrique absente si rien n'est donné
+    if donnees:
+        lignes.append("Préférences de travail (contexte secondaire) :")
+        lignes += [f"- {libelle} : {valeur}" for libelle, valeur in donnees]
+    lignes += ["", "Les 20 candidates :"]
     for f in fiches:
         lignes.append(
             f"- code {f['code']} | {f['titre']} | domaine : {f['domaine']} | famille : {f['famille']} | "
@@ -488,11 +513,12 @@ def message_choix(decoupage: dict, specialisation, domaine_specialisation, annee
     return "\n".join(lignes)
 
 
-def messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches) -> list[dict]:
+def messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches, preferences=None) -> list[dict]:
     consignes = (DOSSIER_PROMPTS / "choix_final.md").read_text(encoding="utf-8")
     return [
         {"role": "system", "content": consignes},
-        {"role": "user", "content": message_choix(decoupage, specialisation, domaine_specialisation, annee, fiches)},
+        {"role": "user", "content": message_choix(decoupage, specialisation, domaine_specialisation, annee, fiches,
+                                                  preferences)},
     ]
 
 
@@ -596,7 +622,8 @@ def corriger_etiquettes(choix: list[dict], fiches: list[dict], domaine_specialis
     return changees
 
 
-def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fiches, profil=None) -> dict:
+def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fiches, profil=None,
+                  preferences=None) -> dict:
     """Demande au modèle les 5 professions finales parmi les candidates, avec une explication.
 
     Si la réponse est illisible ou invalide (ValueError), un seul nouvel essai est fait.
@@ -614,7 +641,7 @@ def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fich
       detail_premier_essai garde la raison du 1er échec)
     """
     suivi = {"brut": None, "fournisseur": None, "fin": None, "jetons_total": None, "secondes": None}
-    messages = messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches)
+    messages = messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches, preferences)
     detail_premier = None
     jetons = 0
     for essai in range(1, ESSAIS_CHOIX + 1):
@@ -645,10 +672,10 @@ def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fich
                         "etiquettes_changees": 0, **suivi}
 
 
-def texte_envoye_choix(decoupage, specialisation, domaine_specialisation, annee, fiches) -> str:
-    """Le texte exact envoyé au modèle pour le choix final. Sert de clé de cache."""
+def texte_envoye_choix(decoupage, specialisation, domaine_specialisation, annee, fiches, preferences=None) -> str:
+    """Le texte exact envoyé au modèle pour le choix final (préférences comprises). Sert de clé de cache."""
     return json.dumps(
-        messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches),
+        messages_choix(decoupage, specialisation, domaine_specialisation, annee, fiches, preferences),
         ensure_ascii=False,
         sort_keys=True,
     )
