@@ -5,3 +5,5 @@ data_prototype/vecteurs.npy
 data_prototype/codes_index.json
 # Fichiers de marque HEC Montréal (logos, photos) : réservés à la communauté HEC, jamais dans Git
 assets/
+# Fichiers système de macOS
+.DS_Store

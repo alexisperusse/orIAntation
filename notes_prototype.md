@@ -378,6 +378,46 @@ Profils de développement 11 et 12 : trois paragraphes d'intérêts de 1 488 et 
 - l'animation du bloc d'avancement : les trois étapes se cochent et le bloc se referme ;
 - « Recommencer à zéro » : le formulaire est vide et la case de consentement décochée.
 
+## Lot 4b, 25 novembre
+
+Finition visuelle pour la démo au kiosque, sans aucun appel au modèle de langage.
+
+### Ce qui a changé
+
+- **A, aucun emoji** (`b052d1b`).
+  - Tous les emojis sont retirés. L'icône de l'onglet (une boussole) est remplacée par une image dessinée dans le code (`interface.icone_onglet()`, avec Pillow).
+  - Les icônes sont en SVG, aux couleurs de l'application : `icone_crochet`, `icone_en_cours` (cercle qui tourne en CSS), `icone_a_venir`.
+  - Les icônes Material de Streamlit sont masquées partout, parce que leur police ne se charge pas : on voyait « eck » ou « expand_more ».
+- **B, boîte d'analyse sur mesure** (`21185fa`).
+  - Une seule boîte blanche, « Analyse de ton profil », mise à jour avec `st.empty`. Elle montre les trois étapes avec leur icône : crochet bleu (finie), cercle qui tourne (en cours), cercle gris (à venir).
+  - Au premier chargement de BGE-M3, « Chargement du modèle de recherche (une seule fois)… » s'affiche en petit texte gris sous l'étape en cours.
+  - À la fin, la boîte se réduit à une ligne « Analyse terminée ».
+  - `st.status` et `st.spinner` ne sont plus utilisés.
+- **C, « Suivant » des intérêts** (`d1cc980`).
+  - Le bouton reste toujours actif. Au clic avec moins de 10 mots, on reste sur l'écran et un message encadré s'affiche sous la zone de texte.
+  - Le texte anglais « Press ⌘+Enter to apply » est caché par CSS, mais le compteur « n/1500 » est gardé. Sous « Autre compétence », qui n'a pas de compteur, rien ne s'affiche.
+- **D, page des résultats** (`dbc1715`).
+  - **Cartes en HTML** (`interface.carte_profession`), dans cet ordre : pastille, titre, « Pourquoi : » sur fond bleu pâle avec une barre à gauche, description, puis appellations et domaine en petit et en gris.
+  - **Lignes retirées des cartes :** « Liée à ce que tu as écrit », « D'après » et « Choisie aussi pour ta spécialisation ». Les citations restent dans la section « Ce que nous avons compris ».
+  - **Section « Ce que nous avons compris » :** un `<details>` HTML ouvert au départ, avec un chevron SVG, dans la même carte blanche que les professions.
+  - **Échappement :** tous les textes de l'étudiant et du modèle sont échappés, et leurs retours à la ligne sont réduits.
+  - **Boutons de fin :** trois boutons de même taille (`width="stretch"`) dans trois colonnes égales.
+- **E.** `.DS_Store` ajouté au `.gitignore`. Tests adaptés aux nouvelles cartes.
+
+**Tests hors ligne :** 179 en tout, tous réussis. 36 sont dans le nouveau `scripts/tester_lot4b.py`.
+
+### À vérifier dans le navigateur
+
+- l'icône de l'onglet ;
+- l'absence de tout texte d'icône (« check », « expand_more », « eck ») ;
+- l'animation du cercle qui tourne dans la boîte d'analyse ;
+- le message du premier chargement, juste après le lancement de l'application ;
+- la ligne « Analyse terminée » ;
+- l'écran des intérêts : bouton toujours bleu et message au clic ;
+- l'absence de « Press ⌘+Enter to apply » et la présence du compteur ;
+- les cartes et la section : marges, largeur, repli de la section et chevron ;
+- les trois boutons de fin, sur ordinateur et sur téléphone.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

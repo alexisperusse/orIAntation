@@ -17,6 +17,7 @@
 5. **Ne jamais modifier les fichiers du dossier `Data/`**, les fichiers officiels SIPeC.
 6. **Aucune capture d'écran automatique.** Pas de Chrome sans fenêtre ni de pilotage de navigateur : ces essais faisaient planter Python sur le Mac de l'utilisateur, qui vérifie lui-même le rendu dans son navigateur.
 7. Faire des commits seulement quand l'utilisateur le demande. Ne rien envoyer sur GitHub sans son accord.
+8. **Aucun emoji dans l'application** (étapes, messages, boutons, cartes, icône d'onglet). Les icônes sont **en SVG seulement**, dessinées dans le code (`interface.py`), aux couleurs de l'application. Ne pas utiliser les icônes Material de Streamlit : leur police ne se charge pas, et elles sont masquées par CSS.
 
 ## Architecture
 
@@ -25,10 +26,10 @@
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
 | `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
 | `profils_dev/` | 12 profils de **développement** (10 courts, 2 longs dans `profils_longs.json`) (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache) et diagnostics. |
-| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs). |
+| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs), `scripts/tester_lot4b.py` (aucun emoji, boîte d'analyse, cartes, boutons). |
 | `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md` et `choix_final.md` (lot 3). |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
-| `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
+| `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page, icônes SVG, boîte d'analyse, cartes de résultats. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
 | `recherche.py` | La recherche par le sens avec BGE-M3 : `preparer_index()`, `rechercher()`, `rechercher_profil()` (fusion RRF), `analyser_profil()` et `candidates()`. Contient la constante `SEUIL_DEMARQUAGE`. |
 | `scripts/creer_professions.py` | Crée `data_prototype/professions.csv` à partir de `Data/`. Les titres et les domaines y sont écrits à la main. |
 | `data_prototype/` | `professions.csv` (dans Git). `vecteurs.npy` et `codes_index.json` sont **hors de Git** : ils sont recalculés automatiquement si besoin. |
@@ -64,6 +65,14 @@
   - Intérêts **obligatoires** : 10 mots minimum. Zones de texte limitées à **1 500 caractères**.
   - Un seul bloc d'avancement (`st.status`) pendant l'analyse. « Modifier mes réponses » (écran 1, réponses gardées) et « Recommencer à zéro » (vide toute la session, revient au consentement ; les caches du serveur restent).
   - `max_tokens` du découpage : 1 000. Plan B par phrases : **6 pistes au plus** (6 premières phrases d'au moins 3 mots).
+- **Interface (lot 4b, 2026-11-25) :**
+  - une boîte d'analyse sur mesure (`interface.boite_analyse`, mise à jour avec `st.empty`), sans `st.status` ni `st.spinner` ;
+  - « Suivant » des intérêts toujours actif, avec un message au clic s'il y a moins de 10 mots ;
+  - le texte anglais des zones de texte est caché, le compteur est gardé ;
+  - les cartes de résultats sont en HTML (`interface.carte_profession` : pastille, titre, « Pourquoi : », description, appellations et domaine), **sans** « Liée à » ni « D'après » ;
+  - la section « Ce que nous avons compris » est un `<details>` ouvert ;
+  - les textes de l'étudiant et du modèle sont toujours échappés ;
+  - trois boutons de fin égaux.
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;
   - bleu principal #002855, bleu vif #0072ce ;
