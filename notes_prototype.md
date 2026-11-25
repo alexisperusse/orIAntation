@@ -418,6 +418,60 @@ Finition visuelle pour la démo au kiosque, sans aucun appel au modèle de langa
 - les cartes et la section : marges, largeur, repli de la section et chevron ;
 - les trois boutons de fin, sur ordinateur et sur téléphone.
 
+## Lot 4c, 25 novembre
+
+Finition de la page des résultats, explications vérifiées, citations coupées, corrections de textes. Un commit par partie. La question et l'exemple de l'écran des intérêts avaient déjà changé (`b8c7799`).
+
+### Ce qui a changé
+
+- **A, page des résultats** (`948a623`).
+  - **Espaces des cartes :** environ 12 px sous le titre, 16 px sous « Pourquoi ». Avant, la remise à zéro des marges des paragraphes, plus précise en CSS, écrasait ces espaces. Les règles commencent maintenant par `.stApp .oria-carte`.
+  - **Description :** les deux premières phrases, puis un `<details>` « Lire la suite », fermé, avec le même chevron SVG. Il apparaît seulement s'il y a plus de deux phrases, soit **7 professions sur 118** : 86 descriptions n'ont qu'une phrase.
+  - **Appellations et domaine :** sous un filet gris, l'étiquette en gras.
+  - **Section « Ce que nous avons compris » :** plus d'espace sous l'en-tête.
+  - **Boutons du formulaire :** une rangée `st.container(horizontal=True, horizontal_alignment="distribute")` met « Précédent » à gauche et « Suivant » à droite.
+- **B, explications** (`9e4f014`).
+  - **Consigne :** deux parties, d'abord la citation entre « », puis ce que fait la profession, avec des mots de **sa** description. Un exemple inventé, avec un gestionnaire des stocks et un acheteur.
+  - **Vérification :** `llm.citation_explication()` lit la citation au début de l'explication, et `citation_trouvee()` la cherche dans le profil. Le profil est passé à `choisir_final(..., profil=)`. Il n'est pas envoyé au modèle, mais il entre dans la clé du cache du choix.
+- **C, citations coupées** (`6f31572`). `llm.prolonger_citation()` prolonge une citation qui finit par un petit mot, jusqu'à la prochaine ponctuation, au retour à la ligne ou à la fin du texte, avec 12 mots au plus.
+- **D, textes** (`85cc36c`).
+  - Nouveau point sur la mémoire dans le consentement, et nouveau message des intérêts.
+  - Nouvelle phrase d'introduction de la section « Ce que nous avons compris ».
+  - Encadrés facultatifs aux écrans 3, 4 et 5.
+  - Note de bas de page modifiée.
+  - **Plan B :** « Ton texte est court… » sous 25 mots, sinon « Nous n'avons pas réussi à analyser ton texte en détail… ». Les mots comptés sont ceux de l'étudiant : intérêts, expériences, compétences et ce qu'il ne veut pas, sans les titres ajoutés.
+
+**Tests hors ligne :** 232 en tout, tous réussis. 53 sont dans le nouveau `scripts/tester_lot4c.py`.
+
+### Mesure (`profils_dev/rejeu_2026-11-25_tous_et_longs_x1.md`, 26 appels, plafond atteint)
+
+`rejouer.py` a de nouvelles options, `--avec-longs` et `--plafond N`. Le plafond garde toujours les 2 appels de base des profils qui restent : un 2e essai qui prendrait leur place est bloqué, et le profil revient aux règles.
+
+| | Lot 3b (10 profils) + lot 4 (2 longs) | Lot 4c (12 profils) |
+|---|---|---|
+| Retours aux règles | 0 | **7** (profils 1 à 4 et 6 à 8) |
+| Deuxièmes essais | 1 | **7**, dont 5 bloqués par le plafond |
+| Citations du découpage qui finissent par un petit mot | 0 sur 43 | 0 sur 43 |
+| Explications dont la citation est introuvable dans le profil | 12 sur 60 | 0 sur 25 affichées (les autres sont refusées) |
+| Explications de plus de 25 mots | 1 sur 50, et 4 sur 10 | **12 sur 25** |
+
+**Cause des refus, vue dans les réponses brutes :**
+- le modèle entoure presque toujours la citation de guillemets droits `"…"`, pas de « » ;
+- il cite parfois la ligne « compétences cochées : … » de la candidate.
+
+Rejouée sans appel sur les dernières réponses gardées, une lecture tolérante accepterait **11 réponses sur 12**. Cette lecture accepte aussi les guillemets droits et “ ”, et vérifie chaque compétence d'une ligne « compétences cochées : » séparément. Le profil 3 reste refusé, avec deux citations reformulées. **Ce changement n'est pas fait : il est à décider.**
+
+L'explication en deux parties allonge les phrases : 12 explications sur 25 dépassent 25 mots.
+
+### À vérifier dans le navigateur
+
+- les espaces des cartes ;
+- « Lire la suite », seulement sur 7 professions : Directeur financier, Directeur des ressources humaines, Développeur et programmeur Web, Enseignant au collégial, etc. ;
+- le filet gris au-dessus des appellations et du domaine ;
+- l'espace sous l'en-tête de la section « Ce que nous avons compris » ;
+- les boutons « Précédent » et « Suivant » aux deux bords, sur ordinateur et sur téléphone ;
+- les encadrés des écrans 3, 4 et 5.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
