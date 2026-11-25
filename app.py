@@ -134,8 +134,10 @@ PISTE = ("Piste moins évidente", "piste")
 NOTE_PROGRAMME = "Le prototype couvre le B.A.A. La maîtrise et le doctorat s'ajouteront dans le produit final."
 NOTE_TRANSITION_DURABLE = "Transition durable : demi-spécialisation, toujours combinée à une autre."
 
-MESSAGE_ATTENTE = "On lit attentivement ton profil… Ça prend quelques secondes, merci de ta patience !"
-MESSAGE_ATTENTE_CHOIX = "On choisit les métiers les plus parlants pour toi…"
+# Les trois étapes de l'analyse, affichées dans un seul bloc d'avancement (st.status).
+ETAPES_ANALYSE = ("Lecture de ton profil", "Recherche parmi 118 professions", "Choix de tes cinq pistes")
+TITRE_ANALYSE_EN_COURS = "On analyse ton profil… Ça prend quelques secondes, merci de ta patience !"
+TITRE_ANALYSE_TERMINEE = "Analyse terminée"
 
 ACCROCHE = (
     "Tes intérêts, tes expériences et tes forces ont quelque chose à dire. "
@@ -371,7 +373,7 @@ def cache_decoupage():
     return {"donnees": collections.OrderedDict(), "verrou": threading.Lock()}
 
 
-def resultat_en_cache(texte_envoye, calcul, message_attente):
+def resultat_en_cache(texte_envoye, calcul):
     """Cherche dans le cache en mémoire (clé : empreinte du texte exact envoyé au modèle).
 
     Sert au découpage et au choix final. Un résultat de plan B n'est jamais gardé.
@@ -382,8 +384,7 @@ def resultat_en_cache(texte_envoye, calcul, message_attente):
         if cle in cache["donnees"]:
             cache["donnees"].move_to_end(cle)
             return copy.deepcopy(cache["donnees"][cle])
-    with st.spinner(message_attente):
-        resultat = calcul()
+    resultat = calcul()
     if not resultat.get("plan_b"):
         with cache["verrou"]:
             cache["donnees"][cle] = copy.deepcopy(resultat)
@@ -394,14 +395,14 @@ def resultat_en_cache(texte_envoye, calcul, message_attente):
 
 def decoupage_en_cache(profil):
     return resultat_en_cache(
-        "decoupage:" + llm.texte_envoye(profil), lambda: llm.decouper_profil(profil), MESSAGE_ATTENTE
+        "decoupage:" + llm.texte_envoye(profil), lambda: llm.decouper_profil(profil)
     )
 
 
 def choix_en_cache(decoupage, specialisation, domaine, annee, fiches):
     arguments = (decoupage, specialisation, domaine, annee, fiches)
     return resultat_en_cache(
-        "choix:" + llm.texte_envoye_choix(*arguments), lambda: llm.choisir_final(*arguments), MESSAGE_ATTENTE_CHOIX
+        "choix:" + llm.texte_envoye_choix(*arguments), lambda: llm.choisir_final(*arguments)
     )
 
 
@@ -553,19 +554,54 @@ def afficher_profession(position, profession, etiquette, specialisation, citatio
             st.write(f"**Choisie aussi pour ta spécialisation :** {specialisation}")
 
 
+def analyser_profil_avec_avancement(profil, morceaux_fusion):
+    """Fait les trois étapes dans un seul bloc d'avancement, puis le ferme.
+
+    Chaque étape est cochée (✅) quand elle est finie. Renvoie
+    (decoupage, analyse, resultats, message) ; analyse vaut None si le profil est vide.
+    """
+    analyse = resultats = message = None
+    with st.status(TITRE_ANALYSE_EN_COURS, expanded=True) as statut:
+        zones = [st.empty() for _ in ETAPES_ANALYSE]
+
+        def marquer(numero, symbole):
+            zones[numero].write(f"{symbole} {ETAPES_ANALYSE[numero]}")
+
+        for numero in range(len(ETAPES_ANALYSE)):
+            marquer(numero, "⬜")
+
+        marquer(0, "⏳")
+        decoupage = decouper(profil)
+        marquer(0, "✅")
+        morceaux = tuple(piste["texte"] for piste in decoupage["pistes"])
+
+        if morceaux or morceaux_fusion:
+            marquer(1, "⏳")
+            charger_modele()  # garde son propre message au tout premier chargement
+            analyse = analyser(morceaux, morceaux_fusion)
+            marquer(1, "✅")
+
+            marquer(2, "⏳")
+            specialisation = st.session_state.get("rep_specialisation")
+            domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
+            resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
+            marquer(2, "✅")
+        statut.update(label=TITRE_ANALYSE_TERMINEE, state="complete", expanded=False)
+    return decoupage, analyse, resultats, message
+
+
 def afficher_resultats():
     html(interface.en_tete_compact())
     st.title("Tes pistes de carrière", anchor=False)
     profil = construire_profil()
     morceaux_fusion = morceau_competences(profil)
-    morceaux = ()
-    if profil["interets"] or profil["experiences"] or morceaux_fusion:
-        decoupage = decouper(profil)
-        morceaux = tuple(piste["texte"] for piste in decoupage["pistes"])
-        citations = {piste["texte"]: piste["citation"] for piste in decoupage["pistes"]}
 
     # Profil vide, ou texte trop court pour donner une seule piste (par exemple « ok »).
-    if not morceaux and not morceaux_fusion:
+    analyse = None
+    if profil["interets"] or profil["experiences"] or morceaux_fusion:
+        decoupage, analyse, resultats, message = analyser_profil_avec_avancement(profil, morceaux_fusion)
+
+    if analyse is None:
         with st.container(key="carte_profil_vide"):
             st.warning(
                 "Ton profil est vide pour l'instant : écris quelques mots sur tes intérêts "
@@ -573,18 +609,13 @@ def afficher_resultats():
             )
             st.button("Retourner à « Tes intérêts »", on_click=aller_a, args=(2,), type="primary")
     else:
-        charger_modele()
-        with st.spinner("Recherche des professions qui te ressemblent..."):
-            analyse = analyser(morceaux, morceaux_fusion)
+        citations = {piste["texte"]: piste["citation"] for piste in decoupage["pistes"]}
         specialisation = st.session_state.get("rep_specialisation")
-        domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
-
         st.write(
             "Voici 5 métiers à explorer, choisis à partir de ce que tu as écrit. "
             "Ce sont des pistes, pas des verdicts : prends le temps de lire chacune."
         )
         afficher_compris(decoupage)
-        resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
         if message:
             st.caption(message)
         for position, (profession, etiquette, explication) in enumerate(resultats, 1):
