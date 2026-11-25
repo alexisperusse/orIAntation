@@ -219,6 +219,21 @@ def ecran_parcours():
     return tout_rempli
 
 
+MIN_MOTS_INTERETS = 10  # les intérêts sont obligatoires : au moins 10 mots
+MESSAGE_INTERETS_COURTS = (
+    f"Écris au moins quelques phrases sur ce qui t'intéresse ({MIN_MOTS_INTERETS} mots minimum)."
+)
+
+
+def compter_mots(texte):
+    return len((texte or "").split())
+
+
+def interets_suffisants(texte):
+    """Vrai si le texte des intérêts compte au moins MIN_MOTS_INTERETS mots."""
+    return compter_mots(texte) >= MIN_MOTS_INTERETS
+
+
 def ecran_interets():
     st.write("Qu'est-ce qui t'allume ? Écris librement, il n'y a pas de mauvaise réponse.")
     st.caption(
@@ -226,7 +241,10 @@ def ecran_interets():
         "et je suis passionné par la musique et les technologies."
     )
     st.text_area("Tes intérêts", height=200, key="rep_interets", label_visibility="collapsed")
-    return True
+    assez_long = interets_suffisants(st.session_state.get("rep_interets"))
+    if not assez_long:
+        st.caption(MESSAGE_INTERETS_COURTS)
+    return assez_long
 
 
 def ecran_experiences():
