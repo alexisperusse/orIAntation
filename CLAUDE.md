@@ -24,8 +24,8 @@
 |---|---|
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
 | `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
-| `profils_dev/` | 10 profils de **développement** (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache) et diagnostics. |
-| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages). |
+| `profils_dev/` | 12 profils de **développement** (10 courts, 2 longs dans `profils_longs.json`) (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache) et diagnostics. |
+| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs). |
 | `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md` et `choix_final.md` (lot 3). |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
 | `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
@@ -59,6 +59,11 @@
 - **Affichage (lot 2) :** « D'après » toujours affiché ; une carte reliée au bloc des compétences affiche « Liée aux compétences que tu as cochées : … » ; la section « Ce que nous avons compris de ton profil » est ouverte par défaut ; messages du plan B : « Ton texte est court : nous avons utilisé tes phrases telles quelles. » (réponse inutilisable) ou « Le service d'analyse ne répond pas pour l'instant : nous avons utilisé tes phrases telles quelles. » (service absent). Minimum de 2 pistes valides avant le plan B.
 - **Découpage (lot 2) :** citations comparées sans majuscules, accents, apostrophes, ponctuation ni s ou x final. Consignes : garder le verbe de l'étudiant, ne pas combiner une case cochée avec un intérêt, une piste par idée distincte (langues comprises), citation copiée fautes comprises, jamais de genre, d'origine, de religion, d'âge ni d'état de santé, moins de pistes si le profil est mince.
 - **Seuil provisoire `SEUIL_DEMARQUAGE = 2.5`**, fixé à partir de 11 exemples après un test raté. **Il doit être vérifié sur les 30 profils d'évaluation.**
+- **Formulaire et résultats (lot 4, 2026-11-25) :**
+  - **16 spécialisations** (dont « Transition durable », demi-spécialisation) reliées à un domaine par `SPECIALISATION_VERS_DOMAINE` ; certains liens sont à confirmer (voir « Lot 4 » dans `notes_prototype.md`).
+  - Intérêts **obligatoires** : 10 mots minimum. Zones de texte limitées à **1 500 caractères**.
+  - Un seul bloc d'avancement (`st.status`) pendant l'analyse. « Modifier mes réponses » (écran 1, réponses gardées) et « Recommencer à zéro » (vide toute la session, revient au consentement ; les caches du serveur restent).
+  - `max_tokens` du découpage : 1 000. Plan B par phrases : **6 pistes au plus** (6 premières phrases d'au moins 3 mots).
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;
   - bleu principal #002855, bleu vif #0072ce ;

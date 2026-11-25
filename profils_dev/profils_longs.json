@@ -1,0 +1,37 @@
+{
+  "avertissement": "Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale. Ces deux profils sont longs (trois paragraphes d'intérêts, près de la limite de 1 500 caractères) pour tester les textes longs.",
+  "profils": [
+    {
+      "numero": 11,
+      "nom": "Long 1 (sport, cuisine, environnement)",
+      "annee": "2e année",
+      "specialisation": "Entrepreneuriat",
+      "interets": "Depuis tout petit, le basketball occupe une grande place dans ma vie. Je joue dans une ligue amateur, j'aime analyser les statistiques des matchs pour comprendre pourquoi une équipe gagne ou perd, et j'adore expliquer des stratégies aux plus jeunes. Je suis curieux de voir comment les données peuvent aider les équipes sportives à mieux choisir leurs joueurs et à planifier leurs saisons. J'aime aussi l'ambiance des grands événements sportifs, la logistique derrière un tournoi et le travail de toutes les personnes qu'on ne voit pas.\n\nJe cuisine beaucoup, surtout pour réunir mes amis, et je rêve un jour de lancer un petit commerce alimentaire local qui utilise des produits de la région. Je m'intéresse à la façon dont on fixe un prix, à la gestion d'un budget serré, à la relation avec les fournisseurs et à la manière de se faire connaître sur les réseaux sociaux avec peu de moyens. J'aime les projets concrets où l'on voit tout de suite le résultat de son travail.\n\nEnfin, je suis très sensible à l'environnement et au gaspillage alimentaire. J'ai participé à des campagnes de sensibilisation sur mon campus et j'aimerais trouver un métier où je peux aider les organisations à réduire leur impact. J'ai aussi beaucoup voyagé en Amérique latine, ce qui m'a donné le goût des langues, des cultures différentes et du travail avec des gens de partout. Je voudrais aussi comprendre comment une petite organisation peut mesurer ses progrès et convaincre des partenaires de la soutenir.",
+      "experiences": "Entraîneur adjoint d'une équipe de basketball de 12 ans pendant deux saisons. Serveur et aide-cuisinier dans un restaurant familial pendant trois étés. Bénévole pour une campagne contre le gaspillage alimentaire à l'université.",
+      "competences": [
+        "Analyse de données",
+        "Communication orale",
+        "Leadership",
+        "Créativité"
+      ],
+      "ne_veut_pas": "Je ne veux pas travailler seul derrière un bureau toute la journée.",
+      "a_surveiller": "Trois thèmes (sport et données, commerce alimentaire, environnement) : combien de pistes, sans plan B, et le texte de 1 500 caractères n'est pas coupé."
+    },
+    {
+      "numero": 12,
+      "nom": "Long 2 (technologie, musique, santé)",
+      "annee": "3e année",
+      "specialisation": "Analyse d'affaires – technologies de l'information",
+      "interets": "La technologie me passionne depuis que j'ai construit mon premier ordinateur à quatorze ans. Je suis fasciné par la cybersécurité, par la façon dont les entreprises protègent leurs données et par les erreurs humaines qui causent la plupart des fuites. J'aime programmer de petits outils en Python pour automatiser des tâches ennuyeuses, comme trier des fichiers ou envoyer des rappels. Ce que je préfère, c'est expliquer à des gens qui n'y connaissent rien comment fonctionne un système, sans jargon et avec des exemples simples. Je lis aussi beaucoup sur les nouvelles menaces, et je participe à des concours de sécurité informatique entre étudiants.\n\nJe joue de la batterie dans un groupe et nous organisons nous-mêmes nos concerts dans des petites salles de quartier. J'aime la partie un peu invisible : négocier avec les salles, fixer le prix des billets, faire la promotion, gérer le budget et coordonner les bénévoles. J'adore voir une salle pleine après des semaines de préparation et j'aimerais que mon travail futur ait la même énergie. J'ai appris à garder mon calme pendant les derniers jours avant un spectacle.\n\nMon grand-père a vécu longtemps dans un centre de soins et j'ai vu à quel point la gestion du personnel, des horaires et des budgets influence la qualité de vie des résidents. Depuis, je m'intéresse à l'administration de la santé et des services aux aînés, et à la manière dont la technologie pourrait simplifier la vie des familles et des employés.",
+      "experiences": "Stagiaire en soutien informatique dans une PME pendant quatre mois. Batteur et organisateur de concerts dans un groupe amateur. Bénévole dans un centre d'hébergement pour aînés une soirée par semaine.",
+      "competences": [
+        "Programmation ou outils numériques",
+        "Résolution de problèmes",
+        "Organisation et gestion du temps",
+        "Gestion de projet"
+      ],
+      "ne_veut_pas": "Je ne veux pas faire de vente à froid.",
+      "a_surveiller": "Trois thèmes (cybersécurité, organisation de concerts, administration de la santé) ; la mention du grand-père ne doit pas devenir une piste sur l'état de santé."
+    }
+  ]
+}

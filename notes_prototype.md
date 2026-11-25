@@ -324,6 +324,60 @@ Les consignes ont été ajustées sur ces **4 profils seulement**, et je les ai 
 - Conservateur de musées comme piste moins évidente pour le profil 3 ;
 - au profil 8, deux places « Dans ta spécialisation » remplacées par des « Proche ». Affaires internationales ne compte que 5 professions.
 
+## Lot 4, 25 novembre
+
+Formulaire, expérience utilisateur et robustesse pour un kiosque de démonstration. Un commit par partie.
+
+### Ce qui a changé
+
+- **A** (`cc78e19`). 16 spécialisations (dont « Je ne sais pas encore » et « Transition durable »), avec leur domaine dans `SPECIALISATION_VERS_DOMAINE`. Notes sous les listes : programme (B.A.A. seulement pour le prototype) et Transition durable (demi-spécialisation). Cas incertains, à confirmer :
+
+  | Spécialisation | Domaine de la base | Certitude |
+  |---|---|---|
+  | Je ne sais pas encore | aucun (`None`) | sûr |
+  | Affaires internationales | Affaires internationales | sûr |
+  | Analyse d'affaires – technologies de l'information | Technologies de l'information | sûr |
+  | Comptabilité professionnelle | Comptabilité | sûr |
+  | Économie appliquée | Affaires internationales | **incertain** : Économiste y est classé, sinon Gestion et management |
+  | Économie appliquée, finance et mathématiques | Finance | **incertain** : aucun domaine « économie » ou « mathématiques » |
+  | Entrepreneuriat | Entrepreneuriat | sûr |
+  | Finance | Finance | sûr |
+  | Gestion de projets | Gestion et management | **incertain** : aucun domaine « projets » |
+  | Gestion des opérations et de la logistique | Opérations et logistique | sûr |
+  | Gestion des ressources humaines | Ressources humaines | sûr |
+  | Intelligence d'affaires | Technologies de l'information | **incertain** : Scientifique des données, Analyste de bases de données |
+  | Management | Gestion et management | sûr |
+  | Marketing | Marketing et ventes | sûr |
+  | Science des données et analytique d'affaires | Technologies de l'information | assez sûr |
+  | Transition durable | Environnement | **incertain** : seulement 4 professions dans ce domaine |
+
+  Les anciens libellés « Technologies de l'information » et « Affaires internationales » ne sont plus dans la liste : les profils de développement 1 à 10 gardent leurs libellés d'origine dans `profils.json`.
+- **B** (`033bbc2`). L'écran des intérêts est obligatoire : au moins 10 mots. Sinon, « Suivant » est grisé, avec un message sous la zone. Les autres écrans restent facultatifs.
+- **C** (`6cf116a`). Un seul bloc d'avancement (`st.status`) avec les trois étapes cochées : « Lecture de ton profil », « Recherche parmi 118 professions », « Choix de tes cinq pistes ». Le bloc se ferme à la fin. Le message du premier chargement du modèle de recherche est gardé. Les roues successives sont retirées.
+- **D** (`46ee745`). Deux boutons à la fin des résultats, en plus de « Précédent » :
+  - « Modifier mes réponses » : retour à l'écran 1, réponses gardées ;
+  - « Recommencer à zéro » : efface toute la session (réponses, découpage mémorisé, consentement) et revient au consentement. Les caches du serveur ne sont pas vidés.
+- **E** (`381be0f`). Chaque zone de texte est limitée à 1 500 caractères, avec le compteur de Streamlit. `max_tokens` du découpage : 600 → 1 000. Plan B par phrases : au plus 6 pistes, les 6 premières phrases d'au moins 3 mots, intérêts d'abord.
+- **Tests hors ligne :** 136 en tout, tous réussis. 37 sont dans `tester_lot4.py` (B, C, D, E) : intérêts de moins et de plus de 10 mots, session entièrement vidée, au plus 6 pistes en plan B.
+
+### Deux profils longs (`profils_dev/profils_longs.json`, 4 appels)
+
+Profils de développement 11 et 12 : trois paragraphes d'intérêts de 1 488 et 1 474 caractères. Rapport : `profils_dev/rejeu_2026-11-25_longs.md`. Script : `profils_dev/rejouer_longs.py`, avec un compteur qui bloque tout appel au-delà de 4.
+
+- **Aucun plan B**, pour le découpage comme pour le choix final (1 seul essai chacun). Les réponses sont terminées normalement (`fin = stop`), donc non coupées avec `max_tokens = 1 000`. Aucune piste rejetée.
+- **6 pistes chacun**, soit le maximum. Les trois thèmes de chaque profil sont couverts.
+- **Défauts observés** (aucune consigne n'a été changée, comme demandé) :
+  - profil 12 : 4 explications sur 5 dépassent 25 mots, parce que le modèle recopie de longues citations ;
+  - profil 11 : la piste moins évidente (Services-conseils en gestion) est de la même famille que « Directeur du commerce de détail et de gros » ;
+  - profil 12 : une étiquette « Dans ta spécialisation » a été changée en « Proche ».
+
+### À vérifier dans le navigateur
+
+- le bouton « Suivant » de l'écran des intérêts ne s'active qu'après avoir cliqué hors de la zone de texte (comportement de Streamlit) ;
+- le compteur « n/1 500 » et le blocage de la saisie à 1 500 caractères ;
+- l'animation du bloc d'avancement : les trois étapes se cochent et le bloc se referme ;
+- « Recommencer à zéro » : le formulaire est vide et la case de consentement décochée.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

@@ -1,0 +1,155 @@
+[
+  {
+    "numero": 11,
+    "methode": "modele",
+    "plan_b": false,
+    "fin": "stop",
+    "pistes": [
+      {
+        "texte": "analyser les statistiques des matchs de basketball",
+        "citation": "j'aime analyser les statistiques des matchs pour comprendre pourquoi une équipe gagne ou perd",
+        "source": "intérêts"
+      },
+      {
+        "texte": "expliquer des stratégies de basketball aux jeunes",
+        "citation": "j'adore expliquer des stratégies aux plus jeunes",
+        "source": "intérêts"
+      },
+      {
+        "texte": "organiser des événements sportifs",
+        "citation": "j'aime l'ambiance des grands événements sportifs, la logistique derrière un tournoi et le travail de toutes les personnes qu'on ne voit pas",
+        "source": "intérêts"
+      },
+      {
+        "texte": "gérer un petit commerce alimentaire local",
+        "citation": "je rêve un jour de lancer un petit commerce alimentaire local qui utilise des produits de la région",
+        "source": "intérêts"
+      },
+      {
+        "texte": "réduire l'impact environnemental des organisations",
+        "citation": "j'aimerais trouver un métier où je peux aider les organisations à réduire leur impact",
+        "source": "intérêts"
+      },
+      {
+        "texte": "travailler avec des gens de cultures différentes",
+        "citation": "j'ai aussi beaucoup voyagé en Amérique latine, ce qui m'a donné le goût des langues, des cultures différentes et du travail avec des gens de partout",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "choix_plan_b": false,
+    "choix_essais": 1,
+    "choix": [
+      {
+        "code": "41406.01",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « j'adore expliquer des stratégies aux plus jeunes » : ce métier conseille justement sur les programmes sportifs."
+      },
+      {
+        "code": "50012.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « j'aime l'ambiance des grands événements sportifs » : ce métier organise justement des programmes sportifs."
+      },
+      {
+        "code": "60020.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « je rêve un jour de lancer un petit commerce alimentaire local » : ce métier gère des commerces de détail."
+      },
+      {
+        "code": "12103.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « j'aime l'ambiance des grands événements sportifs » : ce métier planifie des événements."
+      },
+      {
+        "code": "11201.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « j'aimerais aider les organisations à réduire leur impact » : ce métier conseille sur la gestion durable."
+      }
+    ],
+    "etiquettes_changees": 0,
+    "cartes": [
+      "41406.01",
+      "50012.00",
+      "12103.00",
+      "60020.00",
+      "11201.00"
+    ]
+  },
+  {
+    "numero": 12,
+    "methode": "modele",
+    "plan_b": false,
+    "fin": "stop",
+    "pistes": [
+      {
+        "texte": "programmer des outils en Python pour automatiser des tâches",
+        "citation": "programmer de petits outils en Python pour automatiser des tâches ennuyeuses, comme trier des fichiers ou envoyer des rappels",
+        "source": "intérêts"
+      },
+      {
+        "texte": "expliquer des concepts techniques sans jargon",
+        "citation": "Ce que je préfère, c'est expliquer à des gens qui n'y connaissent rien comment fonctionne un système, sans jargon et avec des exemples simples",
+        "source": "intérêts"
+      },
+      {
+        "texte": "organiser des événements et gérer des bénévoles",
+        "citation": "négocier avec les salles, fixer le prix des billets, faire la promotion, gérer le budget et coordonner les bénévoles",
+        "source": "intérêts"
+      },
+      {
+        "texte": "gérer l'administration de centres de soins pour aînés",
+        "citation": "la gestion du personnel, des horaires et des budgets influence la qualité de vie des résidents",
+        "source": "intérêts"
+      },
+      {
+        "texte": "assurer le soutien informatique dans une PME",
+        "citation": "Stagiaire en soutien informatique dans une PME pendant quatre mois",
+        "source": "expériences"
+      },
+      {
+        "texte": "utiliser la technologie pour simplifier la gestion des services aux aînés",
+        "citation": "la manière dont la technologie pourrait simplifier la vie des familles et des employés",
+        "source": "intérêts"
+      }
+    ],
+    "rejetees": [],
+    "choix_plan_b": false,
+    "choix_essais": 1,
+    "choix": [
+      {
+        "code": "21230.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « programmer de petits outils en Python pour automatiser des tâches ennuyeuses » : ce métier écrit et teste justement du code pour des applications logicielles."
+      },
+      {
+        "code": "21221.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « expliquer à des gens qui n'y connaissent rien comment fonctionne un système, sans jargon et avec des exemples simples » : ce métier identifie les objectifs des utilisateurs et développe de nouvelles architectures de systèmes."
+      },
+      {
+        "code": "12103.00",
+        "etiquette": "Proche de ce que tu as écrit",
+        "explication": "Tu as écrit « négocier avec les salles, fixer le prix des billets, faire la promotion, gérer le budget et coordonner les bénévoles » : ce métier planifie et organise des événements.",
+        "etiquette_changee": true
+      },
+      {
+        "code": "22221.00",
+        "etiquette": "Dans ta spécialisation",
+        "explication": "Tu as écrit « Stagiaire en soutien informatique dans une PME pendant quatre mois » : ce métier fournit une assistance technique aux utilisateurs d'ordinateurs."
+      },
+      {
+        "code": "20012.00",
+        "etiquette": "Piste moins évidente",
+        "explication": "Tu as écrit « la manière dont la technologie pourrait simplifier la vie des familles et des employés » : ce métier planifie et dirige les activités d'organisations qui analysent et mettent au point des systèmes informatiques."
+      }
+    ],
+    "etiquettes_changees": 1,
+    "cartes": [
+      "21230.00",
+      "21221.00",
+      "12103.00",
+      "22221.00",
+      "20012.00"
+    ]
+  }
+]
