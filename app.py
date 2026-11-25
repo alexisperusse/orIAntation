@@ -218,7 +218,7 @@ def afficher_consentement():
             "- Rien n'est sauvegardé dans un compte ni sur un disque. Pour aller plus vite, "
             "les résultats restent en mémoire jusqu'à l'arrêt de l'application.\n"
             "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
-            "tu ne veux pas, ta spécialisation et ton année sont envoyés à un modèle de langage "
+            "tu ne veux pas, tes préférences de travail, ta spécialisation et ton année sont envoyés à un modèle de langage "
             "(Mistral Small 3.2, par OpenRouter). "
             "On demande un fournisseur qui ne collecte pas ces données. "
             "N'écris pas ton nom ni d'informations personnelles.\n"

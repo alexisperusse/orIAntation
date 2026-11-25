@@ -116,8 +116,21 @@ def tests_b():
     verifier("limite de 35 mots inchangée", "35 mots au plus" in c)
 
 
+def tests_c():
+    from streamlit.testing.v1 import AppTest
+
+    print("\nC. Consentement")
+    at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=60)
+    at.run()
+    texte = " ".join(m.value for m in at.markdown)
+    verifier("« tes préférences de travail » dans la liste de ce qui est envoyé",
+             "tes intérêts, tes expériences, tes compétences, ce que tu ne veux pas, tes préférences de travail, "
+             "ta spécialisation et ton année sont envoyés à un modèle de langage" in texte)
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
+    tests_c()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
