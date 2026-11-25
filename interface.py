@@ -277,6 +277,21 @@ header[data-testid="stHeader"] { background: transparent; }
    « check » ou « expand_more ») : on les masque partout. Règle : icônes en SVG seulement. */
 .stApp [data-testid="stIconMaterial"] { display: none !important; }
 
+/* ---------- Zones de texte : on cache « Press Cmd+Enter to apply », on garde le compteur ----------
+   Streamlit met dans InputInstructions un <span> par message : d'abord l'instruction anglaise,
+   puis le compteur « n/1500 » s'il y a une limite. On cache tout sauf le dernier, et le point
+   qui les sépare. « Autre compétence » n'a pas de compteur : on cache tout. */
+.stApp [data-testid="InputInstructions"] > span:not(:last-child) { display: none !important; }
+.stApp [data-testid="InputInstructions"] > span::before { content: none !important; margin: 0 !important; }
+.stApp .st-key-rep_autre_competence [data-testid="InputInstructions"] { display: none !important; }
+
+/* ---------- Message sous un champ ---------- */
+.oria-alerte {
+    color: #002855; font-weight: 600; font-size: 0.95rem;
+    border-left: 4px solid #0072ce; background: #e8f1fa;
+    padding: 0.6rem 0.9rem; margin: 0.25rem 0 0.5rem;
+}
+
 /* ---------- Boîte d'analyse ---------- */
 .oria-boite {
     background: #ffffff;
@@ -472,6 +487,11 @@ def boite_analyse(etapes, etats, note=None):
 def analyse_terminee():
     """Une seule ligne discrète, une fois l'analyse finie."""
     return f'<p class="oria-analyse-terminee" role="status">{icone_crochet(18)}<span>Analyse terminée</span></p>'
+
+
+def alerte(texte):
+    """Petit message sous un champ (texte fixe), annoncé aux lecteurs d'écran."""
+    return f'<p class="oria-alerte" role="alert">{texte}</p>'
 
 
 def pilule(etiquette_classe, texte):

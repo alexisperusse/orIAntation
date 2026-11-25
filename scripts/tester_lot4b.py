@@ -62,8 +62,20 @@ def tests_b():
     verifier("le chargement du modèle n'a plus sa propre roue", 'show_spinner="Chargement' not in app)
 
 
+def tests_c():
+    print("\nC. Texte anglais des zones de texte")
+    import interface
+
+    verifier("l'instruction anglaise est cachée (tous les messages sauf le dernier)",
+             '[data-testid="InputInstructions"] > span:not(:last-child) { display: none' in interface.CSS)
+    verifier("le compteur (dernier message) reste visible", "span:last-child" not in interface.CSS.split("InputInstructions")[1][:80])
+    verifier("rien n'est affiché sous « Autre compétence », qui n'a pas de compteur",
+             '.st-key-rep_autre_competence [data-testid="InputInstructions"] { display: none' in interface.CSS)
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
+    tests_c()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

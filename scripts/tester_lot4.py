@@ -33,20 +33,26 @@ def nouvelle_page(etat=None, ecran=0):
 
 
 def tests_b():
-    print("\nB. Intérêts obligatoires (10 mots minimum)")
+    # Lot 4b : « Suivant » reste toujours actif ; la vérification se fait au clic.
+    print("\nB. Intérêts obligatoires (10 mots minimum), vérifiés au clic sur « Suivant »")
     court = "J'aime la musique et les jeux"  # 6 mots
     dix = "un deux trois quatre cinq six sept huit neuf dix"
     neuf = "un deux trois quatre cinq six sept huit neuf"
-    for texte, attendu, nom in ((court, True, "texte de 6 mots"), (neuf, True, "texte de 9 mots"),
-                                (dix, False, "texte de 10 mots"), ("", True, "zone vide")):
+    for texte, assez, nom in ((court, False, "texte de 6 mots"), (neuf, False, "texte de 9 mots"),
+                              (dix, True, "texte de 10 mots"), ("", False, "zone vide")):
         at = nouvelle_page({"rep_interets": texte}, ecran=2)
-        suivant = at.button(key="bouton_suivant")
-        verifier(f"{nom} : « Suivant » {'grisé' if attendu else 'actif'}", suivant.disabled is attendu, suivant.disabled)
-        message_visible = any("10 mots minimum" in c.value for c in at.caption)
-        verifier(f"{nom} : message {'affiché' if attendu else 'absent'}", message_visible is attendu)
+        verifier(f"{nom} : « Suivant » toujours actif", at.button(key="bouton_suivant").disabled is False)
+        verifier(f"{nom} : aucun message avant le clic", not any("10 mots minimum" in m.value for m in at.markdown))
+        at.button(key="bouton_suivant").click().run()
+        if assez:
+            verifier(f"{nom} : le clic mène à l'écran 3", at.session_state["ecran"] == 3)
+        else:
+            verifier(f"{nom} : le clic laisse sur l'écran 2", at.session_state["ecran"] == 2)
+            verifier(f"{nom} : message sous la zone de texte",
+                     any("10 mots minimum" in m.value and "oria-alerte" in m.value for m in at.markdown))
     at = nouvelle_page({"rep_interets": "mot  \n  espaces   multiples   et   retours " * 3}, ecran=2)
-    verifier("les espaces multiples et les retours à la ligne ne comptent pas comme des mots",
-             at.button(key="bouton_suivant").disabled is False)
+    at.button(key="bouton_suivant").click().run()
+    verifier("les espaces multiples et les retours à la ligne ne comptent pas comme des mots", at.session_state["ecran"] == 3)
     for ecran in (3, 5, 6):
         at = nouvelle_page({}, ecran=ecran)
         verifier(f"écran {ecran} : reste facultatif (« Suivant » actif)", at.button(key="bouton_suivant").disabled is False)

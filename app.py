@@ -176,15 +176,29 @@ def recommencer_a_zero():
     # À la prochaine exécution, « ecran » est recréé à 0 (écran du consentement).
 
 
+def suivant_interets():
+    """« Suivant » de l'écran des intérêts : toujours actif, mais on reste sur l'écran
+    (avec un message sous la zone de texte) tant qu'il y a moins de 10 mots."""
+    if interets_suffisants(st.session_state.get("rep_interets")):
+        st.session_state.pop("avertir_interets", None)
+        aller_a(3)
+    else:
+        st.session_state["avertir_interets"] = True
+
+
 def boutons_navigation(numero, suivant_permis=True):
     colonne_gauche, colonne_droite = st.columns(2)
     with colonne_gauche:
         st.button("Précédent", on_click=aller_a, args=(numero - 1,), key="bouton_precedent")
     with colonne_droite:
+        if numero == 2:  # intérêts : bouton toujours actif, la vérification se fait au clic
+            au_clic, arguments = suivant_interets, ()
+        else:
+            au_clic, arguments = aller_a, (numero + 1,)
         st.button(
             "Suivant",
-            on_click=aller_a,
-            args=(numero + 1,),
+            on_click=au_clic,
+            args=arguments,
             disabled=not suivant_permis,
             type="primary",
             key="bouton_suivant",
@@ -256,10 +270,10 @@ def ecran_interets():
     )
     st.text_area("Tes intérêts", height=200, key="rep_interets", label_visibility="collapsed",
                  max_chars=LIMITE_CARACTERES)
-    assez_long = interets_suffisants(st.session_state.get("rep_interets"))
-    if not assez_long:
-        st.caption(MESSAGE_INTERETS_COURTS)
-    return assez_long
+    # Le message apparaît seulement après un clic sur « Suivant » avec moins de 10 mots.
+    if st.session_state.get("avertir_interets") and not interets_suffisants(st.session_state.get("rep_interets")):
+        html(interface.alerte(MESSAGE_INTERETS_COURTS))  # texte fixe
+    return True  # « Suivant » toujours actif (voir suivant_interets)
 
 
 def ecran_experiences():
