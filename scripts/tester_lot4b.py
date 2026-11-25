@@ -37,7 +37,33 @@ def tests_a():
     verifier("les icônes Material de Streamlit sont masquées", '[data-testid="stIconMaterial"] { display: none' in interface.CSS)
 
 
+def tests_b():
+    print("\nB. Boîte d'analyse sur mesure")
+    import interface
+
+    etapes = ("Lecture de ton profil", "Recherche parmi 118 professions", "Choix de tes cinq pistes")
+    boite = interface.boite_analyse(etapes, ["fait", "en_cours", "a_venir"], "Chargement du modèle de recherche (une seule fois)…")
+    verifier("titre « Analyse de ton profil »", "Analyse de ton profil" in boite)
+    verifier("les trois étapes, dans l'ordre", [boite.index(e) for e in etapes] == sorted(boite.index(e) for e in etapes))
+    verifier("étape finie : cercle bleu avec crochet", interface.icone_crochet(22) + '<span class="oria-etape-texte">Lecture' in boite)
+    verifier("étape en cours : cercle qui tourne", interface.icone_en_cours(22) + '<span class="oria-etape-texte">Recherche' in boite)
+    verifier("étape à venir : cercle gris vide", interface.icone_a_venir(22) + '<span class="oria-etape-texte">Choix' in boite)
+    note = boite.index("Chargement du modèle")
+    verifier("le message du premier chargement est sous l'étape en cours, dans la même boîte",
+             boite.index("Recherche parmi") < note < boite.index("Choix de tes") and 'class="oria-etape-note"' in boite)
+    sans = interface.boite_analyse(etapes, ["en_cours", "a_venir", "a_venir"], "note")
+    verifier("la note suit l'étape en cours (ici la 1re)", sans.index("note</span>") < sans.index("Recherche parmi"))
+    verifier("état lisible par un lecteur d'écran", "(terminée)" in boite and "(en cours)" in boite and "(à venir)" in boite)
+    fin = interface.analyse_terminee()
+    verifier("fin : une seule ligne « Analyse terminée » avec un crochet", "Analyse terminée" in fin and interface.icone_crochet(18) in fin)
+    verifier("animation CSS du cercle qui tourne", "@keyframes oria-tourne" in interface.CSS)
+    app = (RACINE / "app.py").read_text(encoding="utf-8")
+    verifier("plus de st.status ni de st.spinner dans app.py", "st.status(" not in app and "st.spinner(" not in app)
+    verifier("le chargement du modèle n'a plus sa propre roue", 'show_spinner="Chargement' not in app)
+
+
 if __name__ == "__main__":
     tests_a()
+    tests_b()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

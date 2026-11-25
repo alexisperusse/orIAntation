@@ -134,10 +134,9 @@ PISTE = ("Piste moins évidente", "piste")
 NOTE_PROGRAMME = "Le prototype couvre le B.A.A. La maîtrise et le doctorat s'ajouteront dans le produit final."
 NOTE_TRANSITION_DURABLE = "Transition durable : demi-spécialisation, toujours combinée à une autre."
 
-# Les trois étapes de l'analyse, affichées dans un seul bloc d'avancement (st.status).
+# Les trois étapes de l'analyse, affichées dans la boîte d'analyse (interface.boite_analyse).
 ETAPES_ANALYSE = ("Lecture de ton profil", "Recherche parmi 118 professions", "Choix de tes cinq pistes")
-TITRE_ANALYSE_EN_COURS = "On analyse ton profil… Ça prend quelques secondes, merci de ta patience !"
-TITRE_ANALYSE_TERMINEE = "Analyse terminée"
+MESSAGE_PREMIER_CHARGEMENT = "Chargement du modèle de recherche (une seule fois)…"
 
 ACCROCHE = (
     "Tes intérêts, tes expériences et tes forces ont quelque chose à dire. "
@@ -429,7 +428,7 @@ def morceau_competences(profil):
     return (PREFIXE_COMPETENCES + ", ".join(profil["competences"]),)
 
 
-@st.cache_resource(show_spinner="Chargement du modèle de recherche (une seule fois)...")
+@st.cache_resource(show_spinner=False)  # le message est dans la boîte d'analyse
 def charger_modele():
     return recherche.charger_modele()
 
@@ -570,41 +569,47 @@ def afficher_profession(position, profession, etiquette, specialisation, citatio
             st.write(f"**Choisie aussi pour ta spécialisation :** {specialisation}")
 
 
-def analyser_profil_avec_avancement(profil, morceaux_fusion):
-    """Fait les trois étapes dans un seul bloc d'avancement, puis le ferme.
+def modele_de_recherche_charge():
+    """Vrai si BGE-M3 est déjà en mémoire (le premier chargement prend du temps)."""
+    return getattr(recherche, "_modele", None) is not None
 
-    Chaque étape reçoit une icône SVG (à venir, en cours, finie). Renvoie
-    (decoupage, analyse, resultats, message) ; analyse vaut None si le profil est vide.
+
+def analyser_profil_avec_avancement(profil, morceaux_fusion):
+    """Fait les trois étapes dans une seule boîte d'analyse faite sur mesure (interface.boite_analyse).
+
+    La boîte est mise à jour à chaque étape (icône SVG : à venir, en cours, finie). Au tout
+    premier chargement du modèle de recherche, un petit texte gris l'annonce sous l'étape en
+    cours. À la fin, la boîte se réduit à une ligne « Analyse terminée ».
+    Renvoie (decoupage, analyse, resultats, message) ; analyse vaut None si le profil est vide.
     """
     analyse = resultats = message = None
-    with st.status(TITRE_ANALYSE_EN_COURS, expanded=True) as statut:
-        zones = [st.empty() for _ in ETAPES_ANALYSE]
+    zone = st.empty()
+    etats = ["a_venir"] * len(ETAPES_ANALYSE)
 
-        icones = {"a_venir": interface.icone_a_venir, "en_cours": interface.icone_en_cours, "fait": interface.icone_crochet}
+    def montrer(numero, note=None):
+        etats[numero] = "en_cours"
+        zone.markdown(interface.boite_analyse(ETAPES_ANALYSE, etats, note), unsafe_allow_html=True)
 
-        def marquer(numero, etat):
-            zones[numero].markdown(f"{icones[etat](18)} {ETAPES_ANALYSE[numero]}", unsafe_allow_html=True)
+    montrer(0)
+    decoupage = decouper(profil)
+    etats[0] = "fait"
+    morceaux = tuple(piste["texte"] for piste in decoupage["pistes"])
 
-        for numero in range(len(ETAPES_ANALYSE)):
-            marquer(numero, "a_venir")
+    if not morceaux and not morceaux_fusion:
+        zone.empty()  # profil vide : le message d'avertissement prend la place
+        return decoupage, None, None, None
 
-        marquer(0, "en_cours")
-        decoupage = decouper(profil)
-        marquer(0, "fait")
-        morceaux = tuple(piste["texte"] for piste in decoupage["pistes"])
+    montrer(1, None if modele_de_recherche_charge() else MESSAGE_PREMIER_CHARGEMENT)
+    charger_modele()
+    analyse = analyser(morceaux, morceaux_fusion)
+    etats[1] = "fait"
 
-        if morceaux or morceaux_fusion:
-            marquer(1, "en_cours")
-            charger_modele()  # garde son propre message au tout premier chargement
-            analyse = analyser(morceaux, morceaux_fusion)
-            marquer(1, "fait")
-
-            marquer(2, "en_cours")
-            specialisation = st.session_state.get("rep_specialisation")
-            domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
-            resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
-            marquer(2, "fait")
-        statut.update(label=TITRE_ANALYSE_TERMINEE, state="complete", expanded=False)
+    montrer(2)
+    specialisation = st.session_state.get("rep_specialisation")
+    domaine = SPECIALISATION_VERS_DOMAINE.get(specialisation)
+    resultats, message = resultats_finaux(analyse, domaine, specialisation, decoupage)
+    etats[2] = "fait"
+    zone.markdown(interface.analyse_terminee(), unsafe_allow_html=True)
     return decoupage, analyse, resultats, message
 
 

@@ -277,10 +277,35 @@ header[data-testid="stHeader"] { background: transparent; }
    « check » ou « expand_more ») : on les masque partout. Règle : icônes en SVG seulement. */
 .stApp [data-testid="stIconMaterial"] { display: none !important; }
 
+/* ---------- Boîte d'analyse ---------- */
+.oria-boite {
+    background: #ffffff;
+    padding: 2.25rem 2.5rem;
+    box-shadow: 0 1px 2px rgba(0, 40, 85, 0.06), 0 10px 30px rgba(0, 40, 85, 0.10);
+    margin-bottom: 1.25rem;
+}
+.oria-analyse-titre { color: #002855; font-weight: 600; font-size: 1.2rem; margin: 0 0 1.1rem; }
+.oria-etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.95rem; }
+.oria-etape { display: flex; align-items: flex-start; gap: 0.8rem; margin: 0; padding: 0; color: #4b5563; }
+.oria-etape .oria-icone { margin-top: 0.1rem; }
+.oria-etape-texte { display: flex; flex-direction: column; gap: 0.2rem; line-height: 1.45; }
+.oria-etape-fait { color: #002855; }
+.oria-etape-en_cours { color: #002855; font-weight: 600; }
+.oria-etape-note { color: #4b5563; font-size: 0.85rem; font-weight: 400; }
+.oria-analyse-terminee {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: #002855; font-size: 0.95rem; font-weight: 600; margin: 0 0 1rem;
+}
+/* Texte lu seulement par les lecteurs d'écran */
+.oria-cache {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
 /* ---------- Écrans étroits (téléphone) ---------- */
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding-left: 0.9rem; padding-right: 0.9rem; }
-    .stApp [class*="st-key-carte"] { padding: 1.4rem 1.25rem; border-radius: 0; }
+    .stApp [class*="st-key-carte"], .oria-boite { padding: 1.4rem 1.25rem; border-radius: 0; }
     #root h1 { font-size: 1.85rem; }
     .oria-banniere-accueil .oria-contenu { padding: 1.75rem 1.5rem 2rem; min-height: 260px; }
     .oria-banniere-accueil .oria-titre { font-size: 2.4rem; margin-top: 1.75rem; }
@@ -413,6 +438,40 @@ def icone_onglet():
     dessin.ellipse((2, 2, 62, 62), fill=(0, 40, 85, 255))
     dessin.line([(19, 33), (28, 42), (46, 23)], fill=(146, 193, 233, 255), width=7, joint="curve")
     return image
+
+
+# ---------- Boîte d'analyse (remplace st.status et la roue du premier chargement) ----------
+_ETATS_ETAPE = {
+    "fait": (icone_crochet, "terminée"),
+    "en_cours": (icone_en_cours, "en cours"),
+    "a_venir": (icone_a_venir, "à venir"),
+}
+
+
+def boite_analyse(etapes, etats, note=None):
+    """Boîte blanche « Analyse de ton profil » avec les étapes et leur icône.
+
+    etapes : les noms des étapes (textes fixes) ; etats : « fait », « en_cours » ou « a_venir »
+    pour chacune ; note : petit texte gris affiché sous l'étape en cours (texte fixe), ou None.
+    """
+    lignes = []
+    for nom, etat in zip(etapes, etats):
+        icone, lecteur = _ETATS_ETAPE[etat]
+        sous_note = f'<span class="oria-etape-note">{note}</span>' if note and etat == "en_cours" else ""
+        lignes.append(
+            f'<li class="oria-etape oria-etape-{etat}">{icone(22)}'
+            f'<span class="oria-etape-texte">{nom}<span class="oria-cache"> ({lecteur})</span>{sous_note}</span></li>'
+        )
+    return (
+        '<section class="oria-boite oria-analyse" role="status" aria-live="polite">'
+        '<p class="oria-analyse-titre">Analyse de ton profil</p>'
+        f'<ol class="oria-etapes">{"".join(lignes)}</ol></section>'
+    )
+
+
+def analyse_terminee():
+    """Une seule ligne discrète, une fois l'analyse finie."""
+    return f'<p class="oria-analyse-terminee" role="status">{icone_crochet(18)}<span>Analyse terminée</span></p>'
 
 
 def pilule(etiquette_classe, texte):

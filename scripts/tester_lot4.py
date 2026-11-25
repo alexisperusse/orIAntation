@@ -76,22 +76,19 @@ ETAT_RESULTATS = {"rep_interets": "J'aime organiser des événements.", "rep_exp
 
 
 def tests_c():
-    print("\nC. Un seul bloc d'avancement")
+    # Lot 4b : le bloc st.status est remplacé par une boîte faite sur mesure (voir tester_lot4b.py).
+    print("\nC. Avancement pendant l'analyse (boîte sur mesure depuis le lot 4b)")
+    import interface
+
     original = llm.demander
     try:
         llm.demander = faux_modele(DECOUPAGE_COURT)
         at = nouvelle_page(ETAT_RESULTATS, ecran=7)
         verifier("aucune erreur", not at.exception, [e.value for e in at.exception])
-        verifier("un seul bloc d'avancement", len(at.status) == 1, len(at.status))
-        statut = at.status[0]
-        etapes = [m.value for m in statut.markdown]
-        import interface
-
-        verifier("les trois étapes sont affichées et cochées (icône SVG)", etapes == [
-            f"{interface.icone_crochet(18)} {e}" for e in
-            ("Lecture de ton profil", "Recherche parmi 118 professions", "Choix de tes cinq pistes")], etapes)
-        verifier("le bloc est terminé et fermé", statut.state == "complete" and statut.proto.expanded is False)
-        verifier("les 5 cartes s'affichent après le bloc", len(at.subheader) == 5)
+        verifier("plus de bloc st.status", len(at.status) == 0, len(at.status))
+        textes = [m.value for m in at.markdown]
+        verifier("une seule ligne « Analyse terminée » à la fin", textes.count(interface.analyse_terminee()) == 1)
+        verifier("la boîte des étapes a disparu à la fin", not any('<ol class="oria-etapes">' in m for m in textes))
     finally:
         llm.demander = original
 
