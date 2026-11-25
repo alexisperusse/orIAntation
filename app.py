@@ -263,10 +263,13 @@ def interets_suffisants(texte):
 
 
 def ecran_interets():
-    st.write("Qu'est-ce qui t'allume ? Écris librement, il n'y a pas de mauvaise réponse.")
+    st.write(
+        "Qu'est-ce que tu aimes faire et apprendre, dans tes études comme dans ta vie ? "
+        "Écris librement, il n'y a pas de mauvaise réponse."
+    )
     st.caption(
-        "Par exemple : j'aime comprendre pourquoi les gens achètent certains produits, "
-        "et je suis passionné par la musique et les technologies."
+        "Par exemple : j'aime organiser des événements, je m'intéresse à l'environnement "
+        "et je joue de la guitare."
     )
     st.text_area("Tes intérêts", height=200, key="rep_interets", label_visibility="collapsed",
                  max_chars=LIMITE_CARACTERES)
