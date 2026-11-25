@@ -143,8 +143,45 @@ def tests_b():
              and "- Bien, pour" in consignes and "- Mauvais, pour" in consignes)
 
 
+def tests_c():
+    import llm
+
+    print("\nC. Citations coupées")
+    p = {"interets": "J'aime travailler en équipe et créer. Je fais partie d'une ligue de soccer, le dimanche.",
+         "experiences": "Commis chez un fleuriste\nlivraisons en vélo", "competences": [], "a_eviter": ""}
+    cas = [
+        ("j'aime travailler en", "j'aime travailler en équipe et créer", "exemple de la consigne"),
+        ("Je fais partie d'", "Je fais partie d'une ligue de soccer", "finit par d' (s'arrête à la virgule)"),
+        ("jaime travailler en", "jaime travailler en équipe et créer", "citation tolérée (apostrophe absente)"),
+        ("partie d'une ligue de", "partie d'une ligue de soccer", "finit par de"),
+        ("Commis chez un", "Commis chez un fleuriste", "s'arrête au retour à la ligne"),
+        ("créer des affiches", "créer des affiches", "ne finit pas par un petit mot : inchangée"),
+        ("le dimanche", "le dimanche", "petit mot au début seulement : inchangée"),
+    ]
+    for avant, attendu, nom in cas:
+        obtenu = llm.prolonger_citation(avant, p)
+        verifier(f"{nom} : « {avant} » -> « {attendu} »", obtenu == attendu, obtenu)
+    long = {"interets": "J'aime le " + " ".join(f"mot{i}" for i in range(20)) + ".", "experiences": ""}
+    obtenu = llm.prolonger_citation("J'aime le", long)
+    verifier("12 mots ajoutés au plus", obtenu == "J'aime le " + " ".join(f"mot{i}" for i in range(12)), obtenu)
+    fin = {"interets": "Je cherche un emploi dans.", "experiences": ""}
+    verifier("rien après le petit mot (ponctuation) : inchangée", llm.prolonger_citation("un emploi dans", fin) == "un emploi dans")
+    verifier("finit_par_petit_mot reconnaît « aux », « l' » et « à »",
+             all(llm.finit_par_petit_mot(c) for c in ("grâce aux", "j'aime l'", "je pense à")))
+
+    reponse = json.dumps({"pistes": [
+        {"texte": "travail d'équipe", "citation": "j'aime travailler en", "source": "intérêts"},
+        {"texte": "soccer", "citation": "Je fais partie d'une ligue de soccer", "source": "intérêts"}]})
+    d = llm.lire_json_decoupage(reponse, p)
+    verifier("le découpage prolonge les citations validées",
+             [x["citation"] for x in d["pistes"]] == ["j'aime travailler en équipe et créer", "Je fais partie d'une ligue de soccer"],
+             d["pistes"])
+    verifier("aucune citation finale ne finit par un petit mot", not any(llm.finit_par_petit_mot(x["citation"]) for x in d["pistes"]))
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
+    tests_c()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

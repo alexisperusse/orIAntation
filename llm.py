@@ -223,6 +223,69 @@ def citation_trouvee(citation: str, profil: dict) -> bool:
     return bool(importants) and any(importants <= phrase for phrase in phrases_citables(profil))
 
 
+# ---------- Citations coupées (lot 4c) ----------
+# Une citation qui finit par un de ces petits mots est coupée (« j'aime travailler en ») :
+# on la prolonge avec la suite du texte de l'étudiant.
+PETITS_MOTS_FIN = {
+    "en", "de", "du", "des", "d'", "la", "le", "les", "l'", "un", "une", "et", "ou",
+    "à", "au", "aux", "pour", "dans", "sur", "avec", "que", "qui",
+}
+MAX_MOTS_PROLONGEMENT = 12
+# Un jeton : un mot (traits d'union compris, avec l'apostrophe qui le suit : « d' », « l' »),
+# ou un signe de ponctuation.
+_JETON = re.compile(r"\w+(?:-\w+)*['’]?|[^\w\s]")
+
+
+def _jetons(texte: str) -> list[tuple[str, int, int]]:
+    return [(m.group(), m.start(), m.end()) for m in _JETON.finditer(texte or "")]
+
+
+def _est_mot(jeton: str) -> bool:
+    return bool(re.match(r"\w", jeton))
+
+
+def finit_par_petit_mot(citation: str) -> bool:
+    """Vrai si le dernier mot de la citation est un petit mot (PETITS_MOTS_FIN)."""
+    mots = [j for j, _d, _f in _jetons(citation) if _est_mot(j)]
+    return bool(mots) and mots[-1].lower().replace("’", "'") in PETITS_MOTS_FIN
+
+
+def prolonger_citation(citation: str, profil: dict) -> str:
+    """Prolonge une citation qui finit par un petit mot, avec les mots qui la suivent dans les
+    intérêts ou les expériences, jusqu'à la prochaine ponctuation (ou retour à la ligne, ou fin
+    du texte), MAX_MOTS_PROLONGEMENT mots au plus.
+
+    Exemple : « j'aime travailler en » dans « j'aime travailler en équipe et créer. »
+    devient « j'aime travailler en équipe et créer ».
+    La citation est retrouvée dans le texte avec le même nettoyage que citation_trouvee()
+    (normaliser). Si elle a été un peu raccourcie, on cherche seulement sa fin (au moins
+    2 mots, dont le petit mot). Si rien ne peut être ajouté, la citation reste telle quelle.
+    """
+    if not finit_par_petit_mot(citation):
+        return citation
+    cles_citation = [normaliser(j) for j, _d, _f in _jetons(citation) if _est_mot(j)]
+    for texte in (profil.get("interets"), profil.get("experiences")):
+        jetons = _jetons(texte)
+        places = [i for i, (j, _d, _f) in enumerate(jetons) if _est_mot(j)]
+        cles = [normaliser(jetons[i][0]) for i in places]
+        for longueur in range(len(cles_citation), min(2, len(cles_citation)) - 1, -1):
+            fin = cles_citation[-longueur:]
+            debut = next((k for k in range(len(cles) - longueur + 1) if cles[k:k + longueur] == fin), None)
+            if debut is None:
+                continue
+            dernier = places[debut + longueur - 1]
+            fin_ajout, ajoutes, i = None, 0, dernier + 1
+            while i < len(jetons) and ajoutes < MAX_MOTS_PROLONGEMENT:
+                jeton, depart, arrivee = jetons[i]
+                if not _est_mot(jeton) or "\n" in texte[jetons[i - 1][2]:depart]:
+                    break  # ponctuation ou retour à la ligne : on s'arrête
+                fin_ajout, ajoutes, i = arrivee, ajoutes + 1, i + 1
+            if fin_ajout is None:
+                return citation
+            return citation.rstrip() + texte[jetons[dernier][2]:fin_ajout]
+    return citation
+
+
 class PistesInsuffisantes(ValueError):
     """Trop peu de pistes valides. Garde la liste des pistes rejetées, pour le diagnostic."""
 
@@ -254,6 +317,7 @@ def lire_json_decoupage(texte: str, profil: dict) -> dict:
         source = piste.get("source") if isinstance(piste.get("source"), str) else ""
         propre = {"texte": piste["texte"].strip(), "citation": citation.strip(), "source": source.strip()}
         if citation_trouvee(citation, profil):
+            propre["citation"] = prolonger_citation(propre["citation"], profil)  # lot 4c
             pistes.append(propre)
         else:
             rejetees.append({**propre, "raison": "citation introuvable dans le profil"})
