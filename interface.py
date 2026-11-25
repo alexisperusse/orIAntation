@@ -306,10 +306,18 @@ header[data-testid="stHeader"] { background: transparent; }
 .stApp .oria-compris summary {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     cursor: pointer; list-style: none; padding: 0; margin: 0;
+    min-height: 1.75rem; line-height: 1.3;
 }
+/* Lot 4d : titre et chevron centrés verticalement, même espace en haut et en bas quand la
+   section est fermée. Aucune marge ajoutée par Streamlit autour du bloc ni sous le titre. */
+.stApp .st-key-carte_compris [data-testid="stElementContainer"],
+.stApp .st-key-carte_compris [data-testid="stMarkdown"],
+.stApp .st-key-carte_compris [data-testid="stMarkdownContainer"] { margin: 0 !important; padding: 0 !important; }
+.stApp .oria-compris summary > * { margin: 0 !important; }
+.stApp .oria-compris .oria-chevron { display: block; }
 .stApp .oria-compris summary::-webkit-details-marker { display: none; }
 .stApp .oria-compris summary:focus-visible { outline: 3px solid #002855; outline-offset: 4px; }
-.stApp .oria-compris-titre { color: #002855; font-weight: 600; font-size: 1.2rem; }
+.stApp .oria-compris-titre { color: #002855; font-weight: 600; font-size: 1.2rem; line-height: 1.3; display: block; }
 .stApp .oria-chevron { transition: transform 0.15s ease; }
 .stApp .oria-compris[open] > summary .oria-chevron { transform: rotate(180deg); }
 .stApp .oria-compris .oria-compris-intro { margin: 1.1rem 0 0.8rem !important; }
@@ -563,7 +571,8 @@ def _e(texte):
     Les retours à la ligne deviennent des espaces : une ligne vide terminerait le bloc HTML
     dans st.markdown et afficherait la suite comme du texte brut.
     """
-    return escape(" ".join(str(texte or "").split()), quote=True)
+    # Espaces ordinaires seulement : l'espace insécable (guillemets « », lot 4d) est gardé.
+    return escape(re.sub(r"[ \t\r\n\f\v]+", " ", str(texte or "")).strip(), quote=True)
 
 
 PHRASES_VISIBLES = 2  # phrases de la description montrées avant « Lire la suite »
@@ -579,11 +588,29 @@ def couper_description(texte, nombre=PHRASES_VISIBLES):
     return " ".join(phrases[:nombre]), " ".join(phrases[nombre:])
 
 
+# La citation au début du « Pourquoi : », entre guillemets droits, courbes ou français (comme
+# llm.citation_explication). L'affichage la remet entre « » avec des espaces insécables (lot 4d).
+_CITATION_DEBUT = re.compile(r"^(\W*?(?:tu as écrit\s*:?\s*)?)[«\"“”]\s*([^«»\"“”]+?)\s*[»\"“”]", re.IGNORECASE)
+ESPACE_INSECABLE = "\u00a0"
+
+
+def guillemets_francais(explication):
+    """Remplace les guillemets autour de la citation du début par « » avec des espaces insécables.
+
+    Affichage seulement : la vérification (llm.verifier_citation_explication) ne change pas.
+    """
+    texte = str(explication or "")
+    return _CITATION_DEBUT.sub(
+        lambda m: f"{m.group(1)}«{ESPACE_INSECABLE}{m.group(2)}{ESPACE_INSECABLE}»", texte, count=1
+    )
+
+
 def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine):
     """Contenu d'une carte : pastille, titre, « Pourquoi : », description (deux phrases, puis
     « Lire la suite » si elle est plus longue), puis appellations et domaine sous un filet gris."""
     pourquoi = (
-        f'<p class="oria-pourquoi"><strong>Pourquoi :</strong> {_e(explication)}</p>' if explication else ""
+        f'<p class="oria-pourquoi"><strong>Pourquoi :</strong> {_e(guillemets_francais(explication))}</p>'
+        if explication else ""
     )
     debut, reste = couper_description(description)
     suite = (

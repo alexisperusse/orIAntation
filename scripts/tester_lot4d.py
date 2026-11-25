@@ -128,9 +128,36 @@ def tests_c():
              "ta spécialisation et ton année sont envoyés à un modèle de langage" in texte)
 
 
+def tests_d():
+    print("\nD. Guillemets à l'affichage et en-tête de la section")
+    nb = "\u00a0"
+    cas = [('"créer des affiches" : ce métier conçoit.', f"«{nb}créer des affiches{nb}» : ce métier conçoit.", "guillemets droits"),
+           ("“créer des affiches” : x", f"«{nb}créer des affiches{nb}» : x", "guillemets courbes"),
+           ("« créer » : x", f"«{nb}créer{nb}» : x", "guillemets français : espaces rendues insécables"),
+           ('Tu as écrit "créer" : x', f"Tu as écrit «{nb}créer{nb}» : x", "après « Tu as écrit »"),
+           ('Ce métier conçoit, comme "créer".', 'Ce métier conçoit, comme "créer".', "citation pas au début : inchangée"),
+           ("sans citation", "sans citation", "sans citation : inchangée")]
+    for avant, attendu, nom in cas:
+        verifier(f"conversion : {nom}", interface.guillemets_francais(avant) == attendu, interface.guillemets_francais(avant))
+    carte = interface.carte_profession("proche", "Proche", "A", '"J\'aime <créer>" : ce métier conçoit.', "D.", [], "Culture")
+    verifier("carte : « » insécables, citation échappée",
+             f"<strong>Pourquoi :</strong> «{nb}J&#x27;aime &lt;créer&gt;{nb}» : ce métier conçoit." in carte, carte)
+    profil = {"interets": "J'aime créer des affiches.", "experiences": "", "competences": [], "a_eviter": ""}
+    verifier("la vérification ne change pas (guillemets droits toujours acceptés)",
+             llm.verifier_citation_explication('"créer des affiches" : x', profil)[0])
+    verifier("l'échappement garde les espaces insécables et réduit les autres", interface._e(f"a{nb}b \n\n c") == f"a{nb}b c")
+    css = interface.CSS
+    verifier("en-tête : titre et chevron centrés, hauteur de ligne fixe",
+             re.search(r"\.oria-compris summary \{[^}]*align-items: center;[^}]*line-height: 1\.3;", css)
+             and ".stApp .oria-compris .oria-chevron { display: block; }" in css)
+    verifier("aucune marge de Streamlit autour de la section",
+             '.st-key-carte_compris [data-testid="stMarkdownContainer"] { margin: 0 !important; padding: 0 !important; }' in css)
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
     tests_c()
+    tests_d()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
