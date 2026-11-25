@@ -20,14 +20,14 @@ Utilisation, dans le dossier du projet :
     python profils_dev/rejouer.py --profil 7 --repetitions 2   -> profil 7, 2 fois (4 appels)
     python profils_dev/rejouer.py --avec-longs --plafond 26     -> les 10 profils et les 2 longs (lot 4c)
 
-Plafond (--plafond N) : un compteur bloque tout appel au-delà de N. Il garde toujours de quoi
-faire les 2 appels de base (découpage, choix final) des profils qui restent : un 2e essai
-est donc bloqué s'il prendrait la place d'un profil suivant (le choix revient alors aux règles).
+Plafond (--plafond N) : si le plafond est trop bas pour 3 appels par profil (découpage, choix final
+et 2e essai), le script refuse de démarrer. Le plafond ne bloque donc jamais un 2e essai.
 """
 
 import argparse
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,18 +41,29 @@ import recherche  # noqa: E402
 from tester_decoupage import charger_choix_de_app  # noqa: E402  (lit app.py sans lancer Streamlit)
 
 APP = charger_choix_de_app()
-COMPTEUR = {"appels": 0, "plafond": None, "reserve": 0, "bloques": 0}
+class ArretPlafond(BaseException):
+    pass
+
+
+COMPTEUR = {"appels": 0, "plafond": None, "bloques": 0, "reponses_choix": [], "profil": None}
 _vrai_demander = llm.demander
+_CONSIGNES_CHOIX = (RACINE / "prompts" / "choix_final.md").read_text(encoding="utf-8")
 
 
-def demander_compte(*args, **kwargs):
-    """llm.demander avec un compteur ; bloque l'appel si le plafond (moins la réserve) est atteint."""
-    if COMPTEUR["plafond"] is not None and COMPTEUR["appels"] >= COMPTEUR["plafond"] - COMPTEUR["reserve"]:
+def demander_compte(messages, *args, **kwargs):
+    """llm.demander avec un compteur. Garde chaque réponse du choix final (même refusée), pour la mesure.
+
+    Si le plafond était atteint (il ne l'est jamais : principal() vérifie avant), l'appel est refusé
+    par une exception qui arrête tout le script (BaseException : llm.py ne l'attrape pas).
+    """
+    if COMPTEUR["plafond"] is not None and COMPTEUR["appels"] >= COMPTEUR["plafond"]:
         COMPTEUR["bloques"] += 1
-        raise RuntimeError("plafond d'appels atteint : appel NON fait")
+        raise ArretPlafond("plafond d'appels atteint : arrêt, aucun profil laissé sans 2e essai")
     COMPTEUR["appels"] += 1
-    return _vrai_demander(*args, **kwargs)
-FICHIER_CARTES = ICI / "cartes_navigateur_2026-11-23.json"
+    reponse = _vrai_demander(messages, *args, **kwargs)
+    if messages[0]["content"] == _CONSIGNES_CHOIX:
+        COMPTEUR["reponses_choix"].append((COMPTEUR["profil"], reponse["texte"]))
+    return reponse
 
 
 def profil_application(p):
@@ -239,28 +250,41 @@ def rapport(resultats, titre):
 
 
 def mesures(resultats):
-    """Les chiffres du lot 4c : règles, 2es essais, citations coupées, citations des explications."""
+    """Les chiffres du lot 4c2 : règles, 2es essais, citations des explications, longueur, compétences."""
     regles = [r["profil"]["numero"] for r in resultats if r["choix"]["plan_b"]]
     deuxiemes = [r["profil"]["numero"] for r in resultats if r["choix"].get("deuxieme_essai")]
     pistes = [x for r in resultats for x in r["decoupage"]["pistes"]]
     coupees = [x["citation"] for x in pistes if llm.finit_par_petit_mot(x["citation"])]
     explications = [(r, x) for r in resultats for x in r["choix"]["choix"]]
-    introuvables = [x["explication"] for r, x in explications
-                    if not llm.citation_trouvee(llm.citation_explication(x["explication"]) or "",
-                                                profil_application(r["profil"]))]
-    echecs_citation = [str(r["choix"].get(c)) for r in resultats for c in ("detail_premier_essai", "detail")
-                       if "citation" in str(r["choix"].get(c) or "").lower()]
-    plus_25 = [x["explication"] for _r, x in explications if len(x["explication"].split()) > 25]
+    refusees_affichees = [x["explication"] for r, x in explications
+                          if not llm.verifier_citation_explication(x["explication"], profil_application(r["profil"]))[0]]
+    plus_35 = [x["explication"] for _r, x in explications if len(x["explication"].split()) > 35]
     plan_b_decoupage = [r["profil"]["numero"] for r in resultats if r["decoupage"].get("plan_b")]
-    l = ["## Mesures du lot 4c", "",
+    # Toutes les réponses brutes du choix final (essais refusés compris), classées par raison de refus.
+    par_profil = {r["profil"]["numero"]: profil_application(r["profil"]) for r in resultats}
+    raisons = {"sans citation": 0, "introuvable": 0, "compétence non cochée": 0}
+    nombre_toutes = 0
+    for numero, texte in COMPTEUR["reponses_choix"]:
+        try:
+            choix = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", texte.strip()))["choix"]
+        except Exception:
+            continue
+        profil = par_profil[numero]
+        for c in choix:
+            nombre_toutes += 1
+            ok, raison = llm.verifier_citation_explication(str(c.get("explication", "")), profil)
+            if not ok:
+                raisons[raison.split(" :")[0]] += 1
+    l = ["## Mesures du lot 4c22", "",
          f"- Retours aux règles (choix final) : {len(regles)} sur {len(resultats)} {regles or ''}",
          f"- Deuxièmes essais : {len(deuxiemes)} {deuxiemes or ''}",
          f"- Plan B du découpage : {len(plan_b_decoupage)} {plan_b_decoupage or ''}",
          f"- Citations du découpage qui finissent par un petit mot : {len(coupees)} sur {len(pistes)} {coupees or ''}",
-         f"- Explications affichées dont la citation est introuvable dans le profil : {len(introuvables)} sur {len(explications)}",
-         f"- Essais refusés à cause de la citation de l'explication : {len(echecs_citation)}",
-         *[f"  - {e}" for e in echecs_citation],
-         f"- Explications de plus de 25 mots : {len(plus_25)} sur {len(explications)}",
+         f"- Explications affichées dont la citation est refusée par la vérification : {len(refusees_affichees)} sur {len(explications)}",
+         f"- Sur les {nombre_toutes} explications de TOUTES les réponses reçues (essais refusés compris) :",
+         f"  - sans citation : {raisons['sans citation']} ; citation introuvable : {raisons['introuvable']} ; "
+         f"compétence non cochée : {raisons['compétence non cochée']}",
+         f"- Explications affichées de plus de 35 mots : {len(plus_35)} sur {len(explications)}",
          f"- Appels faits : {COMPTEUR['appels']} ; appels bloqués par le plafond : {COMPTEUR['bloques']}", ""]
     return "\n".join(l)
 
@@ -294,9 +318,13 @@ def principal():
     profils = json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]
     if args.avec_longs:
         profils += json.loads((ICI / "profils_longs.json").read_text(encoding="utf-8"))["profils"]
+    maximum = 3 * len(profils) * args.repetitions
     if args.plafond:
+        if args.plafond < maximum:
+            sys.exit(f"Plafond de {args.plafond} appels trop bas : il en faut jusqu'à {maximum} "
+                     "(3 par profil). Rien n'a été envoyé.")
         COMPTEUR["plafond"] = args.plafond
-        llm.demander = demander_compte
+    llm.demander = demander_compte
     if args.profil:
         profils = [p for p in profils if p["numero"] == args.profil]
         if not profils:
@@ -307,9 +335,8 @@ def principal():
     recherche.charger_modele()
     resultats = []
     for repetition in range(1, args.repetitions + 1):
-        for position, p in enumerate(profils):
-            restants = len(profils) - position - 1 + len(profils) * (args.repetitions - repetition)
-            COMPTEUR["reserve"] = 2 * restants  # de quoi faire les profils suivants
+        for p in profils:
+            COMPTEUR["profil"] = p["numero"]
             r = rejouer_un(p)
             r["repetition"] = repetition
             resultats.append(r)

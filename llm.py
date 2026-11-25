@@ -497,13 +497,41 @@ def messages_choix(decoupage, specialisation, domaine_specialisation, annee, fic
 
 
 # La citation au début d'une explication : « ... », éventuellement après « Tu as écrit ».
-_CITATION_EXPLICATION = re.compile(r"^\W*?(?:tu as écrit\s*:?\s*)?«\s*([^«»]+?)\s*»", re.IGNORECASE)
+# Lot 4c2 : guillemets français « », droits " " ou courbes “ ” (le modèle met presque toujours des
+# guillemets droits). Les guillemets sont retirés : seul le contenu cité est vérifié.
+_CITATION_EXPLICATION = re.compile(r"^\W*?(?:tu as écrit\s*:?\s*)?[«\"“”]\s*([^«»\"“”]+?)\s*[»\"“”]", re.IGNORECASE)
+_LIGNE_COMPETENCES = re.compile(r"^compétences cochées\s*:\s*(.*)$", re.IGNORECASE | re.DOTALL)
 
 
 def citation_explication(explication: str) -> str | None:
-    """La citation entre « » au début de l'explication, ou None s'il n'y en a pas."""
+    """La citation entre guillemets au début de l'explication (sans les guillemets), ou None."""
     m = _CITATION_EXPLICATION.match(explication or "")
     return m.group(1).strip() if m else None
+
+
+def verifier_citation_explication(explication: str, profil: dict) -> tuple[bool, str]:
+    """(valide, raison) : la citation au début de l'explication est-elle valable ?
+
+    - aucune citation entre guillemets au début : invalide (« sans citation ») ;
+    - citation de la ligne « compétences cochées : A, B » : valide seulement si CHAQUE compétence
+      nommée est parmi celles que l'étudiant a cochées ou son « Autre compétence » (profil["competences"]),
+      sans tenir compte des majuscules ni des accents (« compétence non cochée » sinon) ;
+    - autre citation : elle doit se retrouver dans le profil (citation_trouvee : « introuvable » sinon).
+    """
+    citation = citation_explication(explication)
+    if citation is None:
+        return False, "sans citation"
+    ligne = _LIGNE_COMPETENCES.match(citation)
+    if ligne:
+        permises = {normaliser(c) for c in _competences(profil)}
+        nommees = [c.strip() for c in ligne.group(1).split(",") if c.strip()]
+        for nom in nommees:
+            if normaliser(nom) not in permises:
+                return False, f"compétence non cochée : {nom}"
+        return bool(nommees), "" if nommees else "introuvable"
+    if citation_trouvee(citation, profil):
+        return True, ""
+    return False, "introuvable"
 
 
 def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation: bool = True,
@@ -541,11 +569,9 @@ def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation
         if not explication:
             raise ValueError(f"Explication vide pour {code}.")
         if profil is not None:
-            citation = citation_explication(explication)
-            if citation is None:
-                raise ValueError(f"Explication sans citation entre « » au début pour {code}.")
-            if not citation_trouvee(citation, profil):
-                raise ValueError(f"Citation de l'explication introuvable dans le profil pour {code} : « {citation} ».")
+            valide, raison = verifier_citation_explication(explication, profil)
+            if not valide:
+                raise ValueError(f"Citation de l'explication refusée pour {code} ({raison}).")
         vus.add(code)
         propres.append({"code": code, "etiquette": etiquette, "explication": explication})
     return propres

@@ -246,10 +246,55 @@ def tests_d():
         llm.demander = original
 
 
+def tests_c2():
+    import llm
+
+    print("\nLot 4c2. Guillemets et compétences cochées dans l'explication")
+    profil = {"interets": "J'aime travailler en équipe et créer des affiches.", "experiences": "Caissière dans une épicerie.",
+              "competences": ["Leadership", "Organisation et gestion du temps", "Camping et plein air"], "a_eviter": ""}
+
+    def ok(e):
+        return llm.verifier_citation_explication(e, profil)
+
+    verifier("guillemets français acceptés", ok("« créer des affiches » : ce métier conçoit.")[0])
+    verifier("guillemets droits acceptés", ok('"créer des affiches" : ce métier conçoit.')[0])
+    verifier("guillemets courbes acceptés", ok("“créer des affiches” : ce métier conçoit.")[0])
+    verifier("« Tu as écrit » devant des guillemets droits", ok('Tu as écrit "caissiere dans une epicerie" : ce métier sert.')[0])
+    verifier("les guillemets sont retirés avant la vérification",
+             llm.citation_explication('"créer des affiches" : x') == "créer des affiches")
+    verifier("compétences cochées citées : acceptées",
+             ok('"compétences cochées : Leadership, Organisation et gestion du temps" : ce métier dirige.')[0])
+    verifier("majuscules et accents ignorés pour les compétences",
+             ok('"compétences cochées : leadership, ORGANISATION et gestion du temps" : ce métier dirige.')[0])
+    verifier("« Autre compétence » (dans la liste du profil) acceptée",
+             ok('"compétences cochées : Camping et plein air" : ce métier guide.')[0])
+    refus = ok('"compétences cochées : Leadership, Négociation et vente" : ce métier négocie.')
+    verifier("une compétence non cochée rend l'explication invalide", not refus[0] and "non cochée" in refus[1], refus)
+    verifier("citation inventée : invalide", ok('"j\'adore la finance" : ce métier gère.') == (False, "introuvable"))
+    verifier("sans aucune citation : invalide", ok("Tu aimes créer : ce métier conçoit.") == (False, "sans citation"))
+    verifier("citation pas au début : invalide", not ok('Ce métier conçoit, comme "créer des affiches".')[0])
+    codes = ["11", "22", "33", "44", "55"]
+    bon = [{"code": c, "etiquette": llm.ETIQUETTE_PROCHE, "explication": e} for c, e in zip(codes, [
+        '"créer des affiches" : a', '"caissière dans une épicerie" : b', '"compétences cochées : Leadership" : c',
+        "« travailler en équipe » : d", '"travailler en équipe et créer" : e'])]
+    verifier("lire_json_choix accepte les guillemets droits et les compétences cochées",
+             len(llm.lire_json_choix(json.dumps({"choix": bon}), codes, True, profil)) == 5)
+    bon[2]["explication"] = '"compétences cochées : Leadership, Rédaction" : c'
+    try:
+        llm.lire_json_choix(json.dumps({"choix": bon}), codes, True, profil)
+        verifier("lire_json_choix refuse une compétence non cochée", False)
+    except ValueError as e:
+        verifier("lire_json_choix refuse une compétence non cochée", "non cochée" in str(e), str(e))
+    consignes = (RACINE / "prompts/choix_final.md").read_text(encoding="utf-8")
+    verifier("consigne : 35 mots, et le code ne fait pas respecter la limite",
+             "35 mots au plus" in consignes and "25 mots au plus" not in consignes)
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
     tests_c()
     tests_d()
+    tests_c2()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
