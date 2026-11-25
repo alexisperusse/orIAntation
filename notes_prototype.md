@@ -472,6 +472,36 @@ L'explication en deux parties allonge les phrases : 12 explications sur 25 dépa
 - les boutons « Précédent » et « Suivant » aux deux bords, sur ordinateur et sur téléphone ;
 - les encadrés des écrans 3, 4 et 5.
 
+## Lot 4c2, 25 novembre
+
+Petite correction de la vérification de l'explication du choix final (voir « Lot 4c »). Deux commits : le code (`7e118c5`) et la mesure.
+
+### Ce qui a changé
+
+- **Guillemets :** `llm.citation_explication()` accepte « », " " et “ ”, et les retire avant la vérification. Le contenu cité doit toujours se retrouver dans le profil (même nettoyage tolérant).
+- **Compétences cochées :** si la citation est la ligne « compétences cochées : A, B », chaque compétence nommée doit être cochée ou venir du champ « Autre compétence » (majuscules et accents ignorés). Sinon, la réponse est refusée. C'est `llm.verifier_citation_explication()`, qui renvoie « sans citation », « introuvable » ou « compétence non cochée » comme raison.
+- **Inchangé :** une explication sans citation, ou avec une citation inventée, reste refusée (2e essai, puis règles).
+- **Consigne :** 35 mots au plus au lieu de 25. Le code ne fait pas respecter cette limite.
+- **`rejouer.py` :** le plafond ne bloque plus jamais un 2e essai. Si le plafond est trop bas pour 3 appels par profil, le script refuse de démarrer. Le rapport compte les refus de TOUTES les réponses reçues, essais refusés compris.
+
+**Tests hors ligne :** 247 en tout, tous réussis. 15 sont nouveaux, dans `scripts/tester_lot4c.py`.
+
+### Mesure (`profils_dev/rejeu_2026-11-25_tous_et_longs_x1_2.md`, 26 appels : 24 plus 2 d'un essai arrêté par une erreur de mon script)
+
+| | Lot 4c | Lot 4c2 |
+|---|---|---|
+| Retours aux règles | 7 sur 12 | **0 sur 12** |
+| Deuxièmes essais | 7 | **0** |
+| Citations introuvables, sur toutes les réponses reçues | non compté | 0 sur 60 |
+| Explications sans citation, sur toutes les réponses reçues | non compté | 0 sur 60 |
+| Explications qui citent une compétence non cochée | non compté | 0 sur 60 |
+| Explications de plus de 35 mots | non compté (12 sur 25 dépassaient 25) | **16 sur 60** (moyenne 30 mots, maximum 50) |
+
+**Défauts observés :**
+- Avec « jusqu'à 35 mots » et une citation entre guillemets, le modèle recopie des phrases entières de la description de la profession. Les plus longues explications (46 à 50 mots) sont des copies de la description.
+- Copier la description garantit des mots de la bonne profession, mais le lien avec la citation peut être faible. Exemple : « je compose de la musique électronique » avec une profession de graphisme.
+- La vérification ne contrôle que la citation, pas la qualité du lien. À regarder dans le navigateur ou dans le rapport.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

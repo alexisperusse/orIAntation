@@ -41,6 +41,9 @@ import recherche  # noqa: E402
 from tester_decoupage import charger_choix_de_app  # noqa: E402  (lit app.py sans lancer Streamlit)
 
 APP = charger_choix_de_app()
+FICHIER_CARTES = ICI / "cartes_navigateur_2026-11-23.json"
+
+
 class ArretPlafond(BaseException):
     pass
 
@@ -275,7 +278,7 @@ def mesures(resultats):
             ok, raison = llm.verifier_citation_explication(str(c.get("explication", "")), profil)
             if not ok:
                 raisons[raison.split(" :")[0]] += 1
-    l = ["## Mesures du lot 4c22", "",
+    l = ["## Mesures du lot 4c2", "",
          f"- Retours aux règles (choix final) : {len(regles)} sur {len(resultats)} {regles or ''}",
          f"- Deuxièmes essais : {len(deuxiemes)} {deuxiemes or ''}",
          f"- Plan B du découpage : {len(plan_b_decoupage)} {plan_b_decoupage or ''}",

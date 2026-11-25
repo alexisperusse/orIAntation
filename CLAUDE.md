@@ -25,7 +25,7 @@
 |---|---|
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
 | `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
-| `profils_dev/` | 12 profils de **développement** (10 courts, 2 longs dans `profils_longs.json`) (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache ; `--avec-longs`, `--plafond N`) et diagnostics. |
+| `profils_dev/` | 12 profils de **développement** (10 courts, 2 longs dans `profils_longs.json`) (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache ; `--avec-longs`, `--plafond N` : le plafond ne bloque jamais un 2e essai) et diagnostics. |
 | Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs), `scripts/tester_lot4b.py` (aucun emoji, boîte d'analyse, cartes, boutons), `scripts/tester_lot4c.py` (Lire la suite, citations des explications, citations coupées, textes). |
 | `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md` et `choix_final.md` (lot 3). |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
@@ -79,7 +79,7 @@
   - explication du choix final : « citation » : ce que fait la profession, avec des mots de sa description. La citation entre « » au début doit se retrouver dans le profil (`llm.citation_explication`, `citation_trouvee`), sinon 2e essai, puis règles ;
   - les citations du découpage qui finissent par un petit mot sont prolongées (`llm.prolonger_citation`) ;
   - plan B du découpage : « Ton texte est court… » sous 25 mots envoyés, sinon « Nous n'avons pas réussi à analyser ton texte en détail… » ;
-  - **à décider :** le modèle met presque toujours des guillemets droits, et 7 profils sur 12 reviennent aux règles (voir « Lot 4c » dans `notes_prototype.md`).
+  - **Lot 4c2 :** la citation de l'explication peut être entre « », " " ou “ ” ; si elle cite la ligne « compétences cochées : … », chaque compétence doit être cochée ou venir de « Autre compétence » (`llm.verifier_citation_explication`). Limite de l'explication : 35 mots (consigne seulement, le code ne la fait pas respecter). Mesure : 0 retour aux règles sur 12 profils, 16 explications sur 60 dépassent 35 mots (copies de la description).
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;
   - bleu principal #002855, bleu vif #0072ce ;
