@@ -47,7 +47,13 @@ MESSAGE_SECOURS_COURT = "Ton texte est court : nous avons utilisé tes phrases t
 MESSAGE_SECOURS_SERVICE = (
     "Le service d'analyse ne répond pas pour l'instant : nous avons utilisé tes phrases telles quelles."
 )
+MESSAGE_SECOURS_ANALYSE = (
+    "Nous n'avons pas réussi à analyser ton texte en détail : nous avons utilisé tes phrases telles quelles."
+)
 MESSAGE_SECOURS = MESSAGE_SECOURS_COURT  # ancien nom, gardé pour les tests existants
+# Réponse inutilisable : « Ton texte est court… » si l'étudiant a envoyé moins de 25 mots
+# (intérêts, expériences, compétences et ce qu'il ne veut pas), sinon MESSAGE_SECOURS_ANALYSE.
+MIN_MOTS_TEXTE_LONG = 25
 # Message quand le choix final échoue : on revient aux règles d'affichage.
 MESSAGE_CHOIX_SECOURS = "Nous avons classé les professions sans explication pour l'instant."
 
@@ -361,6 +367,20 @@ def _detail_erreur(erreur: Exception) -> tuple[str, str]:
     return type(erreur).__name__ + (f" (HTTP {code})" if code else ""), "service"
 
 
+def mots_envoyes(profil: dict) -> int:
+    """Nombre de mots écrits par l'étudiant dans ce qui est envoyé au découpage
+    (intérêts, expériences, compétences, ce qu'il ne veut pas), sans les titres ajoutés."""
+    parties = [profil.get("interets"), profil.get("experiences"), *_competences(profil), profil.get("a_eviter")]
+    return sum(len(str(p or "").split()) for p in parties)
+
+
+def message_plan_b(profil: dict, raison: str) -> str:
+    """Le message affiché quand le découpage par phrases remplace le modèle."""
+    if raison == "service":
+        return MESSAGE_SECOURS_SERVICE
+    return MESSAGE_SECOURS_COURT if mots_envoyes(profil) < MIN_MOTS_TEXTE_LONG else MESSAGE_SECOURS_ANALYSE
+
+
 def decouper_profil(profil: dict) -> dict:
     """Découpe le profil avec le modèle de langage (température 0).
 
@@ -402,7 +422,7 @@ def decouper_profil(profil: dict) -> dict:
             "methode": "phrases",
             "plan_b": True,
             "raison_plan_b": raison,
-            "message": MESSAGE_SECOURS_COURT if raison == "texte" else MESSAGE_SECOURS_SERVICE,
+            "message": message_plan_b(profil, raison),
             "detail": detail,
             "brut": None,
             "fournisseur": None,

@@ -133,6 +133,9 @@ PISTE = ("Piste moins évidente", "piste")
 
 NOTE_PROGRAMME = "Le prototype couvre le B.A.A. La maîtrise et le doctorat s'ajouteront dans le produit final."
 NOTE_TRANSITION_DURABLE = "Transition durable : demi-spécialisation, toujours combinée à une autre."
+# Encadrés des écrans facultatifs (3 et 6 : une question ; 4 et 5 : tout l'écran).
+NOTE_QUESTION_FACULTATIVE = "Cette question est facultative. Tu peux la laisser vide."
+NOTE_ECRAN_FACULTATIF = "Cet écran est facultatif. Tu peux passer directement à la suite."
 
 # Les trois étapes de l'analyse, affichées dans la boîte d'analyse (interface.boite_analyse).
 ETAPES_ANALYSE = ("Lecture de ton profil", "Recherche parmi 118 professions", "Choix de tes cinq pistes")
@@ -210,7 +213,8 @@ def afficher_consentement():
         st.subheader("Avant de commencer", anchor=False)
         st.markdown(
             "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
-            "- Tes réponses restent seulement dans cette session : rien n'est sauvegardé.\n"
+            "- Rien n'est sauvegardé dans un compte ni sur un disque. Pour aller plus vite, "
+            "les résultats restent en mémoire jusqu'à l'arrêt de l'application.\n"
             "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
             "tu ne veux pas, ta spécialisation et ton année sont envoyés à un modèle de langage "
             "(Mistral Small 3.2, par OpenRouter). "
@@ -248,7 +252,7 @@ def ecran_parcours():
 LIMITE_CARACTERES = 1500  # chaque zone de texte ; Streamlit affiche le compteur « n/1500 »
 MIN_MOTS_INTERETS = 10  # les intérêts sont obligatoires : au moins 10 mots
 MESSAGE_INTERETS_COURTS = (
-    f"Écris au moins quelques phrases sur ce qui t'intéresse ({MIN_MOTS_INTERETS} mots minimum)."
+    f"Écris au moins une phrase complète sur ce qui t'intéresse ({MIN_MOTS_INTERETS} mots minimum)."
 )
 
 
@@ -280,6 +284,7 @@ def ecran_interets():
 
 def ecran_experiences():
     st.write("Raconte-nous tes emplois, ton bénévolat et tes activités parascolaires.")
+    st.info(NOTE_QUESTION_FACULTATIVE)
     st.caption(
         "Par exemple : caissier dans une épicerie pendant deux ans, trésorier d'un club étudiant, "
         "bénévole dans une banque alimentaire."
@@ -291,6 +296,7 @@ def ecran_experiences():
 
 def ecran_competences():
     st.write("Coche les compétences que tu as déjà. Tu peux en cocher autant que tu veux.")
+    st.info(NOTE_ECRAN_FACULTATIF)
     colonne_gauche, colonne_droite = st.columns(2)
     moitie = len(COMPETENCES) // 2
     for position, competence in enumerate(COMPETENCES):
@@ -303,6 +309,7 @@ def ecran_competences():
 
 def ecran_preferences():
     st.write("Quelques choix rapides sur ta façon idéale de travailler.")
+    st.info(NOTE_ECRAN_FACULTATIF)
     st.radio("Environnement", ENVIRONNEMENTS, index=None, horizontal=True, key="rep_environnement")
     st.radio("Rythme", RYTHMES, index=None, horizontal=True, key="rep_rythme")
     st.multiselect(
@@ -316,7 +323,7 @@ def ecran_preferences():
 
 def ecran_ce_que_tu_ne_veux_pas():
     st.write("Y a-t-il des choses que tu préfères éviter dans ton futur travail ?")
-    st.info("Cette question est facultative. Tu peux la laisser vide.")
+    st.info(NOTE_QUESTION_FACULTATIVE)
     st.caption(
         "Par exemple : je ne veux pas travailler les fins de semaine ou faire de la vente à froid."
     )
@@ -649,7 +656,7 @@ def afficher_resultats():
             afficher_profession(position, profession, etiquette, explication)
         html(
             '<p class="oria-source">Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '
-            "Les titres au singulier et les domaines sont un classement propre à ce prototype.</p>"
+            "Les domaines et les titres au singulier ont été ajoutés pour ce prototype.</p>"
         )
 
     # Trois colonnes de même largeur, trois boutons de même taille (toute la colonne).

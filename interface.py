@@ -629,7 +629,7 @@ def section_compris(pistes, message=None, aucune=False):
             for p in pistes
         )
         corps = (
-            '<p class="oria-compris-intro">Voici les pistes de recherche tirées de tes réponses :</p>'
+            '<p class="oria-compris-intro">Voici les idées que nous avons retenues dans tes réponses :</p>'
             f'<ul class="oria-compris-liste">{elements}</ul>'
         )
     if message:

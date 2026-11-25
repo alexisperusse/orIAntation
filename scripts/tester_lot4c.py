@@ -179,9 +179,77 @@ def tests_c():
     verifier("aucune citation finale ne finit par un petit mot", not any(llm.finit_par_petit_mot(x["citation"]) for x in d["pistes"]))
 
 
+def tests_d():
+    import llm
+    from streamlit.testing.v1 import AppTest
+
+    print("\nD. Corrections de textes")
+
+    def page(ecran, etat=None):
+        at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=60)
+        at.session_state["ecran"] = ecran
+        for cle, valeur in (etat or {}).items():
+            at.session_state[cle] = valeur
+        at.run()
+        return at
+
+    at = page(0)
+    texte = " ".join(m.value for m in at.markdown)
+    verifier("consentement : nouveau point sur la mémoire",
+             "- Rien n'est sauvegardé dans un compte ni sur un disque. Pour aller plus vite, les résultats "
+             "restent en mémoire jusqu'à l'arrêt de l'application." in texte
+             and "restent seulement dans cette session" not in texte)
+    at = page(2, {"rep_interets": "trop court"})
+    at.button(key="bouton_suivant").click().run()
+    verifier("intérêts : nouveau message",
+             any("Écris au moins une phrase complète sur ce qui t&#x27;intéresse (10 mots minimum)." in m.value
+                 or "Écris au moins une phrase complète sur ce qui t'intéresse (10 mots minimum)." in m.value
+                 for m in at.markdown))
+    attendus = {3: "Cette question est facultative. Tu peux la laisser vide.",
+                4: "Cet écran est facultatif. Tu peux passer directement à la suite.",
+                5: "Cet écran est facultatif. Tu peux passer directement à la suite.",
+                6: "Cette question est facultative. Tu peux la laisser vide."}
+    for ecran, attendu in attendus.items():
+        infos = [i.value for i in page(ecran).info]
+        verifier(f"écran {ecran} : encadré « {attendu[:28]}… »", infos == [attendu], infos)
+    verifier("section des résultats : nouvelle phrase d'introduction",
+             "Voici les idées que nous avons retenues dans tes réponses :" in interface.section_compris(
+                 [{"texte": "t", "citation": "c"}]))
+    app = (RACINE / "app.py").read_text(encoding="utf-8")
+    verifier("note de bas de page", "Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '\n"
+             '            "Les domaines et les titres au singulier ont été ajoutés pour ce prototype.' in app)
+
+    print("\nD5. Messages du plan B")
+    court = {"interets": "J'aime la logistique et les camions de livraison.", "experiences": "Livreur.",
+             "competences": ["Leadership"], "a_eviter": ""}
+    long = {**court, "experiences": "Livreur pendant deux ans dans une entreprise de transport de "
+            "meubles, puis commis à l'entrepôt où je préparais les commandes."}
+    verifier("comptage des mots envoyés", llm.mots_envoyes(court) == 10 and llm.mots_envoyes(long) >= 25,
+             (llm.mots_envoyes(court), llm.mots_envoyes(long)))
+    original = llm.demander
+    try:
+        llm.demander = lambda *_a, **_k: {"texte": "pas du JSON", "fournisseur": "F", "fin": "stop",
+                                          "jetons_total": 0, "secondes": 0}
+        verifier("moins de 25 mots, réponse inutilisable -> « Ton texte est court… »",
+                 llm.decouper_profil(court)["message"] == "Ton texte est court : nous avons utilisé tes phrases telles quelles.")
+        verifier("25 mots ou plus, réponse inutilisable -> « Nous n'avons pas réussi… »",
+                 llm.decouper_profil(long)["message"] == "Nous n'avons pas réussi à analyser ton texte en détail : "
+                 "nous avons utilisé tes phrases telles quelles.")
+
+        def panne(*_a, **_k):
+            raise RuntimeError("service absent")
+
+        llm.demander = panne
+        verifier("service absent : message inchangé, même avec un long texte",
+                 llm.decouper_profil(long)["message"] == llm.MESSAGE_SECOURS_SERVICE)
+    finally:
+        llm.demander = original
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
     tests_c()
+    tests_d()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
