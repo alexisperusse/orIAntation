@@ -33,15 +33,21 @@ PROGRAMMES = ["B.A.A. (Baccalauréat en administration des affaires)"]
 ANNEES = ["1re année", "2e année", "3e année"]
 SPECIALISATIONS = [
     "Je ne sais pas encore",
-    "Comptabilité professionnelle",
-    "Finance",
-    "Marketing",
-    "Gestion des ressources humaines",
-    "Management",
-    "Gestion des opérations et de la logistique",
-    "Technologies de l'information",
     "Affaires internationales",
+    "Analyse d'affaires – technologies de l'information",
+    "Comptabilité professionnelle",
+    "Économie appliquée",
+    "Économie appliquée, finance et mathématiques",
     "Entrepreneuriat",
+    "Finance",
+    "Gestion de projets",
+    "Gestion des opérations et de la logistique",
+    "Gestion des ressources humaines",
+    "Intelligence d'affaires",
+    "Management",
+    "Marketing",
+    "Science des données et analytique d'affaires",
+    "Transition durable",
 ]
 COMPETENCES = [
     "Analyse de données",
@@ -74,15 +80,22 @@ VALEURS = [
 # de domaine : la règle de la piste moins évidente ne s'applique pas.
 SPECIALISATION_VERS_DOMAINE = {
     "Je ne sais pas encore": None,
-    "Comptabilité professionnelle": "Comptabilité",
-    "Finance": "Finance",
-    "Marketing": "Marketing et ventes",
-    "Gestion des ressources humaines": "Ressources humaines",
-    "Management": "Gestion et management",
-    "Gestion des opérations et de la logistique": "Opérations et logistique",
-    "Technologies de l'information": "Technologies de l'information",
     "Affaires internationales": "Affaires internationales",
+    "Analyse d'affaires – technologies de l'information": "Technologies de l'information",
+    "Comptabilité professionnelle": "Comptabilité",
+    # Cas incertains (choix du lot 4, à confirmer) : aucun domaine n'est exactement le bon.
+    "Économie appliquée": "Affaires internationales",  # contient Économiste et analyste des politiques économiques
+    "Économie appliquée, finance et mathématiques": "Finance",
     "Entrepreneuriat": "Entrepreneuriat",
+    "Finance": "Finance",
+    "Gestion de projets": "Gestion et management",
+    "Gestion des opérations et de la logistique": "Opérations et logistique",
+    "Gestion des ressources humaines": "Ressources humaines",
+    "Intelligence d'affaires": "Technologies de l'information",  # Scientifique des données, Analyste de bases de données
+    "Management": "Gestion et management",
+    "Marketing": "Marketing et ventes",
+    "Science des données et analytique d'affaires": "Technologies de l'information",
+    "Transition durable": "Environnement",  # seulement 4 professions dans ce domaine
 }
 
 # Familles de domaines voisins (notre classement, pas une donnée officielle).
@@ -117,6 +130,9 @@ NOMBRE_APPELLATIONS = 3
 PROCHE = ("Proche de ce que tu as écrit", "proche")
 SPECIALISATION = ("Dans ta spécialisation", "specialisation")
 PISTE = ("Piste moins évidente", "piste")
+
+NOTE_PROGRAMME = "Le prototype couvre le B.A.A. La maîtrise et le doctorat s'ajouteront dans le produit final."
+NOTE_TRANSITION_DURABLE = "Transition durable : demi-spécialisation, toujours combinée à une autre."
 
 MESSAGE_ATTENTE = "On lit attentivement ton profil… Ça prend quelques secondes, merci de ta patience !"
 MESSAGE_ATTENTE_CHOIX = "On choisit les métiers les plus parlants pour toi…"
@@ -185,6 +201,7 @@ def ecran_parcours():
     programme = st.selectbox(
         "Programme", PROGRAMMES, index=None, placeholder="Choisis ton programme", key="rep_programme"
     )
+    st.caption(NOTE_PROGRAMME)
     annee = st.selectbox(
         "Année", ANNEES, index=None, placeholder="Choisis ton année", key="rep_annee"
     )
@@ -195,6 +212,7 @@ def ecran_parcours():
         placeholder="Choisis une spécialisation",
         key="rep_specialisation",
     )
+    st.caption(NOTE_TRANSITION_DURABLE)
     tout_rempli = programme is not None and annee is not None and specialisation is not None
     if not tout_rempli:
         st.caption("Réponds aux trois questions pour passer à la suite.")
