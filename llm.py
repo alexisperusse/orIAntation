@@ -39,6 +39,8 @@ PREFERENCE_FOURNISSEUR = {
 DOSSIER_PROMPTS = Path(__file__).resolve().parent / "prompts"
 NOMBRE_MAX_PISTES = 6
 MIN_PISTES_VALIDES = 2  # en dessous, on revient au découpage par phrases
+MAX_TOKENS_DECOUPAGE = 1000  # longueur maximale de la réponse du découpage (600 coupait les longs profils)
+MIN_MOTS_PHRASE = 3  # plan B : une phrase compte seulement à partir de 3 mots
 # Messages du plan B du découpage : texte trop court (ou réponse inutilisable),
 # ou service qui ne répond pas (erreur de connexion, d'OpenRouter ou clé absente).
 MESSAGE_SECOURS_COURT = "Ton texte est court : nous avons utilisé tes phrases telles quelles."
@@ -272,14 +274,17 @@ def lire_json_decoupage(texte: str, profil: dict) -> dict:
 
 
 def decoupage_par_phrases(profil: dict) -> dict:
-    """La méthode de secours : une piste par phrase des intérêts et des expériences."""
-    pistes = [
-        {"texte": p, "citation": p, "source": "intérêts"} for p in decouper_en_phrases(profil.get("interets"))
-    ]
-    pistes += [
-        {"texte": p, "citation": p, "source": "expériences"} for p in decouper_en_phrases(profil.get("experiences"))
-    ]
-    return {"pistes": pistes, "rejetees": [], "a_eviter": decouper_en_phrases(profil.get("a_eviter"))}
+    """La méthode de secours : une piste par phrase des intérêts, puis des expériences.
+
+    Au plus NOMBRE_MAX_PISTES (6) pistes : les 6 premières phrases d'au moins
+    MIN_MOTS_PHRASE (3) mots, intérêts d'abord.
+    """
+    def phrases(texte):
+        return [p for p in decouper_en_phrases(texte) if len(p.split()) >= MIN_MOTS_PHRASE]
+
+    pistes = [{"texte": p, "citation": p, "source": "intérêts"} for p in phrases(profil.get("interets"))]
+    pistes += [{"texte": p, "citation": p, "source": "expériences"} for p in phrases(profil.get("experiences"))]
+    return {"pistes": pistes[:NOMBRE_MAX_PISTES], "rejetees": [], "a_eviter": decouper_en_phrases(profil.get("a_eviter"))}
 
 
 def _detail_erreur(erreur: Exception) -> tuple[str, str]:
@@ -314,7 +319,7 @@ def decouper_profil(profil: dict) -> dict:
     resultat = None
     suivi = {}
     try:
-        resultat = demander(messages_decoupage(profil), temperature=0, max_tokens=600)
+        resultat = demander(messages_decoupage(profil), temperature=0, max_tokens=MAX_TOKENS_DECOUPAGE)
         suivi = {
             "brut": resultat.get("texte"),
             "fournisseur": resultat.get("fournisseur"),

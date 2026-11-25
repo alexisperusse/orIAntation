@@ -174,7 +174,7 @@ def comparer():
 
 def montrer(numero):
     profil = {k: v for k, v in PROFILS[numero - 1].items() if k != "nom"}
-    contenu = llm.requete(llm.messages_decoupage(profil), temperature=0, max_tokens=600)
+    contenu = llm.requete(llm.messages_decoupage(profil), temperature=0, max_tokens=llm.MAX_TOKENS_DECOUPAGE)
     print(json.dumps(contenu, ensure_ascii=False, indent=2))
 
 

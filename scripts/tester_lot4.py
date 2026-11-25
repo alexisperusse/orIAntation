@@ -128,9 +128,55 @@ def tests_d():
         llm.demander = original
 
 
+def tests_e():
+    print("\nE. Textes longs")
+    for ecran, cle in ((2, "rep_interets"), (3, "rep_experiences"), (6, "rep_a_eviter")):
+        at = nouvelle_page({}, ecran=ecran)
+        verifier(f"écran {ecran} : zone de texte limitée à 1 500 caractères (compteur Streamlit)",
+                 len(at.text_area) == 1 and at.text_area[0].proto.max_chars == 1500, at.text_area[0].proto.max_chars)
+
+    print("  (E2) max_tokens du découpage")
+    verifier("MAX_TOKENS_DECOUPAGE = 1000", llm.MAX_TOKENS_DECOUPAGE == 1000)
+    envoyes = []
+    original = llm.demander
+
+    def espion(messages, temperature=0.2, max_tokens=500):
+        envoyes.append(max_tokens)
+        return {"texte": DECOUPAGE_COURT, "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
+
+    try:
+        llm.demander = espion
+        llm.decouper_profil({"interets": "J'aime organiser des événements.", "experiences": "", "competences": [], "a_eviter": ""})
+    finally:
+        llm.demander = original
+    verifier("le découpage demande max_tokens = 1000", envoyes == [1000], envoyes)
+
+    print("  (E3) plan B : au plus 6 pistes")
+    interets = ". ".join(f"Phrase numéro {n} de mes intérêts" for n in range(1, 5))  # 4 phrases de 6 mots
+    experiences = ". ".join(f"Expérience numéro {n} dans mon parcours" for n in range(1, 5))  # 4 phrases
+    d = llm.decoupage_par_phrases({"interets": interets + ".", "experiences": experiences + ".", "competences": [], "a_eviter": ""})
+    textes = [p["texte"] for p in d["pistes"]]
+    verifier("10 phrases au total -> 6 pistes", len(textes) == 6, len(textes))
+    verifier("les 6 premières phrases, intérêts d'abord",
+             textes == [f"Phrase numéro {n} de mes intérêts" for n in range(1, 5)] + ["Expérience numéro 1 dans mon parcours",
+                                                                                     "Expérience numéro 2 dans mon parcours"], textes)
+    court = llm.decoupage_par_phrases({"interets": "Oui. Pas du tout. Je joue au hockey avec mes amis.",
+                                       "experiences": "Livreur.", "competences": [], "a_eviter": ""})
+    verifier("une phrase de moins de 3 mots est ignorée",
+             [p["texte"] for p in court["pistes"]] == ["Pas du tout", "Je joue au hockey avec mes amis"],
+             [p["texte"] for p in court["pistes"]])
+    sept = llm.decoupage_par_phrases({"interets": ". ".join(f"Idée numéro {n} ici" for n in range(1, 8)) + ".",
+                                      "experiences": "", "competences": [], "a_eviter": ""})
+    verifier("7 phrases d'intérêts -> 6 pistes", len(sept["pistes"]) == 6, len(sept["pistes"]))
+    verifier("le plan B garde « ce que tu ne veux pas » en mots clés (inchangé)",
+             llm.decoupage_par_phrases({"interets": "", "experiences": "", "competences": [],
+                                        "a_eviter": "Pas de vente à froid"})["a_eviter"] == ["Pas de vente à froid"])
+
+
 if __name__ == "__main__":
     tests_b()
     tests_c()
     tests_d()
+    tests_e()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

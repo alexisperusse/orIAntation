@@ -233,6 +233,7 @@ def ecran_parcours():
     return tout_rempli
 
 
+LIMITE_CARACTERES = 1500  # chaque zone de texte ; Streamlit affiche le compteur « n/1500 »
 MIN_MOTS_INTERETS = 10  # les intérêts sont obligatoires : au moins 10 mots
 MESSAGE_INTERETS_COURTS = (
     f"Écris au moins quelques phrases sur ce qui t'intéresse ({MIN_MOTS_INTERETS} mots minimum)."
@@ -254,7 +255,8 @@ def ecran_interets():
         "Par exemple : j'aime comprendre pourquoi les gens achètent certains produits, "
         "et je suis passionné par la musique et les technologies."
     )
-    st.text_area("Tes intérêts", height=200, key="rep_interets", label_visibility="collapsed")
+    st.text_area("Tes intérêts", height=200, key="rep_interets", label_visibility="collapsed",
+                 max_chars=LIMITE_CARACTERES)
     assez_long = interets_suffisants(st.session_state.get("rep_interets"))
     if not assez_long:
         st.caption(MESSAGE_INTERETS_COURTS)
@@ -267,7 +269,8 @@ def ecran_experiences():
         "Par exemple : caissier dans une épicerie pendant deux ans, trésorier d'un club étudiant, "
         "bénévole dans une banque alimentaire."
     )
-    st.text_area("Tes expériences", height=200, key="rep_experiences", label_visibility="collapsed")
+    st.text_area("Tes expériences", height=200, key="rep_experiences", label_visibility="collapsed",
+                 max_chars=LIMITE_CARACTERES)
     return True
 
 
@@ -307,6 +310,7 @@ def ecran_ce_que_tu_ne_veux_pas():
         height=150,
         key="rep_a_eviter",
         label_visibility="collapsed",
+        max_chars=LIMITE_CARACTERES,
     )
     return True
 
