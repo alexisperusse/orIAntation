@@ -23,6 +23,7 @@ Contrastes vérifiés (norme WCAG, minimum 4,5 pour le texte) :
 import base64
 import os
 from functools import lru_cache
+from html import escape
 from pathlib import Path
 
 DOSSIER_PROJET = Path(__file__).resolve().parent
@@ -256,6 +257,42 @@ header[data-testid="stHeader"] { background: transparent; }
 .oria-pilule-specialisation { background: #8fe2b0; }
 .oria-pilule-piste { background: #f2f0a1; }
 .oria-source { color: #002855; font-size: 0.9rem; margin: 0.25rem 0 1.5rem; }
+
+/* ---------- Cartes des résultats ----------
+   Même carte blanche (st-key-carte…) et même marge intérieure pour les 5 professions et
+   pour « Ce que nous avons compris ». Le contenu est un seul bloc HTML par carte. */
+.stApp .oria-carte, .stApp .oria-compris { display: block; margin: 0; }
+.stApp .oria-carte p, .stApp .oria-compris p { margin: 0 !important; }
+.stApp .oria-carte .oria-pilule { margin-bottom: 0.9rem; }
+.stApp .oria-carte-titre {
+    color: #002855; font-weight: 600; font-size: 1.45rem; line-height: 1.25;
+    margin: 0 0 1rem !important;
+}
+.stApp .oria-pourquoi {
+    background: #e8f1fa; border-left: 4px solid #0072ce;
+    padding: 0.75rem 1rem; margin: 0 0 1.1rem !important;
+    color: #161616; line-height: 1.5;
+}
+.stApp .oria-pourquoi strong { color: #002855; }
+.stApp .oria-carte-description { line-height: 1.6; margin: 0 0 1.1rem !important; }
+.stApp .oria-carte-details { color: #4b5563; font-size: 0.9rem; line-height: 1.55; }
+
+/* Section « Ce que nous avons compris » (<details> natif, chevron en SVG) */
+.stApp .oria-compris summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    cursor: pointer; list-style: none;
+}
+.stApp .oria-compris summary::-webkit-details-marker { display: none; }
+.stApp .oria-compris summary:focus-visible { outline: 3px solid #002855; outline-offset: 4px; }
+.stApp .oria-compris-titre { color: #002855; font-weight: 600; font-size: 1.2rem; }
+.stApp .oria-chevron { transition: transform 0.15s ease; }
+.stApp .oria-compris[open] .oria-chevron { transform: rotate(180deg); }
+.stApp .oria-compris-intro { margin: 1rem 0 0.75rem !important; }
+.stApp .oria-compris-liste { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.stApp .oria-compris-liste li { margin: 0; }
+.stApp .oria-compris-piste { display: block; font-weight: 600; color: #002855; }
+.stApp .oria-compris-citation { display: block; color: #4b5563; font-size: 0.92rem; }
+.stApp .oria-compris-message { color: #4b5563; font-size: 0.88rem; margin-top: 1rem !important; }
 
 /* ---------- Pied de page ---------- */
 .oria-pied {
@@ -492,6 +529,69 @@ def analyse_terminee():
 def alerte(texte):
     """Petit message sous un champ (texte fixe), annoncé aux lecteurs d'écran."""
     return f'<p class="oria-alerte" role="alert">{texte}</p>'
+
+
+# ---------- Cartes des résultats et section « Ce que nous avons compris » ----------
+def _e(texte):
+    """Échappe un texte avant de le mettre dans du HTML (textes de l'étudiant ou du modèle).
+
+    Les retours à la ligne deviennent des espaces : une ligne vide terminerait le bloc HTML
+    dans st.markdown et afficherait la suite comme du texte brut.
+    """
+    return escape(" ".join(str(texte or "").split()), quote=True)
+
+
+def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine):
+    """Contenu d'une carte : pastille, titre, « Pourquoi : », description, puis détails en gris."""
+    pourquoi = (
+        f'<p class="oria-pourquoi"><strong>Pourquoi :</strong> {_e(explication)}</p>' if explication else ""
+    )
+    details = []
+    if appellations:
+        details.append(f"Exemples d'appellations d'emploi : {_e(' ; '.join(appellations))}")
+    details.append(f"Domaine : {_e(domaine)}")
+    return (
+        '<article class="oria-carte">'
+        + pilule(etiquette_classe, _e(etiquette_texte))
+        + f'<p class="oria-carte-titre" role="heading" aria-level="3">{_e(titre)}</p>'
+        + pourquoi
+        + f'<p class="oria-carte-description">{_e(description)}</p>'
+        + '<p class="oria-carte-details">' + "<br>".join(details) + "</p>"
+        + "</article>"
+    )
+
+
+CHEVRON = (
+    '<svg class="oria-icone oria-chevron" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">'
+    '<path d="M6 9l6 6 6-6" fill="none" stroke="#002855" stroke-width="2.2" stroke-linecap="round" '
+    'stroke-linejoin="round"/></svg>'
+)
+
+
+def section_compris(pistes, message=None, aucune=False):
+    """Section repliable (<details>, ouverte au départ) : les pistes et leur citation."""
+    if aucune:
+        corps = (
+            '<p class="oria-compris-intro">Tu n\'as rien écrit dans tes intérêts ni dans tes expériences : '
+            "tes pistes viennent seulement des compétences que tu as cochées.</p>"
+        )
+    else:
+        elements = "".join(
+            f'<li><span class="oria-compris-piste">{_e(p["texte"])}</span>'
+            f'<span class="oria-compris-citation">D\'après : « {_e(p.get("citation") or p["texte"])} »</span></li>'
+            for p in pistes
+        )
+        corps = (
+            '<p class="oria-compris-intro">Voici les pistes de recherche tirées de tes réponses :</p>'
+            f'<ul class="oria-compris-liste">{elements}</ul>'
+        )
+    if message:
+        corps += f'<p class="oria-compris-message">{_e(message)}</p>'
+    return (
+        '<details class="oria-compris" open>'
+        f'<summary><span class="oria-compris-titre">Ce que nous avons compris de ton profil</span>{CHEVRON}</summary>'
+        f"{corps}</details>"
+    )
 
 
 def pilule(etiquette_classe, texte):

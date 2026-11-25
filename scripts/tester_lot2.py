@@ -104,31 +104,34 @@ def tests_affichage():
     ], "a_eviter": []})
     original = llm.demander
     try:
-        print("\nD1 et D3. Section « Ce que nous avons compris »")
+        # Lot 4b : la section est un <details> HTML ouvert, et les cartes n'ont plus les lignes
+        # « Liée à ce que tu as écrit », « D'après » ni « Liée aux compétences ».
+        print("\nD1 et D3. Section « Ce que nous avons compris » (HTML depuis le lot 4b)")
         at = page(base, valide)
         verifier("aucune erreur", not at.exception, [e.value for e in at.exception])
-        verifier("section ouverte par défaut", at.expander and at.expander[0].proto.expanded is True)
-        lignes = [m.value for m in at.expander[0].markdown] if at.expander else []
+        compris = [m.value for m in at.markdown if 'class="oria-compris"' in m.value]
+        verifier("section ouverte par défaut", len(compris) == 1 and '<details class="oria-compris" open>' in compris[0])
         verifier("« D'après » affiché même quand la citation est identique à la piste",
-                 any("Bénévole au festival de musique**  \n  D'après : « Bénévole au festival de musique »" in m
-                     for m in lignes), lignes)
-        apres = [c.value for c in at.caption if c.value.startswith("D'après")]
-        liees = [m.value for m in at.markdown if m.value.startswith("**Liée à ce que tu as écrit")]
-        verifier("chaque carte reliée à une piste a sa ligne « D'après »", len(apres) == len(liees) > 0, (apres, liees))
+                 compris and 'Bénévole au festival de musique</span><span class="oria-compris-citation">'
+                 "D'après : « Bénévole au festival de musique »" in compris[0], compris)
+        cartes = [m.value for m in at.markdown if 'class="oria-carte"' in m.value]
+        verifier("5 cartes", len(cartes) == 5, len(cartes))
+        verifier("plus de « Liée à ce que tu as écrit » ni de « D'après » sur les cartes",
+                 not any("Liée à ce que tu as écrit" in c or "D'après" in c or "D&#x27;après" in c for c in cartes))
 
         print("\nD2. Cartes reliées au bloc des compétences")
         at = page({**base, "rep_interets": "", "rep_experiences": ""}, valide)
         textes = [m.value for m in at.markdown]
-        comp = [t for t in textes if t.startswith("**Liée aux compétences que tu as cochées :**")]
-        verifier("5 cartes « Liée aux compétences que tu as cochées : … »", len(comp) == 5, comp[:1])
-        verifier("la liste des compétences suit", comp and comp[0].endswith("Leadership, Résolution de problèmes"), comp[:1])
-        verifier("plus aucun « Mes compétences : » à l'écran", not any("Mes compétences" in t for t in textes))
+        verifier("5 cartes", sum('class="oria-carte"' in m for m in textes) == 5)
+        verifier("plus de ligne « Liée aux compétences que tu as cochées »",
+                 not any("Liée aux compétences que tu as cochées" in m for m in textes))
+        verifier("plus aucun « Mes compétences : » à l'écran", not any("Mes compétences" in m for m in textes))
 
         print("\nD4. Message du plan B")
         at = page(base, "pas du JSON")
-        discrets = [c.value for e in at.expander for c in e.caption]
-        verifier("nouveau message affiché",
-                 "Ton texte est court : nous avons utilisé tes phrases telles quelles." in discrets, discrets)
+        compris = " ".join(m.value for m in at.markdown if 'class="oria-compris"' in m.value)
+        verifier("nouveau message affiché dans la section",
+                 "Ton texte est court : nous avons utilisé tes phrases telles quelles." in compris, compris[-300:])
     finally:
         llm.demander = original
         st.cache_resource.clear()

@@ -190,8 +190,13 @@ def tests_cache():
         verifier("1re session : 1 appel au modèle", len(appels) == 1 and not at1.exception, [e.value for e in at1.exception])
         at2 = session(etat)
         verifier("2e session, même profil : aucun nouvel appel (cache)", len(appels) == 1)
-        titres1 = [s.value for s in at1.subheader]
-        verifier("même profil -> mêmes 5 professions", titres1 and titres1 == [s.value for s in at2.subheader])
+        def titres(at):  # lot 4b : les cartes sont en HTML
+            import re
+
+            return re.findall(r'class="oria-carte-titre"[^>]*>([^<]+)<', " ".join(m.value for m in at.markdown))
+
+        titres1 = titres(at1)
+        verifier("même profil -> mêmes 5 professions", len(titres1) == 5 and titres1 == titres(at2), titres1)
         session({**etat, "rep_interets": "J'aime la musique."})
         verifier("profil différent -> nouvel appel", len(appels) == 2)
 

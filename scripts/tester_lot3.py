@@ -6,6 +6,7 @@ Utilisation, dans le dossier du projet :
 
 import json
 import sys
+from html import escape
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -169,10 +170,11 @@ def tests_page():
     original = llm.demander
     try:
         at = page(faux())
-        pourquoi = [m.value for m in at.markdown if m.value.startswith("**Pourquoi :**")]
+        # Lot 4b : les cartes sont en HTML ; « Pourquoi : » est dans <p class="oria-pourquoi">.
+        pourquoi = [m.value for m in at.markdown if '<p class="oria-pourquoi"><strong>Pourquoi :</strong>' in m.value]
         verifier("aucune erreur", not at.exception, [e.value for e in at.exception])
         verifier("5 cartes avec « Pourquoi : » et l'explication", len(pourquoi) == 5, pourquoi)
-        etiquettes = re.findall(r"oria-pilule[^>]*>([^<]+)<", "".join(m.value for m in at.markdown))
+        etiquettes = re.findall(r'<span class="oria-pilule[^"]*">([^<]+)<', "".join(m.value for m in at.markdown))
         verifier("ordre fixe : les « Proche » d'abord, la piste moins évidente à la fin",
                  etiquettes[-1] == M and set(etiquettes[:4]) == {P}, etiquettes)
         verifier("pas de message de secours", not any(c.value == llm.MESSAGE_CHOIX_SECOURS for c in at.caption))
@@ -186,12 +188,13 @@ def tests_page():
         verifier("choix final inutilisable -> message « Nous avons classé… »",
                  any(c.value == llm.MESSAGE_CHOIX_SECOURS for c in at.caption))
         verifier("… et 5 cartes sans « Pourquoi : » (règles d'affichage)",
-                 len([s for s in at.subheader]) == 5 and not any(m.value.startswith("**Pourquoi") for m in at.markdown))
+                 sum('class="oria-carte"' in m.value for m in at.markdown) == 5
+                 and not any('class="oria-pourquoi"' in m.value for m in at.markdown))
 
         at = page(faux(decoupage_en_panne=True))
-        discrets = [c.value for e in at.expander for c in e.caption]
+        discrets = [m.value for m in at.markdown if 'class="oria-compris"' in m.value]
         verifier("service absent pour le découpage -> « Le service d'analyse ne répond pas… »",
-                 llm.MESSAGE_SECOURS_SERVICE in discrets, discrets)
+                 any(escape(llm.MESSAGE_SECOURS_SERVICE) in d for d in discrets), discrets)
     finally:
         llm.demander = original
         st.cache_resource.clear()

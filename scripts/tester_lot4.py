@@ -109,7 +109,7 @@ def tests_d():
         at = nouvelle_page(etat, ecran=7)
         verifier("les deux boutons sont présents",
                  at.button(key="bouton_modifier").label == "Modifier mes réponses"
-                 and at.button(key="bouton_suivant_recommencer").label == "Recommencer à zéro")
+                 and at.button(key="bouton_recommencer").label == "Recommencer à zéro")
         verifier("un découpage est gardé dans la session avant", "memo_decoupage" in at.session_state)
 
         at.button(key="bouton_modifier").click().run()
@@ -119,7 +119,7 @@ def tests_d():
                  {c: at.session_state[c] if c in at.session_state else None for c in etat})
 
         at = nouvelle_page(etat, ecran=7)
-        at.button(key="bouton_suivant_recommencer").click().run()
+        at.button(key="bouton_recommencer").click().run()
         cles = list(at.session_state.keys())
         verifier("« Recommencer à zéro » -> écran du consentement", at.session_state["ecran"] == 0)
         verifier("… aucune réponse n'est gardée", not [c for c in cles if str(c).startswith("rep_")], cles)

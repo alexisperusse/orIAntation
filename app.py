@@ -524,20 +524,15 @@ def choisir_resultats(analyse, domaine_specialisation):
 
 
 def afficher_compris(decoupage):
-    """Section repliable « Ce que nous avons compris de ton profil », ouverte au départ."""
+    """Section repliable « Ce que nous avons compris de ton profil », ouverte au départ.
+
+    Faite en HTML (<details>), dans une carte blanche comme les professions. Les textes de
+    l'étudiant (pistes et citations) sont échappés par interface.section_compris.
+    """
     with st.container(key="carte_compris"):
-        with st.expander("Ce que nous avons compris de ton profil", expanded=True):
-            if decoupage["methode"] == "aucune":
-                st.write("Tu n'as rien écrit dans tes intérêts ni dans tes expériences : "
-                         "tes pistes viennent seulement des compétences que tu as cochées.")
-                return
-            st.write("Voici les pistes de recherche tirées de tes réponses :")
-            for piste in decoupage["pistes"]:
-                # « D'après » toujours affiché, même quand la citation est identique à la piste.
-                citation = piste.get("citation") or piste["texte"]
-                st.markdown(f"- **{piste['texte']}**  \n  D'après : « {citation} »")
-            if decoupage["message"]:
-                st.caption(decoupage["message"])
+        html(interface.section_compris(
+            decoupage["pistes"], decoupage.get("message"), aucune=decoupage["methode"] == "aucune"
+        ))
 
 
 def resultats_finaux(analyse, domaine, specialisation, decoupage):
@@ -560,27 +555,18 @@ def resultats_finaux(analyse, domaine, specialisation, decoupage):
     return sorted(resultats, key=lambda r: ordre.index(r[1])), None
 
 
-def afficher_profession(position, profession, etiquette, specialisation, citations, explication=None):
-    texte, style_pilule = etiquette  # textes et styles fixes, jamais un texte de l'étudiant
+def afficher_profession(position, profession, etiquette, explication=None):
+    """Une carte : étiquette, titre, « Pourquoi : », description, puis appellations et domaine.
+
+    Les lignes « Liée à ce que tu as écrit » et « D'après » ne sont plus sur les cartes (lot 4b) :
+    les citations restent dans la section « Ce que nous avons compris de ton profil ».
+    """
+    texte, style_pilule = etiquette
     with st.container(key=f"carte_resultat_{position}"):
-        html(interface.pilule(style_pilule, texte))
-        st.subheader(profession["titre"], anchor=False)
-        if explication:  # écrite par le modèle (choix final)
-            st.write(f"**Pourquoi :** {explication}")
-        st.caption(f"Domaine : {profession['domaine']}")
-        st.write(profession["enonce"])
-        appellations = profession["appellations"][:NOMBRE_APPELLATIONS]
-        if appellations:
-            st.write("**Exemples d'appellations d'emploi :** " + " ; ".join(appellations))
-        # La piste qui a fait monter cette profession, puis le passage du profil d'où elle vient.
-        morceau = profession["morceau"]
-        if morceau.startswith(PREFIXE_COMPETENCES):  # bloc des compétences : pas de citation
-            st.write(f"**Liée aux compétences que tu as cochées :** {morceau[len(PREFIXE_COMPETENCES):]}")
-        else:
-            st.write(f"**Liée à ce que tu as écrit :** « {morceau} »")
-            st.caption(f"D'après : « {citations.get(morceau) or morceau} »")
-        if etiquette == SPECIALISATION:
-            st.write(f"**Choisie aussi pour ta spécialisation :** {specialisation}")
+        html(interface.carte_profession(
+            style_pilule, texte, profession["titre"], explication, profession["enonce"],
+            profession["appellations"][:NOMBRE_APPELLATIONS], profession["domaine"],
+        ))
 
 
 def modele_de_recherche_charge():
@@ -646,7 +632,6 @@ def afficher_resultats():
             )
             st.button("Retourner à « Tes intérêts »", on_click=aller_a, args=(2,), type="primary")
     else:
-        citations = {piste["texte"]: piste["citation"] for piste in decoupage["pistes"]}
         specialisation = st.session_state.get("rep_specialisation")
         st.write(
             "Voici 5 métiers à explorer, choisis à partir de ce que tu as écrit. "
@@ -656,21 +641,24 @@ def afficher_resultats():
         if message:
             st.caption(message)
         for position, (profession, etiquette, explication) in enumerate(resultats, 1):
-            afficher_profession(position, profession, etiquette, specialisation, citations, explication)
+            afficher_profession(position, profession, etiquette, explication)
         html(
             '<p class="oria-source">Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '
             "Les titres au singulier et les domaines sont un classement propre à ce prototype.</p>"
         )
 
+    # Trois colonnes de même largeur, trois boutons de même taille (toute la colonne).
     colonne_gauche, colonne_centre, colonne_droite = st.columns(3)
     with colonne_gauche:
-        st.button("Précédent", on_click=aller_a, args=(NOMBRE_ECRANS_FORMULAIRE,), key="bouton_precedent")
+        st.button("Précédent", on_click=aller_a, args=(NOMBRE_ECRANS_FORMULAIRE,),
+                  key="bouton_fin_precedent", width="stretch")
     with colonne_centre:
         # Retour à l'écran 1, toutes les réponses gardées.
-        st.button("Modifier mes réponses", on_click=aller_a, args=(1,), key="bouton_modifier")
+        st.button("Modifier mes réponses", on_click=aller_a, args=(1,), key="bouton_modifier", width="stretch")
     with colonne_droite:
-        # Efface tout et revient au consentement (la clé commence par « bouton_suivant » : bouton à droite).
-        st.button("Recommencer à zéro", on_click=recommencer_a_zero, type="primary", key="bouton_suivant_recommencer")
+        # Efface tout et revient au consentement.
+        st.button("Recommencer à zéro", on_click=recommencer_a_zero, type="primary",
+                  key="bouton_recommencer", width="stretch")
 
     html(interface.banniere_fin())
 

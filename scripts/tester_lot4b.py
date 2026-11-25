@@ -73,9 +73,63 @@ def tests_c():
              '.st-key-rep_autre_competence [data-testid="InputInstructions"] { display: none' in interface.CSS)
 
 
+def tests_d():
+    print("\nD. Page des résultats")
+    import json
+
+    import interface
+    import llm
+    from tester_lot4 import ETAT_RESULTATS, faux_modele, nouvelle_page
+
+    carte = interface.carte_profession("proche", "Proche de ce que tu as écrit", "Comptable",
+                                       "Tu as écrit « trésorier » : ce métier tient les comptes.",
+                                       "Les comptables planifient et tiennent les comptes.", ["comptable agréé", "vérificateur"], "Comptabilité")
+    ordre = [carte.index(m) for m in ('class="oria-pilule', 'class="oria-carte-titre"', 'class="oria-pourquoi"',
+                                      'class="oria-carte-description"', 'class="oria-carte-details"')]
+    verifier("ordre : pastille, titre, « Pourquoi : », description, détails", ordre == sorted(ordre), ordre)
+    verifier("appellations et domaine dans les détails en petit et en gris",
+             "Exemples d&#x27;appellations d&#x27;emploi : comptable agréé ; vérificateur<br>Domaine : Comptabilité" in carte
+             or "Exemples d'appellations d'emploi : comptable agréé ; vérificateur<br>Domaine : Comptabilité" in carte, carte)
+    verifier("« Pourquoi : » mis en valeur (fond bleu pâle et barre à gauche)",
+             re.search(r"\.oria-pourquoi \{[^}]*background: #e8f1fa; border-left: 4px solid #0072ce", interface.CSS))
+    sans = interface.carte_profession("piste", "Piste moins évidente", "Comptable", None, "Description.", [], "Comptabilité")
+    verifier("sans explication (règles d'affichage) : pas de « Pourquoi : »", "oria-pourquoi" not in sans)
+    piege = interface.section_compris([{"texte": "<b>gras</b>", "citation": "J'écris <script>alert(1)</script>\n\nfin"}])
+    verifier("les textes de l'étudiant sont échappés dans la section", "<script>" not in piege and "&lt;script&gt;" in piege)
+    verifier("une ligne vide dans un texte ne coupe pas le HTML", "\n" not in piege)
+    verifier("même marge intérieure pour les cartes et la section (même carte blanche st-key-carte)",
+             '.stApp [class*="st-key-carte"] {' in interface.CSS)
+
+    original = llm.demander
+    try:
+        llm.demander = faux_modele(json.dumps({"pistes": [
+            {"texte": "organiser des événements", "citation": "J'aime organiser des événements", "source": "intérêts"},
+            {"texte": "festival de musique", "citation": "Bénévole au festival de musique", "source": "expériences"}]}))
+        at = nouvelle_page(ETAT_RESULTATS, ecran=7)
+        textes = [m.value for m in at.markdown]
+        cartes = [m for m in textes if 'class="oria-carte"' in m]
+        verifier("5 cartes, chacune avec « Pourquoi : »", len(cartes) == 5 and all("oria-pourquoi" in c for c in cartes))
+        verifier("aucune ligne « Liée à » ni « D'après » sur les cartes",
+                 not any("Liée à" in c or "après :" in c for c in cartes))
+        verifier("les citations restent dans la section « Ce que nous avons compris »",
+                 any("oria-compris" in m and "D'après : « J&#x27;aime organiser des événements »" in m for m in textes))
+        boutons = [at.button(key=k) for k in ("bouton_fin_precedent", "bouton_modifier", "bouton_recommencer")]
+        verifier("les trois boutons de fin, dans cet ordre",
+                 [b.label for b in boutons] == ["Précédent", "Modifier mes réponses", "Recommencer à zéro"])
+    finally:
+        llm.demander = original
+    app = (RACINE / "app.py").read_text(encoding="utf-8")
+    fin = app[app.index("Trois colonnes de même largeur"):app.index("html(interface.banniere_fin())")]
+    verifier("trois colonnes de même largeur, trois boutons qui remplissent leur colonne",
+             "st.columns(3)" in fin and fin.count('width="stretch"') == 3)
+    verifier("le bouton « Recommencer à zéro » n'est plus poussé à droite (clé hors de « bouton_suivant »)",
+             'key="bouton_recommencer"' in fin)
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
     tests_c()
+    tests_d()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
