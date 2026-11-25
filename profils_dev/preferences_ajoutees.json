@@ -1,0 +1,10 @@
+{
+  "avertissement": "Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale. Préférences de travail (écran 5) inventées pour le lot 4d et ajoutées à 5 profils de profils.json, sans modifier ce fichier.",
+  "preferences": {
+    "1": {"environnement": "Télétravail", "rythme": "Dynamique et rapide", "valeurs": ["Innovation", "Autonomie"]},
+    "2": {"environnement": "Bureau", "rythme": "Stable et prévisible", "valeurs": ["Équilibre vie travail", "Stabilité d'emploi"]},
+    "4": {"environnement": "Hybride", "rythme": "Dynamique et rapide", "valeurs": ["Innovation", "Évolution rapide de carrière"]},
+    "5": {"environnement": "Hybride", "rythme": "Peu importe", "valeurs": ["Impact social", "Rémunération"]},
+    "6": {"environnement": "Sur le terrain", "rythme": "Stable et prévisible", "valeurs": ["Impact social"]}
+  }
+}

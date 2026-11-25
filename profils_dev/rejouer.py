@@ -19,6 +19,7 @@ Utilisation, dans le dossier du projet :
     python profils_dev/rejouer.py                          -> les 10 profils, 1 fois (20 appels)
     python profils_dev/rejouer.py --profil 7 --repetitions 2   -> profil 7, 2 fois (4 appels)
     python profils_dev/rejouer.py --avec-longs --plafond 26     -> les 10 profils et les 2 longs (lot 4c)
+    python profils_dev/rejouer.py --preferences --plafond 25    -> 5 profils sans et avec préférences (lot 4d)
 
 Plafond (--plafond N) : si le plafond est trop bas pour 3 appels par profil (découpage, choix final
 et 2e essai), le script refuse de démarrer. Le plafond ne bloque donc jamais un 2e essai.
@@ -310,13 +311,144 @@ def stabilite(profils, resultats):
     return "\n".join(l)
 
 
+# ---------- Lot 4d : préférences de travail (comparaison sans / avec) ----------
+FICHIER_PREFERENCES = ICI / "preferences_ajoutees.json"
+# Mots qui décrivent comment se déroule un travail (conditions de travail). Liste maison, approximative :
+# chaque mention trouvée est listée dans le rapport pour être relue à la main.
+MOTS_CONDITIONS = [
+    "télétravail", "à distance", "hybride", "au bureau", "sur le terrain", "horaire", "rythme", "stress",
+    "stable", "stabilité", "prévisible", "dynamique", "rapide", "flexib", "équilibre", "autonomie", "autonome",
+    "déplacement", "voyag", "soir", "fin de semaine", "fins de semaine", "temps plein", "temps partiel",
+    "rémunér", "salaire", "bien payé", "évolution", "carrière",
+]
+# Mots en « -ent » qui ne sont pas des verbes au pluriel.
+PAS_DES_VERBES = {"souvent", "présent", "client", "agent", "différent", "urgent", "argent", "talent", "parent",
+                  "comment", "ent", "pertinent", "permanent", "récent", "excellent", "évident", "fréquent",
+                  "équivalent", "établissement", "environnement", "tient", "vient", "maintient", "obtient",
+                  "soient"}  # « soient » : souvent « que les produits soient », pas le verbe de « ce métier »
+
+
+def mentions_conditions(explication):
+    """Mots de conditions de travail dans la partie écrite par le modèle (la citation de l'étudiant,
+    au début, n'est pas comptée : « DJ pour les soirées » n'est pas une condition de travail)."""
+    citation = llm.citation_explication(explication)
+    texte = explication.lower()
+    if citation:
+        texte = texte.split(citation.lower(), 1)[-1]
+    return [m for m in MOTS_CONDITIONS if m in texte]
+
+
+def verbes_pluriel(explication):
+    """Les mots en « -ent » (sauf « -ment » et PAS_DES_VERBES) dans la phrase qui suit « ce métier »."""
+    m = re.search(r"ce métier\s+(.*)", explication, flags=re.IGNORECASE | re.DOTALL)
+    if not m:
+        return []
+    mots = re.findall(r"[a-zàâçéèêëîïôûùüÿœ]+", m.group(1).lower())
+    return [w for w in mots if w.endswith("ent") and not w.endswith("ment") and w not in PAS_DES_VERBES]
+
+
+def comparer_preferences(plafond):
+    """5 profils : 1 découpage (gardé), puis le choix final sans puis avec les préférences ajoutées."""
+    profils = {str(p["numero"]): p for p in json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]}
+    ajoutees = json.loads(FICHIER_PREFERENCES.read_text(encoding="utf-8"))["preferences"]
+    maximum = 5 * len(ajoutees)  # découpage + 2 choix finaux, chacun avec un 2e essai possible
+    if plafond is None or plafond < maximum:
+        sys.exit(f"Il faut --plafond {maximum} au moins (jusqu'à {maximum} appels). Rien n'a été envoyé.")
+    COMPTEUR["plafond"] = plafond
+    llm.demander = demander_compte
+    print(f"{3 * len(ajoutees)} à {maximum} appel(s) au modèle de langage vont être faits.")
+    recherche.charger_modele()
+    lignes, changes, comparables, retours = [], 0, 0, 0
+    bilan = {nom: {"explications": 0, "conditions": 0, "hors_description": 0, "pluriel": 0} for nom in ("sans", "avec")}
+    details = []
+    for numero, preferences in ajoutees.items():
+        p = profils[numero]
+        profil = profil_application(p)
+        COMPTEUR["profil"] = p["numero"]
+        decoupage = decouper(profil)
+        analyse = recherche.analyser_profil([x["texte"] for x in decoupage["pistes"]],
+                                            list(morceau_competences(profil)), n=20)
+        domaine = APP["SPECIALISATION_VERS_DOMAINE"].get(p["specialisation"])
+        fiches = [llm.fiche_candidate(c, APP["FAMILLES"].get(c["domaine"], "?"), APP["PREFIXE_COMPETENCES"])
+                  for c in analyse["candidates"]]
+        par_code = {c["code"]: c for c in analyse["candidates"]}
+        tours = {}
+        for nom, prefs in (("sans", None), ("avec", preferences)):
+            ch = llm.choisir_final(decoupage, p["specialisation"], domaine, p["annee"], fiches,
+                                   profil=profil, preferences=prefs)
+            tours[nom] = ch
+            retours += ch["plan_b"]
+            for c in ch["choix"]:
+                b = bilan[nom]
+                b["explications"] += 1
+                mots = mentions_conditions(c["explication"])
+                enonce = (par_code[c["code"]].get("enonce") or "").lower()
+                absents = [m for m in mots if m not in enonce]
+                pluriel = verbes_pluriel(c["explication"])
+                b["conditions"] += bool(mots)
+                b["hors_description"] += bool(absents)
+                b["pluriel"] += bool(pluriel)
+                if mots or pluriel:
+                    details.append(f"- profil {numero}, {nom} préférences, {par_code[c['code']]['titre']} : "
+                                   f"« {c['explication']} »"
+                                   + (f" ; conditions : {', '.join(mots)}" if mots else "")
+                                   + (f" (absentes de la description : {', '.join(absents)})" if absents else "")
+                                   + (f" ; pluriel : {', '.join(pluriel)}" if pluriel else ""))
+        codes = {nom: [c["code"] for c in ch["choix"]] for nom, ch in tours.items()}
+        comparable = not tours["sans"]["plan_b"] and not tours["avec"]["plan_b"]  # deux réponses du modèle
+        change = comparable and set(codes["sans"]) != set(codes["avec"])
+        changes += change
+        comparables += comparable
+        lignes += [f"## Profil {numero} : {p['nom']} ({p['specialisation']})", "",
+                   "Préférences ajoutées : " + "; ".join(f"{a} : {b}" for a, b in llm.preferences_donnees(preferences)), ""]
+        for nom, ch in tours.items():
+            etat = "règles (" + str(ch["detail"]) + ")" if ch["plan_b"] else f"modèle, {ch['essais']} essai(s)"
+            lignes += [f"**{nom.capitalize()} préférences** ({etat}) :", ""]
+            lignes += [f"- {c['etiquette']} : {par_code[c['code']]['titre']} ({c['code']}) : {c['explication']}"
+                       for c in ch["choix"]] or ["- (règles d'affichage, sans explication)"]
+            lignes.append("")
+        lignes += [f"**Les 5 professions changent : {'oui' if change else 'non'}**"
+                   + (f" (retirées : {', '.join(par_code[c]['titre'] for c in codes['sans'] if c not in codes['avec'])} ; "
+                      f"ajoutées : {', '.join(par_code[c]['titre'] for c in codes['avec'] if c not in codes['sans'])})"
+                      if change else ""), ""]
+        print(f"  profil {numero} : sans {'règles' if tours['sans']['plan_b'] else 'modèle'} "
+              f"({tours['sans']['essais']} essai), avec {'règles' if tours['avec']['plan_b'] else 'modèle'} "
+              f"({tours['avec']['essais']} essai), 5 professions changent : {change}")
+    resume = ["## Mesures du lot 4d", "",
+              f"- Profils dont les 5 professions changent avec les préférences : {changes} sur {comparables} "
+              f"(seulement les profils où les deux choix viennent du modèle)",
+              f"- Retours aux règles : {retours} sur {2 * len(ajoutees)} choix finaux",
+              *[f"- {nom.capitalize()} préférences : conditions de travail dans {b['conditions']} explication(s) sur "
+                f"{b['explications']}, dont {b['hors_description']} avec un mot absent de la description ; "
+                f"verbe au pluriel après « ce métier » : {b['pluriel']}" for nom, b in bilan.items()],
+              f"- Appels faits : {COMPTEUR['appels']} ; appels bloqués par le plafond : {COMPTEUR['bloques']}", "",
+              "Comptes automatiques par mots-clés : chaque cas est listé ci-dessous pour être relu.", ""]
+    jour = datetime.date.today().isoformat()
+    base = ICI / f"rejeu_{jour}_preferences"
+    numero_fichier = 2
+    while base.with_suffix(".md").exists():
+        base = ICI / f"rejeu_{jour}_preferences_{numero_fichier}"
+        numero_fichier += 1
+    texte = "\n".join([f"# Rejeu du {jour} : 5 profils, sans et avec préférences de travail", "",
+                       "> **Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale.**",
+                       "", *resume, "### Cas relevés", "", *(details or ["- (aucun)"]), "", *lignes])
+    base.with_suffix(".md").write_text(texte, encoding="utf-8")
+    print("\n".join(resume))
+    print(f"Rapport : {base.with_suffix('.md').relative_to(RACINE)}")
+
+
 def principal():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--profil", type=int, help="numéro du profil (par défaut : tous)")
     parser.add_argument("--repetitions", type=int, default=1, help="nombre de répétitions (par défaut : 1)")
     parser.add_argument("--avec-longs", action="store_true", help="ajoute les 2 profils longs (profils_longs.json)")
     parser.add_argument("--plafond", type=int, help="nombre maximal d'appels au modèle")
+    parser.add_argument("--preferences", action="store_true",
+                        help="lot 4d : 5 profils de preferences_ajoutees.json, choix final sans puis avec préférences")
     args = parser.parse_args()
+    if args.preferences:
+        comparer_preferences(args.plafond)
+        return
 
     profils = json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]
     if args.avec_longs:

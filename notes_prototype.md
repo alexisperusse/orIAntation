@@ -502,6 +502,45 @@ Petite correction de la vérification de l'explication du choix final (voir « L
 - Copier la description garantit des mots de la bonne profession, mais le lien avec la citation peut être faible. Exemple : « je compose de la musique électronique » avec une profession de graphisme.
 - La vérification ne contrôle que la citation, pas la qualité du lien. À regarder dans le navigateur ou dans le rapport.
 
+## Lot 4d, 25 novembre
+
+Préférences de travail (écran 5) dans le choix final, comme contexte secondaire, et trois finitions. Un commit par partie.
+
+### Ce qui a changé
+
+- **A** (`117bcc1`).
+  - `llm.message_choix()` ajoute une rubrique « Préférences de travail (contexte secondaire) » avec l'environnement, le rythme et les valeurs importantes.
+  - `llm.preferences_donnees()` retire « Peu importe » et les champs vides. Si rien n'est donné, la rubrique n'apparaît pas.
+  - `app.preferences_travail()` lit l'écran 5. La clé du cache du choix final est le texte exact envoyé, qui contient maintenant les préférences : changer une préférence refait l'appel.
+- **B** (`4a9cc85`). Nouvelles consignes du choix final :
+  - les préférences servent seulement à départager, et n'écartent jamais une profession à elles seules ;
+  - aucune condition de travail (télétravail, rythme, stress, horaires) si elle n'est pas dans la description ;
+  - une valeur peut être mentionnée en une demi-phrase si elle correspond clairement ;
+  - verbes au singulier après « ce métier ».
+  - Exemple inventé : un moniteur aquatique et des cours de natation.
+- **C** (`9f4bb00`). Consentement : « tes préférences de travail » ajouté à la liste de ce qui est envoyé.
+- **D** (`f02aee1`).
+  - **Guillemets :** dans le « Pourquoi : » affiché, la citation du début est remise entre « » avec des espaces insécables (`interface.guillemets_francais`). La vérification ne change pas. L'échappement (`_e`) garde maintenant les espaces insécables.
+  - **En-tête de la section « Ce que nous avons compris » :** hauteur de ligne fixe, chevron en bloc, et aucune marge de Streamlit autour du bloc. Je n'ai pas pu vérifier la cause exacte du décalage sans navigateur.
+- **E** : 5 profils (1, 2, 4, 5 et 6) avec des préférences inventées dans `profils_dev/preferences_ajoutees.json`. `rejouer.py --preferences --plafond 25` passe chaque profil une fois sans préférences et une fois avec, sur le même découpage.
+
+**Tests hors ligne :** 278 en tout, tous réussis. 31 sont dans le nouveau `scripts/tester_lot4d.py`.
+
+### Mesure (`profils_dev/rejeu_2026-11-25_preferences.md`, 19 appels, aucun bloqué)
+
+Les chiffres ont été relus à la main : les premiers comptes automatiques se trompaient (voir le rapport).
+
+| | Sans préférences | Avec préférences |
+|---|---|---|
+| Retours aux règles (citation introuvable après 2 essais) | 1 sur 5 (profil 4) | 2 sur 5 (profils 4 et 5) |
+| Conditions de travail écrites par le modèle | 1 sur 20 (dans la description) | 1 sur 15 (dans la description) |
+| ... hors de la description de la profession | 0 | 0 |
+| Verbe au pluriel après « ce métier » | 5 sur 20 | 3 sur 15 |
+
+- **Les 5 professions changent pour 3 profils sur 3 comparables.** Profil 1 : 3 professions changent, vers les technologies (télétravail, innovation). Profils 2 et 6 : 1 profession change.
+- **Retours aux règles :** 3 sur 10, contre 0 sur 12 au lot 4c2. Les profils 4 et 5 donnaient des réponses valides au lot 4c2. La réponse refusée n'était pas gardée par le script, donc la citation fautive n'est pas connue.
+- **Verbes au pluriel :** la consigne ne suffit pas. Le modèle recopie encore « planifient, organisent, dirigent… » de la description.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
