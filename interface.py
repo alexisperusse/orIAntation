@@ -22,6 +22,7 @@ Contrastes vérifiés (norme WCAG, minimum 4,5 pour le texte) :
 
 import base64
 import os
+import re
 from functools import lru_cache
 from html import escape
 from pathlib import Path
@@ -245,8 +246,10 @@ header[data-testid="stHeader"] { background: transparent; }
     outline-offset: 3px;
     box-shadow: 0 0 0 3px #ffffff;
 }
-.stApp [class*="st-key-bouton_suivant"],
-.stApp [class*="st-key-bouton_suivant"] .stButton { display: flex; justify-content: flex-end; }
+/* Boutons du formulaire : la rangée « navigation » (st.container horizontal, « distribute »)
+   met « Précédent » à gauche et « Suivant » à droite ; on garde la rangée sur une seule ligne. */
+.stApp .st-key-navigation { flex-wrap: nowrap; justify-content: space-between; }
+.stApp .st-key-navigation > div { width: auto; flex: none; }
 
 /* ---------- Étiquettes en pilule des résultats ---------- */
 .oria-pilule {
@@ -261,38 +264,60 @@ header[data-testid="stHeader"] { background: transparent; }
 /* ---------- Cartes des résultats ----------
    Même carte blanche (st-key-carte…) et même marge intérieure pour les 5 professions et
    pour « Ce que nous avons compris ». Le contenu est un seul bloc HTML par carte. */
-.stApp .oria-carte, .stApp .oria-compris { display: block; margin: 0; }
+.stApp .oria-carte, .stApp .oria-compris { display: block; margin: 0; padding: 0; }
+/* Remise à zéro des marges des paragraphes. Les règles plus bas commencent par
+   « .stApp .oria-carte .classe » : elles sont plus précises que cette remise à zéro et
+   l'emportent (lot 4c : avant, la remise à zéro écrasait les espaces sous le titre). */
 .stApp .oria-carte p, .stApp .oria-compris p { margin: 0 !important; }
 .stApp .oria-carte .oria-pilule { margin-bottom: 0.9rem; }
-.stApp .oria-carte-titre {
+.stApp .oria-carte .oria-carte-titre {
     color: #002855; font-weight: 600; font-size: 1.45rem; line-height: 1.25;
-    margin: 0 0 1rem !important;
+    margin: 0 0 0.75rem !important;            /* environ 12 px avant « Pourquoi » */
 }
-.stApp .oria-pourquoi {
+.stApp .oria-carte .oria-pourquoi {
     background: #e8f1fa; border-left: 4px solid #0072ce;
-    padding: 0.75rem 1rem; margin: 0 0 1.1rem !important;
+    padding: 0.75rem 1rem; margin: 0 0 1rem !important;
     color: #161616; line-height: 1.5;
 }
-.stApp .oria-pourquoi strong { color: #002855; }
-.stApp .oria-carte-description { line-height: 1.6; margin: 0 0 1.1rem !important; }
-.stApp .oria-carte-details { color: #4b5563; font-size: 0.9rem; line-height: 1.55; }
+.stApp .oria-carte .oria-pourquoi strong { color: #002855; }
+.stApp .oria-carte .oria-carte-description { line-height: 1.6; margin: 0 !important; }
+.stApp .oria-carte .oria-suite-texte { margin: 0.6rem 0 0 !important; }
+
+/* « Lire la suite » : <details> natif, même chevron que la section « Ce que nous avons compris » */
+.stApp .oria-carte .oria-suite { margin: 0.5rem 0 0; padding: 0; border: 0; background: none; }
+.stApp .oria-carte .oria-suite summary {
+    display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; list-style: none;
+    color: #002855; font-weight: 600; font-size: 0.95rem; padding: 0;
+}
+.stApp .oria-suite summary::-webkit-details-marker { display: none; }
+.stApp .oria-suite summary:focus-visible { outline: 3px solid #002855; outline-offset: 3px; }
+.stApp .oria-suite[open] > summary .oria-chevron { transform: rotate(180deg); }
+
+/* Appellations et domaine : sous un fin filet gris, petit texte gris, étiquette en gras */
+.stApp .oria-carte .oria-carte-details {
+    border-top: 1px solid #e4e8ee; margin-top: 1.1rem; padding-top: 0.9rem;
+    display: flex; flex-direction: column; gap: 0.45rem;
+    color: #4b5563; font-size: 0.9rem; line-height: 1.5;
+}
+.stApp .oria-carte .oria-carte-details strong { color: #4b5563; font-weight: 600; }
 
 /* Section « Ce que nous avons compris » (<details> natif, chevron en SVG) */
+.stApp details.oria-compris { border: 0; background: none; }
 .stApp .oria-compris summary {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    cursor: pointer; list-style: none;
+    cursor: pointer; list-style: none; padding: 0; margin: 0;
 }
 .stApp .oria-compris summary::-webkit-details-marker { display: none; }
 .stApp .oria-compris summary:focus-visible { outline: 3px solid #002855; outline-offset: 4px; }
 .stApp .oria-compris-titre { color: #002855; font-weight: 600; font-size: 1.2rem; }
 .stApp .oria-chevron { transition: transform 0.15s ease; }
-.stApp .oria-compris[open] .oria-chevron { transform: rotate(180deg); }
-.stApp .oria-compris-intro { margin: 1rem 0 0.75rem !important; }
+.stApp .oria-compris[open] > summary .oria-chevron { transform: rotate(180deg); }
+.stApp .oria-compris .oria-compris-intro { margin: 1.1rem 0 0.8rem !important; }
 .stApp .oria-compris-liste { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; }
 .stApp .oria-compris-liste li { margin: 0; }
 .stApp .oria-compris-piste { display: block; font-weight: 600; color: #002855; }
 .stApp .oria-compris-citation { display: block; color: #4b5563; font-size: 0.92rem; }
-.stApp .oria-compris-message { color: #4b5563; font-size: 0.88rem; margin-top: 1rem !important; }
+.stApp .oria-compris .oria-compris-message { color: #4b5563; font-size: 0.88rem; margin-top: 1rem !important; }
 
 /* ---------- Pied de page ---------- */
 .oria-pied {
@@ -541,22 +566,44 @@ def _e(texte):
     return escape(" ".join(str(texte or "").split()), quote=True)
 
 
+PHRASES_VISIBLES = 2  # phrases de la description montrées avant « Lire la suite »
+
+
+def couper_description(texte, nombre=PHRASES_VISIBLES):
+    """(début, reste) : les `nombre` premières phrases, puis la suite ("" si la description est courte).
+
+    Une phrase finit par . ! ou ? suivi d'une espace et d'une majuscule (ou d'un guillemet).
+    """
+    texte = " ".join(str(texte or "").split())
+    phrases = re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Ý«])", texte) if texte else []
+    return " ".join(phrases[:nombre]), " ".join(phrases[nombre:])
+
+
 def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine):
-    """Contenu d'une carte : pastille, titre, « Pourquoi : », description, puis détails en gris."""
+    """Contenu d'une carte : pastille, titre, « Pourquoi : », description (deux phrases, puis
+    « Lire la suite » si elle est plus longue), puis appellations et domaine sous un filet gris."""
     pourquoi = (
         f'<p class="oria-pourquoi"><strong>Pourquoi :</strong> {_e(explication)}</p>' if explication else ""
     )
+    debut, reste = couper_description(description)
+    suite = (
+        '<details class="oria-suite">'
+        f'<summary><span>Lire la suite</span>{CHEVRON}</summary>'
+        f'<p class="oria-carte-description oria-suite-texte">{_e(reste)}</p></details>'
+        if reste else ""
+    )
     details = []
     if appellations:
-        details.append(f"Exemples d'appellations d'emploi : {_e(' ; '.join(appellations))}")
-    details.append(f"Domaine : {_e(domaine)}")
+        details.append(f"<p><strong>Exemples d'appellations d'emploi :</strong> {_e(' ; '.join(appellations))}</p>")
+    details.append(f"<p><strong>Domaine :</strong> {_e(domaine)}</p>")
     return (
         '<article class="oria-carte">'
         + pilule(etiquette_classe, _e(etiquette_texte))
         + f'<p class="oria-carte-titre" role="heading" aria-level="3">{_e(titre)}</p>'
         + pourquoi
-        + f'<p class="oria-carte-description">{_e(description)}</p>'
-        + '<p class="oria-carte-details">' + "<br>".join(details) + "</p>"
+        + f'<p class="oria-carte-description">{_e(debut)}</p>'
+        + suite
+        + '<div class="oria-carte-details">' + "".join(details) + "</div>"
         + "</article>"
     )
 

@@ -87,9 +87,10 @@ def tests_d():
     ordre = [carte.index(m) for m in ('class="oria-pilule', 'class="oria-carte-titre"', 'class="oria-pourquoi"',
                                       'class="oria-carte-description"', 'class="oria-carte-details"')]
     verifier("ordre : pastille, titre, « Pourquoi : », description, détails", ordre == sorted(ordre), ordre)
+    # Lot 4c : deux paragraphes, étiquettes en gras.
     verifier("appellations et domaine dans les détails en petit et en gris",
-             "Exemples d&#x27;appellations d&#x27;emploi : comptable agréé ; vérificateur<br>Domaine : Comptabilité" in carte
-             or "Exemples d'appellations d'emploi : comptable agréé ; vérificateur<br>Domaine : Comptabilité" in carte, carte)
+             "<p><strong>Exemples d'appellations d'emploi :</strong> comptable agréé ; vérificateur</p>"
+             "<p><strong>Domaine :</strong> Comptabilité</p>" in carte, carte)
     verifier("« Pourquoi : » mis en valeur (fond bleu pâle et barre à gauche)",
              re.search(r"\.oria-pourquoi \{[^}]*background: #e8f1fa; border-left: 4px solid #0072ce", interface.CSS))
     sans = interface.carte_profession("piste", "Piste moins évidente", "Comptable", None, "Description.", [], "Comptabilité")

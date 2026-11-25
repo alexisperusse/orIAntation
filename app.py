@@ -187,10 +187,9 @@ def suivant_interets():
 
 
 def boutons_navigation(numero, suivant_permis=True):
-    colonne_gauche, colonne_droite = st.columns(2)
-    with colonne_gauche:
+    # Une rangée « distribuée » : « Précédent » collé à gauche, « Suivant » collé à droite du cadre.
+    with st.container(horizontal=True, horizontal_alignment="distribute", key="navigation"):
         st.button("Précédent", on_click=aller_a, args=(numero - 1,), key="bouton_precedent")
-    with colonne_droite:
         if numero == 2:  # intérêts : bouton toujours actif, la vérification se fait au clic
             au_clic, arguments = suivant_interets, ()
         else:
