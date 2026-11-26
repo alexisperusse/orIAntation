@@ -785,6 +785,36 @@ Données de marché (F5), **affichées seulement** : elles ne changent ni la rec
 - la note des sources au bas de la page.
 
 
+## Lot 5b, 25 novembre
+
+Rapport interne des votes « Utile » / « Pas utile ». Aucun appel au modèle.
+
+### Décision
+
+**Les votes ne modifient jamais le modèle, la recherche, le classement ni les consignes.** Ils servent seulement à informer l'équipe du produit.
+
+**Raison :** des votes peuvent être donnés au hasard, comme l'a signalé le professeur (un étudiant qui clique pour voir, un kiosque laissé ouvert). Si les votes changeaient les résultats, quelques clics au hasard suffiraient à déplacer des professions pour tout le monde. L'équipe lit donc le rapport et décide elle-même.
+
+### Ce qui a changé
+
+- **`scripts/rapport_votes.py`** (`b2eff48`) lit `evaluation/retroaction.csv`, sans jamais le modifier, et affiche :
+  - le total des votes et la part de « Pas utile » ;
+  - par profession : le titre (pris dans `professions.csv`), le nombre de votes et la part de « Pas utile ». La mention « à revoir par l'équipe » apparaît à partir de 5 votes et au-delà de 60 % de « Pas utile » ;
+  - la même chose par étiquette de carte ;
+  - les rafales suspectes : 10 votes ou plus en moins de 60 secondes, avec leur heure, marquées « votes possiblement au hasard ». Les rafales qui se chevauchent sont réunies.
+  - Un fichier absent ou vide, ou une ligne illisible (comptée), ne cause aucune erreur.
+- **Commande :** `python scripts/rapport_votes.py`. On peut aussi donner un autre fichier en argument.
+- **Garde-fou** (`scripts/tester_lot5b.py`, 21 tests) :
+  - ni `llm.py` ni `recherche.py` ne mentionnent le fichier des votes ;
+  - `app.py` ouvre ce fichier une seule fois, en ajout, jamais en lecture ;
+  - aucun fichier de l'application n'importe le rapport, et les consignes ne parlent pas des votes ;
+  - le rapport est testé sur de petits fichiers temporaires : rafale détectée, profession signalée, moins de 5 votes non signalé, fichier absent, fichier jamais modifié.
+- `tester_lot5.py` vérifiait que le vrai fichier de votes n'existait pas. Il existe maintenant (votes donnés dans le navigateur) : le test vérifie plutôt que les tests ne le modifient pas.
+
+**Tests hors ligne :** 410 en tout, tous réussis.
+
+**Sur le fichier actuel :** 5 votes, 0 « Pas utile », 1 vote par profession (Actuaire, Analyste en placements, Analyste financier, Directeur financier, Économiste), aucune profession à revoir, aucune rafale.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

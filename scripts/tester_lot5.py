@@ -21,6 +21,8 @@ sys.path.insert(0, str(RACINE / "scripts"))
 DOSSIER = tempfile.mkdtemp(prefix="oria_votes_")
 FICHIER = Path(DOSSIER) / "evaluation" / "retroaction.csv"
 os.environ["ORIATATION_RETROACTION"] = str(FICHIER)  # avant tout lancement de app.py
+VRAI_FICHIER = RACINE / "evaluation" / "retroaction.csv"
+CONTENU_AVANT = VRAI_FICHIER.read_bytes() if VRAI_FICHIER.exists() else None  # pour vérifier qu'il n'a pas bougé
 
 import interface  # noqa: E402
 import llm  # noqa: E402
@@ -146,7 +148,8 @@ def tests_fichier():
     gitignore = (RACINE / ".gitignore").read_text(encoding="utf-8")
     verifier("evaluation/retroaction.csv est dans .gitignore", "evaluation/retroaction.csv" in gitignore.splitlines())
     verifier("le vrai fichier de votes n'a pas été touché par ces tests",
-             str(FICHIER).startswith(DOSSIER) and not (RACINE / "evaluation" / "retroaction.csv").exists())
+             str(FICHIER).startswith(DOSSIER)
+             and (VRAI_FICHIER.read_bytes() if VRAI_FICHIER.exists() else None) == CONTENU_AVANT)
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=60)
