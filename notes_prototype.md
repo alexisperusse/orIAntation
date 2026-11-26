@@ -718,6 +718,32 @@ Texte de l'étudiant, puis questions obtenues (guillemets tels que le modèle le
 - **Questions déjà répondues dans le texte :** aucune.
 - **Défaut restant :** la question du texte contradictoire cite deux longs passages (plus de 5 mots), et dépasse 25 mots.
 
+## Lot 6, 25 novembre
+
+Données de marché (F5), **affichées seulement** : elles ne changent ni la recherche, ni le choix final, ni les consignes. Aucun appel au modèle. Un commit par partie.
+
+### A. Contrôle des deux fichiers (sans rien modifier)
+
+**Fichiers sources** (dans `Data/marche/`, jamais modifiés) :
+- `perspectives_emploi_quebec_2024_2028.csv` (Données Québec). Colonnes : `Code_Region, Nom_Region, Code_CNP_2021, Titre_CNP_2021, FEER, emploi_estime_2023, Diagnostic_2028`. 516 lignes « Ensemble du Québec » (`Code_Region = 400`), une par code CNP.
+- `salaires_guichet_emplois_2026.csv` (Guichet Emplois, 18 Mo). Colonnes utiles : `NOC_CNP` (préfixe `NOC_`), `prov`, `ER_Code_Code_RE`, `Median_Wage_Salaire_Median`, `Reference_Period`, `Annual_Wage_Flag_Salaire_annuel` (1 = annuel, 0 = horaire). **Le Québec entier est la ligne `prov = QC` et `ER_Code_Code_RE = ER24`** : les autres lignes QC sont les 17 régions économiques. Le Canada est `prov = NAT`.
+
+**Correspondance :** le code de `data_prototype/professions.csv` est le code SIPeC (par exemple `10010.00`). Ses 5 premiers chiffres sont le code CNP 2021. Les 118 professions ont 94 codes à 5 chiffres différents, car certaines partagent un code (par exemple Analyste financier et Analyste en placements, 11101).
+
+| Compte | Professions sur 118 |
+|---|---|
+| Trouvées dans les deux fichiers | **118** |
+| Dans un seul fichier | 0 |
+| Dans aucun | 0 |
+| Sans salaire médian au Québec | **2** : Cadre supérieur, services financiers et aux entreprises ; Cadre supérieur, santé, enseignement et services sociaux. Une médiane canadienne existe pour les deux, mais elle n'est **pas** utilisée. |
+| Diagnostic « Non publié » | **10** |
+| Salaire médian au Québec **et** diagnostic publié | **108** (au-dessus du seuil de 80 : on continue) |
+
+- **Diagnostics des 118 :** Équilibre 62, Léger déficit 40, Non publié 10, Déficit 4, Léger surplus 2. Aucun « Surplus ».
+- **Unité du salaire au Québec :** horaire pour 115 professions, annuel pour 1.
+- **Période de référence :** 2024-2025 pour 115, 2021 pour 1.
+- Les majuscules du fichier varient (« Léger Déficit » et « Léger déficit ») : l'affichage les uniformise.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
