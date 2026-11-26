@@ -31,6 +31,8 @@ NOMBRE_ECRANS_FORMULAIRE = 6
 
 # Liens externes (s'ouvrent dans un nouvel onglet). Académos : mentorat en ligne, sous chaque carte.
 URL_ACADEMOS = "https://academos.qc.ca"
+# Bannière « Ta prochaine étape » : Service de gestion de carrière de HEC Montréal.
+URL_GESTION_CARRIERE = "https://www.hec.ca/etudiants/soutien-ressources/gestion-carriere/index.html"
 
 # Rétroaction (lot 5) : une ligne par vote. Aucun texte de l'étudiant, aucune piste, aucune explication.
 # La variable ORIATATION_RETROACTION permet de tester sans toucher au vrai fichier.
@@ -755,7 +757,7 @@ def afficher_resultats():
         st.button("Recommencer à zéro", on_click=recommencer_a_zero, type="primary",
                   key="bouton_recommencer", width="stretch")
 
-    html(interface.banniere_fin())
+    html(interface.banniere_fin(URL_GESTION_CARRIERE))
 
 
 # Style et pied de page : du HTML fixe, sans aucune donnée de l'étudiant.

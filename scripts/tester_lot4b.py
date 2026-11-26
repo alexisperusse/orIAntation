@@ -120,7 +120,7 @@ def tests_d():
     finally:
         llm.demander = original
     app = (RACINE / "app.py").read_text(encoding="utf-8")
-    fin = app[app.index("Trois colonnes de même largeur"):app.index("html(interface.banniere_fin())")]
+    fin = app[app.index("Trois colonnes de même largeur"):app.index("html(interface.banniere_fin(")]
     verifier("trois colonnes de même largeur, trois boutons qui remplissent leur colonne",
              "st.columns(3)" in fin and fin.count('width="stretch"') == 3)
     verifier("le bouton « Recommencer à zéro » n'est plus poussé à droite (clé hors de « bouton_suivant »)",

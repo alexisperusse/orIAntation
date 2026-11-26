@@ -179,6 +179,14 @@ header[data-testid="stHeader"] { background: transparent; }
 }
 .oria-banniere-fin .oria-phrase { font-size: 1.3rem; font-weight: 600; margin: 0; max-width: 30rem; }
 
+/* Bannière cliquable (lot 5) : texte blanc gardé, « Voir les services » souligné au survol et au clavier */
+.stApp a.oria-banniere-lien, .stApp a.oria-banniere-lien:hover { display: block; text-decoration: none; color: #ffffff !important; }
+.stApp a.oria-banniere-lien * { color: #ffffff !important; }
+.oria-banniere-fin .oria-voir { font-size: 0.85rem; margin: 0.6rem 0 0 !important; text-decoration: underline; }
+.stApp a.oria-banniere-lien:hover .oria-voir { text-decoration-thickness: 2px; }
+.stApp a.oria-banniere-lien:focus-visible { outline: 3px solid #002855; outline-offset: 4px; }
+.stApp a.oria-banniere-lien .oria-banniere { margin-bottom: 0; cursor: pointer; }
+
 /* ---------- En-tête compact (écrans 1 à 6 et résultats) ---------- */
 .oria-entete {
     display: flex; align-items: center; gap: 1.1rem;
@@ -467,19 +475,30 @@ def parcours(etape_courante, titre):
     )
 
 
-def banniere_fin():
+def banniere_fin(url=None):
+    """Bannière « Ta prochaine étape ». Avec une adresse (lot 5), toute la bannière est un lien qui
+    s'ouvre dans un nouvel onglet, avec « Voir les services » en petit sous le texte."""
     logo = _logo(30) or '<span class="oria-nom">orIAtation</span>'
-    return (
+    voir = (
+        '<p class="oria-voir">Voir les services<span class="oria-cache"> (s\'ouvre dans un nouvel onglet)</span></p>'
+        if url else ""
+    )
+    banniere = (
         '<section class="oria-banniere oria-banniere-fin">'
         + _photo(PHOTO_FIN, TEXTE_ALT_FIN)
         + '<div class="oria-voile"></div>'
         '<div class="oria-contenu"><div>'
         '<p class="oria-surtitre">Ta prochaine étape</p>'
         '<p class="oria-phrase">En parler avec un conseiller du Service de gestion de carrière.</p>'
-        "</div>"
+        + voir
+        + "</div>"
         + logo
         + "</div></section>"
     )
+    if not url:
+        return banniere
+    return (f'<a class="oria-banniere-lien" href="{escape(url, quote=True)}" target="_blank" '
+            f'rel="noopener noreferrer">{banniere}</a>')
 
 
 def pied_de_page():
