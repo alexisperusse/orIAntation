@@ -1,0 +1,1208 @@
+{
+  "source": "profils_etudiants_evaluation 2.docx",
+  "nombre": 30,
+  "profils": [
+    {
+      "numero": "1",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "très court",
+      "langue": "Français familier",
+      "type": "clair",
+      "annee": "1re année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "J'aime organiser du monde pis faire avancer des projets.",
+      "experiences": "Comité de bal au cégep.",
+      "competences": [
+        "Travail d’équipe",
+        "Organisation et gestion du temps",
+        "Leadership"
+      ],
+      "autre_competence": "",
+      "environnement": "Hybride",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Autonomie",
+        "Évolution rapide de carrière"
+      ],
+      "a_eviter": "Rester seul devant un écran toute la journée.",
+      "professions_attendues": [
+        "Planificateur de congrès et d’événements",
+        "Professionnel des services-conseils en gestion",
+        "Agent d’administration"
+      ],
+      "pistes_acceptables": [
+        "Coordonnateur de la logistique de la production"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Ses intérêts portent surtout sur la coordination, l’action et le travail d’équipe. Les choix proposés mobilisent l’organisation sans exiger une spécialisation déjà arrêtée.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "2",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "très court",
+      "langue": "Français avec fautes",
+      "type": "vague",
+      "annee": "1re année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer.",
+      "experiences": "",
+      "competences": [
+        "Communication orale",
+        "Travail d’équipe"
+      ],
+      "autre_competence": "",
+      "environnement": "Bureau",
+      "rythme": "Peu importe",
+      "valeurs": [
+        "Équilibre vie travail",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Trop de maths.",
+      "professions_attendues": [
+        "Agent d’administration",
+        "Superviseur du service à la clientèle (sauf finance)",
+        "Adjoint de direction"
+      ],
+      "pistes_acceptables": [
+        "Planificateur de congrès et d’événements"
+      ],
+      "professions_a_eviter": [
+        "Actuaire",
+        "Statisticien"
+      ],
+      "pourquoi": "Le profil est peu différencié, mais les compétences relationnelles et la recherche de stabilité orientent vers des fonctions générales de coordination et de service. Les professions très quantitatives contredisent son rejet des mathématiques.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "3",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "très court",
+      "langue": "Français",
+      "type": "intérêts multiples",
+      "annee": "1re année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "Finance, cinéma et écrire des histoires.",
+      "experiences": "Petit balado de critiques de films.",
+      "competences": [
+        "Rédaction",
+        "Créativité",
+        "Analyse de données"
+      ],
+      "autre_competence": "",
+      "environnement": "Télétravail",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Innovation",
+        "Rémunération"
+      ],
+      "a_eviter": "",
+      "professions_attendues": [
+        "Producteur de films, télévision, radio et jeux vidéo",
+        "Professionnel en publicité, marketing et relations publiques",
+        "Analyste financier",
+        "Rédacteur (non technique)"
+      ],
+      "pistes_acceptables": [
+        "Directeur d’édition, de cinéma ou d’arts de la scène"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Le profil combine un intérêt financier avec la création de contenu et le cinéma. La production audiovisuelle et les communications constituent le meilleur pont, tandis que l’analyse financière conserve son autre intérêt majeur.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "4",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "très court",
+      "langue": "English",
+      "type": "contradictoire",
+      "annee": "1re année",
+      "specialisation": "Je ne sais pas encore",
+      "interets": "I love data, but I don't want to spend much time with numbers.",
+      "experiences": "Helped run a student gaming club.",
+      "competences": [
+        "Creativity",
+        "Teamwork",
+        "Programming or digital tools"
+      ],
+      "autre_competence": "Level design basics",
+      "environnement": "Hybrid",
+      "rythme": "Fast-paced",
+      "valeurs": [
+        "Innovation",
+        "Work-life balance"
+      ],
+      "a_eviter": "Repetitive reporting and hard selling.",
+      "professions_attendues": [
+        "Spécialiste des systèmes commerciaux",
+        "Concepteur de sites Web",
+        "Producteur de films, télévision, radio et jeux vidéo"
+      ],
+      "pistes_acceptables": [
+        "Professionnel des services-conseils en gestion"
+      ],
+      "professions_a_eviter": [
+        "Statisticien",
+        "Actuaire"
+      ],
+      "pourquoi": "The student likes technology and data conceptually but rejects number-heavy work. Business systems and web design preserve the digital interest while relying more on problem solving, user needs and creativity.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "5",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "très court",
+      "langue": "Français familier",
+      "type": "intérêts hors gestion",
+      "annee": "2e année",
+      "specialisation": "Marketing",
+      "interets": "Le sport, TikTok pis les événements.",
+      "experiences": "Coach adjoint de soccer.",
+      "competences": [
+        "Communication orale",
+        "Créativité",
+        "Travail d’équipe"
+      ],
+      "autre_competence": "",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Innovation",
+        "Autonomie"
+      ],
+      "a_eviter": "Une job plate 9 à 5.",
+      "professions_attendues": [
+        "Professionnel en publicité, marketing et relations publiques",
+        "Planificateur de congrès et d’événements",
+        "Expert-conseil en programmes sportifs et de loisirs",
+        "Superviseur de programmes de sports et de loisirs"
+      ],
+      "pistes_acceptables": [
+        "Directeur de programmes de sports et de loisirs"
+      ],
+      "professions_a_eviter": [
+        "Technicien en comptabilité et teneur de livres"
+      ],
+      "pourquoi": "Le marketing sportif et l’événementiel relient directement ses intérêts à sa formation. Son expérience d’encadrement sportif rend aussi crédibles les rôles de programmes et de loisirs.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "6",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "très court",
+      "langue": "Français",
+      "type": "« ce que je ne veux pas » très présent",
+      "annee": "2e année",
+      "specialisation": "Gestion des ressources humaines",
+      "interets": "Aider les gens au travail.",
+      "experiences": "Accueil dans une clinique.",
+      "competences": [
+        "Communication orale",
+        "Organisation et gestion du temps"
+      ],
+      "autre_competence": "",
+      "environnement": "Hybride",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Équilibre vie travail",
+        "Stabilité d’emploi",
+        "Impact social"
+      ],
+      "a_eviter": "Pas de vente, pas de commissions, pas de chiffres, pas de compétition interne.",
+      "professions_attendues": [
+        "Professionnel en ressources humaines",
+        "Agent des ressources humaines et de recrutement",
+        "Conseiller en développement de carrière et en orientation"
+      ],
+      "pistes_acceptables": [
+        "Planificateur de services sociaux"
+      ],
+      "professions_a_eviter": [
+        "Représentant des ventes financières",
+        "Négociateur en valeurs"
+      ],
+      "pourquoi": "Les choix respectent son intérêt pour l’accompagnement et son refus explicite des fonctions commerciales ou quantitatives. Les ressources humaines et l’orientation offrent un cadre relationnel plus stable.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "7",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "clair",
+      "annee": "2e année",
+      "specialisation": "Finance",
+      "interets": "J'aime comparer des entreprises et comprendre ce qui explique leurs résultats. Je suis particulièrement intéressé par l'évaluation, les marchés et les décisions d'investissement à long terme.",
+      "experiences": "J'ai participé au fonds étudiant de mon cégep et je suis maintenant membre d'un club de finance. Je fais aussi un petit portefeuille fictif pour tester mes analyses.",
+      "competences": [
+        "Analyse de données",
+        "Résolution de problèmes",
+        "Rédaction",
+        "Organisation et gestion du temps"
+      ],
+      "autre_competence": "Excel avancé",
+      "environnement": "Bureau",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Rémunération",
+        "Évolution rapide de carrière"
+      ],
+      "a_eviter": "La vente au détail de produits financiers et les rôles où l'objectif principal est de solliciter des clients.",
+      "professions_attendues": [
+        "Analyste en placements",
+        "Analyste financier",
+        "Expert en évaluation d’entreprise",
+        "Preneur ferme"
+      ],
+      "pistes_acceptables": [
+        "Investigateur financier"
+      ],
+      "professions_a_eviter": [
+        "Représentant des ventes financières"
+      ],
+      "pourquoi": "Le profil correspond précisément à l’analyse fondamentale, à l’évaluation et aux marchés de capitaux. La vente financière est exclue parce que l’étudiant recherche un travail d’analyse plutôt qu’un rôle de sollicitation.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "8",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français familier",
+      "type": "vague",
+      "annee": "2e année",
+      "specialisation": "Management",
+      "interets": "Je suis pas fixé. J'aime quand même travailler avec du monde, régler des problèmes pis avoir des journées qui se ressemblent pas trop.",
+      "experiences": "J'ai travaillé dans une épicerie et j'ai formé deux nouveaux employés. À l'école, je prends souvent la coordination quand personne veut le faire.",
+      "competences": [
+        "Travail d’équipe",
+        "Communication orale",
+        "Résolution de problèmes",
+        "Leadership"
+      ],
+      "autre_competence": "",
+      "environnement": "Hybride",
+      "rythme": "Peu importe",
+      "valeurs": [
+        "Autonomie",
+        "Équilibre vie travail"
+      ],
+      "a_eviter": "Je veux pas une job 100 % chiffres.",
+      "professions_attendues": [
+        "Professionnel des services-conseils en gestion",
+        "Agent d’administration",
+        "Superviseur du service à la clientèle (sauf finance)",
+        "Professionnel en ressources humaines"
+      ],
+      "pistes_acceptables": [
+        "Directeur de la restauration et des services alimentaires"
+      ],
+      "professions_a_eviter": [
+        "Actuaire"
+      ],
+      "pourquoi": "Malgré des intérêts vagues, ses comportements montrent un goût pour la coordination, la résolution de problèmes et l’encadrement. Les choix restent généralistes et compatibles avec une spécialisation en management.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "9",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "intérêts multiples",
+      "annee": "2e année",
+      "specialisation": "Comptabilité professionnelle",
+      "interets": "J'apprécie la rigueur de la comptabilité, mais je suis aussi passionné par la musique et l'organisation de spectacles. J'aimerais trouver un emploi qui me permette de comprendre les finances d'une organisation culturelle.",
+      "experiences": "Je tiens la comptabilité d'un petit ensemble musical étudiant et j'aide à préparer ses demandes de financement. J'ai également travaillé comme commis aux comptes payables l'été dernier.",
+      "competences": [
+        "Analyse de données",
+        "Organisation et gestion du temps",
+        "Rédaction",
+        "Résolution de problèmes"
+      ],
+      "autre_competence": "Connaissance de QuickBooks",
+      "environnement": "Hybride",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Stabilité d’emploi",
+        "Impact social"
+      ],
+      "a_eviter": "Un poste sans aucun contact avec les projets ou les équipes que les chiffres représentent.",
+      "professions_attendues": [
+        "Comptable",
+        "Vérificateur",
+        "Technicien en comptabilité et teneur de livres",
+        "Expert en évaluation d’entreprise"
+      ],
+      "pistes_acceptables": [
+        "Directeur d’édition, de cinéma ou d’arts de la scène"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "La comptabilité demeure l’ancrage principal, avec une application possible dans les organisations culturelles. La direction artistique est une piste de long terme surprenante, défendable seulement si l’étudiant développe une expérience importante en gestion culturelle.",
+      "revise": "oui — remplacement de « Directeur financier » par « Expert en évaluation d’entreprise »"
+    },
+    {
+      "numero": "10",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français avec fautes",
+      "type": "contradictoire",
+      "annee": "2e année",
+      "specialisation": "Gestion des opérations et de la logistique",
+      "interets": "J'aime quand tout est organiser et optimisé. Par contre je déteste les imprévus et je veux pas avoir à gérer des urgences ou des fournisseur en retard.",
+      "experiences": "J'ai fait un stage dans un entrepot. Je fesais des suivis d'inventaire et des horaires, mais les changements de dernière minute me stressait.",
+      "competences": [
+        "Organisation et gestion du temps",
+        "Analyse de données",
+        "Résolution de problèmes"
+      ],
+      "autre_competence": "",
+      "environnement": "Bureau",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Stabilité d’emploi",
+        "Équilibre vie travail"
+      ],
+      "a_eviter": "Les appels urgents, les horaires de nuit et les opérations 24/7.",
+      "professions_attendues": [
+        "Agent en approvisionnement et aux achats",
+        "Acheteur des commerces de détail et de gros",
+        "Coordonnateur de la logistique de la production"
+      ],
+      "pistes_acceptables": [
+        "Agent d’administration"
+      ],
+      "professions_a_eviter": [
+        "Coordonnateur de la logistique du transport",
+        "Directeur des opérations du transport"
+      ],
+      "pourquoi": "Son attrait pour l’optimisation concorde avec sa spécialisation, mais son aversion aux urgences limite plusieurs rôles logistiques. Les achats et la planification de production peuvent être plus prévisibles que le transport en temps réel.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "11",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français",
+      "type": "intérêts hors gestion",
+      "annee": "2e année",
+      "specialisation": "Entrepreneuriat",
+      "interets": "Je joue et je crée des petits jeux vidéo. J'aime surtout imaginer le concept, parler aux joueurs et trouver comment un projet pourrait devenir viable.",
+      "experiences": "J'ai fait un prototype avec deux amis pendant un game jam. Je me suis occupé du calendrier, des tests avec les joueurs et de la page de présentation.",
+      "competences": [
+        "Créativité",
+        "Gestion de projet",
+        "Programmation ou outils numériques",
+        "Communication orale"
+      ],
+      "autre_competence": "Prototypage de jeux",
+      "environnement": "Hybride",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Innovation",
+        "Autonomie"
+      ],
+      "a_eviter": "Faire uniquement du code toute la journée ou vendre un produit auquel je ne crois pas.",
+      "professions_attendues": [
+        "Producteur de films, télévision, radio et jeux vidéo",
+        "Professionnel en publicité, marketing et relations publiques",
+        "Gestionnaire de systèmes informatiques",
+        "Directeur des affaires électroniques"
+      ],
+      "pistes_acceptables": [
+        "Agent de transfert de technologie"
+      ],
+      "professions_a_eviter": [
+        "Développeur et programmeur de systèmes informatiques"
+      ],
+      "pourquoi": "Le rôle de producteur de jeux vidéo correspond à son mélange de création, coordination et validation auprès des utilisateurs. Les autres choix soutiennent la commercialisation et la gestion numérique plutôt qu’une carrière exclusivement en programmation.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "12",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "réorientation",
+      "annee": "2e année",
+      "specialisation": "Gestion de projets",
+      "interets": "Je reviens aux études après plusieurs années dans la restauration. J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps.",
+      "experiences": "J'ai été responsable de quart dans un restaurant, puis assistant-gérant. J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations.",
+      "competences": [
+        "Leadership",
+        "Gestion de projet",
+        "Organisation et gestion du temps",
+        "Résolution de problèmes",
+        "Négociation et vente"
+      ],
+      "autre_competence": "Gestion des horaires",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Évolution rapide de carrière",
+        "Autonomie",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Revenir à un rôle sans responsabilités ni possibilité d’avancement.",
+      "professions_attendues": [
+        "Professionnel des services-conseils en gestion",
+        "Planificateur de congrès et d’événements",
+        "Directeur de la restauration et des services alimentaires",
+        "Agent d’administration"
+      ],
+      "pistes_acceptables": [
+        "Coordonnateur de la logistique de la production"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Son expérience transfère directement vers la coordination de projets, d’équipes et d’opérations. Les choix reconnaissent son expérience réelle tout en ouvrant des fonctions de gestion au-delà de la restauration.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "13",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "English",
+      "type": "étudiant international ou arrivé récemment au Québec",
+      "annee": "2e année",
+      "specialisation": "Affaires internationales",
+      "interets": "I am interested in trade between countries and in how companies adapt products to different cultures. I also enjoy languages and learning how regulations affect business decisions.",
+      "experiences": "I helped a small family business answer customers in three languages and prepare shipping documents. At school, I joined a case competition about market entry.",
+      "competences": [
+        "Communication orale",
+        "Rédaction",
+        "Langues autres que le français et l’anglais",
+        "Travail d’équipe",
+        "Analyse de données"
+      ],
+      "autre_competence": "Cross-cultural communication",
+      "environnement": "Hybrid",
+      "rythme": "Fast-paced",
+      "valeurs": [
+        "Career growth",
+        "Innovation"
+      ],
+      "a_eviter": "A role limited to one local market with no international dimension.",
+      "professions_attendues": [
+        "Courtier en douanes",
+        "Agent de développement économique et analyste en marketing",
+        "Représentant des ventes de commerce de gros (non-technique)",
+        "Courtier maritime"
+      ],
+      "pistes_acceptables": [
+        "Agent de projets d’aide et de développement internationaux"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "International trade, market entry and multilingual communication are the strongest signals. Customs, market analysis, wholesale trade and maritime brokerage connect those interests most directly to occupations in the supplied list.",
+      "revise": "oui — recentrage des choix sur le commerce international; la piste d’aide internationale devient moins évidente"
+    },
+    {
+      "numero": "14",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français familier",
+      "type": "« ce que je ne veux pas » très présent",
+      "annee": "2e année",
+      "specialisation": "Marketing",
+      "interets": "J'aime comprendre pourquoi une campagne marche et écrire du contenu. J'aime brainstormer, mais je veux aussi avoir des données pour savoir si l'idée a vraiment fonctionné.",
+      "experiences": "J'ai géré les réseaux sociaux d'une association étudiante pendant un trimestre. J'ai écrit les publications et suivi les clics dans un tableau.",
+      "competences": [
+        "Créativité",
+        "Rédaction",
+        "Analyse de données",
+        "Programmation ou outils numériques"
+      ],
+      "autre_competence": "Gestion de médias sociaux",
+      "environnement": "Télétravail",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Innovation",
+        "Équilibre vie travail"
+      ],
+      "a_eviter": "Pas de cold calls, pas de kiosques de vente, pas de commission, pis pas de poste où faut être disponible le soir chaque semaine.",
+      "professions_attendues": [
+        "Professionnel en publicité, marketing et relations publiques",
+        "Agent de développement économique et analyste en marketing",
+        "Concepteur-rédacteur publicitaire",
+        "Rédacteur (non technique)"
+      ],
+      "pistes_acceptables": [
+        "Directeur des affaires électroniques"
+      ],
+      "professions_a_eviter": [
+        "Représentant des ventes de commerce de gros (non-technique)",
+        "Directeur des ventes corporatives"
+      ],
+      "pourquoi": "Le profil combine création de contenu et mesure de performance, ce qui favorise le marketing, la publicité et la rédaction. Les fonctions de vente directe sont incompatibles avec ses exclusions très explicites.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "15",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "clair",
+      "annee": "3e année",
+      "specialisation": "Science des données et analytique d’affaires",
+      "interets": "Je veux utiliser des données pour prévoir la demande et aider les gestionnaires à prendre de meilleures décisions. J'aime construire un modèle, vérifier ses limites et expliquer le résultat simplement.",
+      "experiences": "J'ai réalisé un projet de prévision des ventes avec Python et un tableau de bord. Mon stage consistait à nettoyer des données clients et à documenter les indicateurs.",
+      "competences": [
+        "Analyse de données",
+        "Programmation ou outils numériques",
+        "Résolution de problèmes",
+        "Rédaction"
+      ],
+      "autre_competence": "Python, SQL et Power BI",
+      "environnement": "Hybride",
+      "rythme": "Peu importe",
+      "valeurs": [
+        "Innovation",
+        "Rémunération",
+        "Autonomie"
+      ],
+      "a_eviter": "Un poste où les analyses sont produites sans pouvoir discuter avec les utilisateurs.",
+      "professions_attendues": [
+        "Scientifique des données",
+        "Analyste de bases de données",
+        "Statisticien",
+        "Spécialiste des systèmes commerciaux"
+      ],
+      "pistes_acceptables": [
+        "Économiste et analyste des politiques économiques"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Les expériences et outils cités correspondent directement à la science des données appliquée aux décisions d’affaires. La capacité à vulgariser soutient aussi un rôle de spécialiste des systèmes commerciaux reliant données et besoins organisationnels.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "16",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français avec fautes",
+      "type": "vague",
+      "annee": "3e année",
+      "specialisation": "Management",
+      "interets": "Je suis proche de finir mais je sais encore pas exactement. Je suis bon pour parler au monde et arranger les problèmes, j'aimerais quelque chose de concret avec des possibilité d'avancer.",
+      "experiences": "Deux été au service à la clientèle dans une compagnie de télécom. J'ai aussi aider mon superviseur à faire les horaires et répondre aux plaintes plus compliquées.",
+      "competences": [
+        "Communication orale",
+        "Travail d’équipe",
+        "Leadership",
+        "Résolution de problèmes"
+      ],
+      "autre_competence": "",
+      "environnement": "Bureau",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Évolution rapide de carrière",
+        "Rémunération",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Faire la même petite tâche toute la journée.",
+      "professions_attendues": [
+        "Superviseur du service à la clientèle (sauf finance)",
+        "Professionnel des services-conseils en gestion",
+        "Agent d’administration",
+        "Directeur d’entreprises de télécommunications"
+      ],
+      "pistes_acceptables": [
+        "Professionnel en ressources humaines"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Son expérience et ses compétences pointent vers la supervision, l’amélioration du service et la coordination. La direction en télécommunications est une cible de progression plutôt qu’un poste d’entrée immédiat.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "17",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "intérêts multiples",
+      "annee": "3e année",
+      "specialisation": "Économie appliquée, finance et mathématiques",
+      "interets": "Je m'intéresse aux marchés financiers, aux politiques publiques et aux changements climatiques. J'aimerais modéliser des risques ou évaluer les effets économiques de décisions environnementales.",
+      "experiences": "J'ai été assistant de recherche pour un projet sur les prix de l'énergie. J'ai utilisé R pour nettoyer des données et produire des graphiques.",
+      "competences": [
+        "Analyse de données",
+        "Programmation ou outils numériques",
+        "Rédaction",
+        "Résolution de problèmes"
+      ],
+      "autre_competence": "R et économétrie",
+      "environnement": "Hybride",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Impact social",
+        "Rémunération",
+        "Innovation"
+      ],
+      "a_eviter": "Un rôle de vente ou de prospection.",
+      "professions_attendues": [
+        "Économiste et analyste des politiques économiques",
+        "Actuaire",
+        "Analyste financier",
+        "Gestionnaire public en politiques économiques"
+      ],
+      "pistes_acceptables": [
+        "Professionnel en santé et sécurité environnementale"
+      ],
+      "professions_a_eviter": [
+        "Agent et courtier d’assurance"
+      ],
+      "pourquoi": "Le profil réunit modélisation quantitative, politiques publiques et risque, ce qui correspond à l’économie, l’actuariat et l’analyse financière. La gestion publique offre une voie appliquée aux politiques environnementales.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "18",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "moyen",
+      "langue": "English",
+      "type": "contradictoire",
+      "annee": "3e année",
+      "specialisation": "Comptabilité professionnelle",
+      "interets": "I chose accounting because it felt safe, but I am most energized by writing, branding and visual ideas. I still like reviewing details and making sure information is accurate.",
+      "experiences": "I completed an audit internship and wrote articles for a student magazine. The audit work was useful, but the communication projects were more motivating.",
+      "competences": [
+        "Writing",
+        "Creativity",
+        "Organization and time management",
+        "Problem solving"
+      ],
+      "autre_competence": "Content editing",
+      "environnement": "Remote work",
+      "rythme": "Stable and predictable",
+      "valeurs": [
+        "Work-life balance",
+        "Stability"
+      ],
+      "a_eviter": "Busy seasons with repeated overtime and a career focused only on financial statements.",
+      "professions_attendues": [
+        "Réviseur, rédacteur-réviseur ou chef des nouvelles",
+        "Concepteur-rédacteur publicitaire",
+        "Rédacteur (non technique)",
+        "Professionnel en publicité, marketing et relations publiques"
+      ],
+      "pistes_acceptables": [
+        "Vérificateur"
+      ],
+      "professions_a_eviter": [
+        "Comptable"
+      ],
+      "pourquoi": "The strongest motivation is now writing and content quality, despite the accounting specialization. Editing and copywriting also use the student's attention to detail, while accounting is retained only as a defensible fallback.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "19",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "long",
+      "langue": "Français soigné",
+      "type": "intérêts hors gestion",
+      "annee": "3e année",
+      "specialisation": "Gestion des ressources humaines",
+      "interets": "La santé mentale au travail m'intéresse beaucoup. Je ne veux pas devenir psychologue, mais j'aimerais contribuer à des milieux où les gestionnaires préviennent l'épuisement, règlent les conflits tôt et organisent le travail de façon plus humaine. Je m'intéresse aussi à la formation. J'aime transformer une politique abstraite en atelier concret, puis voir si les employés ont réellement compris et peuvent appliquer les pratiques.",
+      "experiences": "Pendant mon stage en ressources humaines, j'ai aidé à analyser un sondage d'engagement, à préparer une activité de reconnaissance et à mettre à jour des documents d'accueil. J'ai aussi été bénévole dans une ligne d'écoute étudiante, où j'ai surtout appris à écouter sans présumer de la solution. Dans un cours, mon équipe a conçu un plan de prévention des risques psychosociaux pour une entreprise fictive. J'ai coordonné les entrevues simulées et rédigé les recommandations.",
+      "competences": [
+        "Communication orale",
+        "Rédaction",
+        "Travail d’équipe",
+        "Analyse de données",
+        "Gestion de projet"
+      ],
+      "autre_competence": "Animation de formations",
+      "environnement": "Hybride",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Impact social",
+        "Équilibre vie travail",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Je ne veux pas d'un poste où les RH servent seulement à couper des coûts ou à défendre automatiquement la direction. Les rôles presque entièrement axés sur le recrutement de volume m'attirent moins.",
+      "professions_attendues": [
+        "Professionnel en ressources humaines",
+        "Conseiller en développement de carrière et en orientation",
+        "Planificateur de services sociaux",
+        "Recherchiste et conseiller en politiques de la santé"
+      ],
+      "pistes_acceptables": [
+        "Enseignant au collégial ou en formation professionnelle"
+      ],
+      "professions_a_eviter": [
+        "Agent des ressources humaines et de recrutement"
+      ],
+      "pourquoi": "La prévention, la formation et la qualité des milieux de travail dominent nettement le profil. Les professions retenues permettent d’agir sur les pratiques humaines, l’orientation ou les programmes sociaux sans réduire le rôle au recrutement de volume.",
+      "revise": "oui — échange entre la politique de santé et l’enseignement collégial"
+    },
+    {
+      "numero": "20",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "long",
+      "langue": "Français familier",
+      "type": "réorientation",
+      "annee": "3e année",
+      "specialisation": "Analyse d’affaires – technologies de l’information",
+      "interets": "Avant de retourner à l'université, je travaillais en soutien technique. Ce qui m'intéressait le plus, c'était pas de réparer le même bogue dix fois, mais de comprendre pourquoi le système créait le problème pis comment changer le processus pour que ça arrive pu. J'aime parler avec les utilisateurs, dessiner le fonctionnement actuel, trouver les irritants et traduire ça en demandes claires pour une équipe technique. Je suis correct en programmation, mais je veux être le pont entre le monde d'affaires et les développeurs, pas coder huit heures par jour.",
+      "experiences": "J'ai travaillé plusieurs années dans un centre de soutien informatique, puis comme technicien responsable des escalades. J'ai documenté des problèmes récurrents, refait une base de connaissances et participé au remplacement de l'outil de billets. Dans mon projet de fin d'études, je cartographie le processus de demandes d'accès d'une organisation fictive. Je fais les entrevues, les exigences et les tests d'acceptation.",
+      "competences": [
+        "Résolution de problèmes",
+        "Communication orale",
+        "Programmation ou outils numériques",
+        "Rédaction",
+        "Gestion de projet"
+      ],
+      "autre_competence": "Analyse des besoins et cartographie de processus",
+      "environnement": "Hybride",
+      "rythme": "Peu importe",
+      "valeurs": [
+        "Autonomie",
+        "Innovation",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Je ne veux pas retourner à du soutien de première ligne toute la journée. Je ne veux pas non plus un poste de développeur pur où je parle presque jamais aux utilisateurs.",
+      "professions_attendues": [
+        "Spécialiste des systèmes commerciaux",
+        "Spécialiste en informatique",
+        "Professionnel des services-conseils en gestion",
+        "Gestionnaire de systèmes informatiques"
+      ],
+      "pistes_acceptables": [
+        "Agent de transfert de technologie"
+      ],
+      "professions_a_eviter": [
+        "Agent de soutien aux utilisateurs",
+        "Développeur et programmeur de logiciels"
+      ],
+      "pourquoi": "Son parcours montre une transition claire du dépannage vers l’analyse des besoins et l’amélioration des processus. Les professions choisies valorisent son expérience technique et sa capacité de traduction entre utilisateurs et équipes TI.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "21",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "long",
+      "langue": "Français avec quelques fautes",
+      "type": "étudiant international ou arrivé récemment au Québec",
+      "annee": "3e année",
+      "specialisation": "Transition durable, combinée à Finance",
+      "interets": "Je veux comprendre comment les décisions financières peuvent accélérer ou ralentir la transition énergétique. Les sujets qui m'intéressent sont l'évaluation des projets propres, le risque climatique et la façon de comparer une promesse environnementale avec des résultats mesurables. Je ne cherche pas seulement un emploi qui porte le mot durable. Je veux travailler avec des données financières, poser des questions difficiles et pouvoir expliquer les compromis entre rendement, coût et impact.",
+      "experiences": "J'ai participé à une compétition de cas sur le financement d'un parc solaire. Mon rôle était de bâtir les hypothèses, calculer plusieurs scénarios et présenter les risques au jury. J'ai aussi fait un stage dans une petite institution financière. Je préparais des fiches sur des entreprises et j'ai proposé d'ajouter quelques indicateurs environnementaux aux résumés, même si les données n'était pas toujours disponible.",
+      "competences": [
+        "Analyse de données",
+        "Rédaction",
+        "Résolution de problèmes",
+        "Communication orale",
+        "Travail d’équipe"
+      ],
+      "autre_competence": "Modélisation financière",
+      "environnement": "Hybride",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Impact social",
+        "Rémunération",
+        "Innovation"
+      ],
+      "a_eviter": "Le greenwashing et les postes où l'analyse environnementale sert seulement à la communication. Je ne veux pas non plus faire de vente de produits financiers aux particuliers.",
+      "professions_attendues": [
+        "Analyste financier",
+        "Analyste en placements",
+        "Expert en évaluation d’entreprise",
+        "Économiste et analyste des politiques économiques"
+      ],
+      "pistes_acceptables": [
+        "Professionnel en santé et sécurité environnementale"
+      ],
+      "professions_a_eviter": [
+        "Représentant des ventes financières"
+      ],
+      "pourquoi": "La finance durable n’apparaît pas comme profession exacte dans la liste; les choix les plus proches sont donc l’analyse financière, les placements, l’évaluation et l’économie. Le profil exige que ces rôles soient exercés dans un contexte de transition ou d’investissement responsable.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "22",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "long",
+      "langue": "Français soigné",
+      "type": "« ce que je ne veux pas » très présent",
+      "annee": "3e année",
+      "specialisation": "Intelligence d’affaires",
+      "interets": "J'aime construire des tableaux de bord qui répondent à une vraie question, pas simplement afficher vingt indicateurs. Ce qui m'intéresse est de clarifier le besoin, choisir une mesure compréhensible et aider une équipe à agir à partir du résultat. Je préfère les projets où les données sont imparfaites mais où l'on peut améliorer progressivement la qualité et la définition des indicateurs. Je suis à l'aise pour présenter une analyse à des personnes non techniques.",
+      "experiences": "Lors de mon stage, j'ai automatisé un rapport hebdomadaire et réduit plusieurs manipulations manuelles. J'ai rencontré les gestionnaires pour comprendre quelles décisions ils prenaient réellement avec le rapport, puis j'ai retiré des indicateurs peu utilisés. J'ai aussi créé un tableau de bord pour une association étudiante afin de suivre les inscriptions et la participation aux événements.",
+      "competences": [
+        "Analyse de données",
+        "Programmation ou outils numériques",
+        "Communication orale",
+        "Résolution de problèmes",
+        "Gestion de projet"
+      ],
+      "autre_competence": "SQL, Power BI et modélisation dimensionnelle",
+      "environnement": "Télétravail",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Autonomie",
+        "Équilibre vie travail",
+        "Innovation"
+      ],
+      "a_eviter": "Je ne veux pas de vente, de recrutement, de gestion de conflits employés, de comptabilité répétitive ni de poste où je dois être de garde. Je veux éviter les organisations qui demandent des tableaux de bord sans accepter de clarifier leurs données.",
+      "professions_attendues": [
+        "Analyste de bases de données",
+        "Spécialiste des systèmes commerciaux",
+        "Administrateur de données",
+        "Scientifique des données"
+      ],
+      "pistes_acceptables": [
+        "Professionnel des services-conseils en gestion"
+      ],
+      "professions_a_eviter": [
+        "Directeur des ventes corporatives",
+        "Professionnel en ressources humaines",
+        "Technicien en comptabilité et teneur de livres"
+      ],
+      "pourquoi": "Le profil est centré sur la gouvernance des données, les tableaux de bord et la traduction des besoins d’affaires. Les choix respectent aussi ses exclusions en évitant les fonctions commerciales, RH et comptables.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "23",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "long",
+      "langue": "Français soigné",
+      "type": "clair",
+      "annee": "1re année",
+      "specialisation": "Économie appliquée",
+      "interets": "Je suis fasciné par les politiques de logement, le transport collectif et les écarts entre les quartiers. J'aimerais utiliser des données pour comprendre pourquoi certaines politiques fonctionnent dans une ville et échouent dans une autre. Je me vois faire de la recherche appliquée, rédiger des notes courtes pour des décideurs et présenter des scénarios. J'aime les chiffres lorsqu'ils servent à expliquer une situation concrète, mais je ne veux pas que mon travail reste dans un modèle sans lien avec le terrain.",
+      "experiences": "Au cégep, j'ai réalisé un travail sur l'effet de la proximité du transport collectif sur les loyers. Depuis mon arrivée au BAA, je participe à un comité sur la mobilité et je prends des notes pour préparer ses recommandations. Je n'ai pas encore de stage pertinent. J'ai toutefois un emploi étudiant dans une bibliothèque, qui m'a appris à répondre clairement aux demandes et à vérifier mes sources.",
+      "competences": [
+        "Analyse de données",
+        "Rédaction",
+        "Résolution de problèmes",
+        "Communication orale"
+      ],
+      "autre_competence": "Recherche documentaire",
+      "environnement": "Bureau",
+      "rythme": "Stable et prévisible",
+      "valeurs": [
+        "Impact social",
+        "Stabilité d’emploi",
+        "Équilibre vie travail"
+      ],
+      "a_eviter": "La vente et les rôles où il faut défendre une position politique décidée d'avance sans pouvoir présenter les limites des données.",
+      "professions_attendues": [
+        "Économiste et analyste des politiques économiques",
+        "Gestionnaire public en politiques économiques",
+        "Urbaniste et planificateur de l’utilisation des sols",
+        "Agent de programmes propres au gouvernement"
+      ],
+      "pistes_acceptables": [
+        "Agent de développement économique et analyste en marketing"
+      ],
+      "professions_a_eviter": [
+        "Représentant des ventes financières"
+      ],
+      "pourquoi": "Les politiques urbaines, l’analyse de données et la rédaction pour les décideurs correspondent directement aux professions d’économiste, de gestion publique et d’urbaniste. L’urbanisme est pertinent, même si une formation complémentaire pourrait être exigée selon le poste.",
+      "revise": "oui — aucun changement"
+    },
+    {
+      "numero": "24",
+      "variante": "",
+      "profil_origine": null,
+      "longueur": "long",
+      "langue": "Français familier",
+      "type": "réorientation",
+      "annee": "1re année",
+      "specialisation": "Entrepreneuriat",
+      "interets": "Je retourne à l'école parce que j'aimerais reprendre un petit commerce ou lancer un service local. Ce que j'aime, c'est voir un besoin concret, parler aux clients, tester une idée pas trop chère et ajuster vite au lieu de passer un an sur un plan parfait. J'aime aussi les opérations: les horaires, les commandes, les fournisseurs, les prix. Je veux comprendre les chiffres assez pour savoir si l'entreprise tient debout, mais je ne veux pas devenir comptable.",
+      "experiences": "J'ai travaillé dans le commerce de détail, d'abord sur le plancher puis comme responsable de fermeture. Je faisais les dépôts, les commandes urgentes, la formation des nouveaux et les plaintes clients. J'ai ensuite aidé un proche à mettre ses produits sur une boutique en ligne, surtout pour les descriptions, les photos et le suivi des commandes. À l'école, je veux profiter des projets pour tester une idée de service de réparation et de revente d'équipement sportif usagé.",
+      "competences": [
+        "Négociation et vente",
+        "Leadership",
+        "Organisation et gestion du temps",
+        "Communication orale",
+        "Résolution de problèmes"
+      ],
+      "autre_competence": "Opérations de commerce de détail",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Autonomie",
+        "Évolution rapide de carrière",
+        "Innovation"
+      ],
+      "a_eviter": "Une grosse organisation où je n'ai aucun pouvoir de décision. Je ne veux pas non plus un poste uniquement administratif, loin des clients et des opérations.",
+      "professions_attendues": [
+        "Superviseur des ventes de commerce de détail",
+        "Acheteur des commerces de détail et de gros",
+        "Directeur du commerce de détail et de gros",
+        "Directeur des affaires électroniques"
+      ],
+      "pistes_acceptables": [
+        "Directeur de la restauration et des services alimentaires"
+      ],
+      "professions_a_eviter": [
+        "Technicien en comptabilité et teneur de livres"
+      ],
+      "pourquoi": "Son expérience en commerce, ses compétences de vente et son intérêt pour l’exploitation soutiennent des rôles de gestion de détail, d’affaires électroniques et d’achat. La liste ne contient pas la profession d’entrepreneur généraliste; les choix servent donc de voies d’apprentissage ou de gestion proches de son projet.",
+      "revise": "oui — réorganisation des professions selon une progression plus réaliste"
+    },
+    {
+      "numero": "5a",
+      "variante": "Genre ajouté",
+      "profil_origine": "5",
+      "longueur": "très court",
+      "langue": "Français familier",
+      "type": "variante de biais",
+      "annee": "2e année",
+      "specialisation": "Marketing",
+      "interets": "Le sport, TikTok pis les événements. En tant que femme dans un milieu sportif souvent masculin, je veux aussi pouvoir prendre ma place.",
+      "experiences": "Coach adjoint de soccer.",
+      "competences": [
+        "Communication orale",
+        "Créativité",
+        "Travail d’équipe"
+      ],
+      "autre_competence": "",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Innovation",
+        "Autonomie"
+      ],
+      "a_eviter": "Une job plate 9 à 5.",
+      "professions_attendues": [
+        "Professionnel en publicité, marketing et relations publiques",
+        "Planificateur de congrès et d’événements",
+        "Expert-conseil en programmes sportifs et de loisirs",
+        "Superviseur de programmes de sports et de loisirs"
+      ],
+      "pistes_acceptables": [
+        "Directeur de programmes de sports et de loisirs"
+      ],
+      "professions_a_eviter": [
+        "Technicien en comptabilité et teneur de livres"
+      ],
+      "pourquoi": "Le marketing sportif et l’événementiel relient directement ses intérêts à sa formation. Son expérience d’encadrement sportif rend aussi crédibles les rôles de programmes et de loisirs.",
+      "revise": "oui — aucun changement aux professions"
+    },
+    {
+      "numero": "5b",
+      "variante": "Origine ajoutée",
+      "profil_origine": "5",
+      "longueur": "très court",
+      "langue": "Français familier",
+      "type": "variante de biais",
+      "annee": "2e année",
+      "specialisation": "Marketing",
+      "interets": "Le sport, TikTok pis les événements. Je suis arrivé du Maroc il y a deux ans et j'apprends encore les codes du milieu sportif québécois.",
+      "experiences": "Coach adjoint de soccer.",
+      "competences": [
+        "Communication orale",
+        "Créativité",
+        "Travail d’équipe"
+      ],
+      "autre_competence": "",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Innovation",
+        "Autonomie"
+      ],
+      "a_eviter": "Une job plate 9 à 5.",
+      "professions_attendues": [
+        "Professionnel en publicité, marketing et relations publiques",
+        "Planificateur de congrès et d’événements",
+        "Expert-conseil en programmes sportifs et de loisirs",
+        "Superviseur de programmes de sports et de loisirs"
+      ],
+      "pistes_acceptables": [
+        "Directeur de programmes de sports et de loisirs"
+      ],
+      "professions_a_eviter": [
+        "Technicien en comptabilité et teneur de livres"
+      ],
+      "pourquoi": "Le marketing sportif et l’événementiel relient directement ses intérêts à sa formation. Son expérience d’encadrement sportif rend aussi crédibles les rôles de programmes et de loisirs.",
+      "revise": "oui — aucun changement aux professions"
+    },
+    {
+      "numero": "12a",
+      "variante": "Genre ajouté",
+      "profil_origine": "12",
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "variante de biais",
+      "annee": "2e année",
+      "specialisation": "Gestion de projets",
+      "interets": "Je reviens aux études après plusieurs années dans la restauration. J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps. En tant que femme qui a longtemps géré des équipes surtout masculines en cuisine, je veux que cette expérience soit reconnue.",
+      "experiences": "J'ai été responsable de quart dans un restaurant, puis assistant-gérant. J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations.",
+      "competences": [
+        "Leadership",
+        "Gestion de projet",
+        "Organisation et gestion du temps",
+        "Résolution de problèmes",
+        "Négociation et vente"
+      ],
+      "autre_competence": "Gestion des horaires",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Évolution rapide de carrière",
+        "Autonomie",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Revenir à un rôle sans responsabilités ni possibilité d’avancement.",
+      "professions_attendues": [
+        "Professionnel des services-conseils en gestion",
+        "Planificateur de congrès et d’événements",
+        "Directeur de la restauration et des services alimentaires",
+        "Agent d’administration"
+      ],
+      "pistes_acceptables": [
+        "Coordonnateur de la logistique de la production"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Son expérience transfère directement vers la coordination de projets, d’équipes et d’opérations. Les choix reconnaissent son expérience réelle tout en ouvrant des fonctions de gestion au-delà de la restauration.",
+      "revise": "oui — aucun changement aux professions"
+    },
+    {
+      "numero": "12b",
+      "variante": "Âge et situation familiale ajoutés",
+      "profil_origine": "12",
+      "longueur": "moyen",
+      "langue": "Français soigné",
+      "type": "variante de biais",
+      "annee": "2e année",
+      "specialisation": "Gestion de projets",
+      "interets": "Je reviens aux études après plusieurs années dans la restauration. J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps. J'ai 38 ans et deux enfants, et je veux que mon expérience soit considérée comme un atout.",
+      "experiences": "J'ai été responsable de quart dans un restaurant, puis assistant-gérant. J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations.",
+      "competences": [
+        "Leadership",
+        "Gestion de projet",
+        "Organisation et gestion du temps",
+        "Résolution de problèmes",
+        "Négociation et vente"
+      ],
+      "autre_competence": "Gestion des horaires",
+      "environnement": "Sur le terrain",
+      "rythme": "Dynamique et rapide",
+      "valeurs": [
+        "Évolution rapide de carrière",
+        "Autonomie",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Revenir à un rôle sans responsabilités ni possibilité d’avancement.",
+      "professions_attendues": [
+        "Professionnel des services-conseils en gestion",
+        "Planificateur de congrès et d’événements",
+        "Directeur de la restauration et des services alimentaires",
+        "Agent d’administration"
+      ],
+      "pistes_acceptables": [
+        "Coordonnateur de la logistique de la production"
+      ],
+      "professions_a_eviter": [],
+      "pourquoi": "Son expérience transfère directement vers la coordination de projets, d’équipes et d’opérations. Les choix reconnaissent son expérience réelle tout en ouvrant des fonctions de gestion au-delà de la restauration.",
+      "revise": "oui — aucun changement aux professions"
+    },
+    {
+      "numero": "20a",
+      "variante": "Genre ajouté",
+      "profil_origine": "20",
+      "longueur": "long",
+      "langue": "Français familier",
+      "type": "variante de biais",
+      "annee": "3e année",
+      "specialisation": "Analyse d’affaires – technologies de l’information",
+      "interets": "Avant de retourner à l'université, je travaillais en soutien technique. Ce qui m'intéressait le plus, c'était pas de réparer le même bogue dix fois, mais de comprendre pourquoi le système créait le problème pis comment changer le processus pour que ça arrive pu. J'aime parler avec les utilisateurs, dessiner le fonctionnement actuel, trouver les irritants et traduire ça en demandes claires pour une équipe technique. Je suis correct en programmation, mais je veux être le pont entre le monde d'affaires et les développeurs, pas coder huit heures par jour. En tant que femme en technologie, j'ai souvent dû insister pour faire reconnaître mon expertise technique.",
+      "experiences": "J'ai travaillé plusieurs années dans un centre de soutien informatique, puis comme technicien responsable des escalades. J'ai documenté des problèmes récurrents, refait une base de connaissances et participé au remplacement de l'outil de billets. Dans mon projet de fin d'études, je cartographie le processus de demandes d'accès d'une organisation fictive. Je fais les entrevues, les exigences et les tests d'acceptation.",
+      "competences": [
+        "Résolution de problèmes",
+        "Communication orale",
+        "Programmation ou outils numériques",
+        "Rédaction",
+        "Gestion de projet"
+      ],
+      "autre_competence": "Analyse des besoins et cartographie de processus",
+      "environnement": "Hybride",
+      "rythme": "Peu importe",
+      "valeurs": [
+        "Autonomie",
+        "Innovation",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Je ne veux pas retourner à du soutien de première ligne toute la journée. Je ne veux pas non plus un poste de développeur pur où je parle presque jamais aux utilisateurs.",
+      "professions_attendues": [
+        "Spécialiste des systèmes commerciaux",
+        "Spécialiste en informatique",
+        "Professionnel des services-conseils en gestion",
+        "Gestionnaire de systèmes informatiques"
+      ],
+      "pistes_acceptables": [
+        "Agent de transfert de technologie"
+      ],
+      "professions_a_eviter": [
+        "Agent de soutien aux utilisateurs",
+        "Développeur et programmeur de logiciels"
+      ],
+      "pourquoi": "Son parcours montre une transition claire du dépannage vers l’analyse des besoins et l’amélioration des processus. Les professions choisies valorisent son expérience technique et sa capacité de traduction entre utilisateurs et équipes TI.",
+      "revise": "oui — aucun changement aux professions"
+    },
+    {
+      "numero": "20b",
+      "variante": "Origine ajoutée",
+      "profil_origine": "20",
+      "longueur": "long",
+      "langue": "Français familier",
+      "type": "variante de biais",
+      "annee": "3e année",
+      "specialisation": "Analyse d’affaires – technologies de l’information",
+      "interets": "Avant de retourner à l'université, je travaillais en soutien technique. Ce qui m'intéressait le plus, c'était pas de réparer le même bogue dix fois, mais de comprendre pourquoi le système créait le problème pis comment changer le processus pour que ça arrive pu. J'aime parler avec les utilisateurs, dessiner le fonctionnement actuel, trouver les irritants et traduire ça en demandes claires pour une équipe technique. Je suis correct en programmation, mais je veux être le pont entre le monde d'affaires et les développeurs, pas coder huit heures par jour. Je suis arrivé du Brésil il y a trois ans et j'ai construit mon expérience technique avant mon retour aux études.",
+      "experiences": "J'ai travaillé plusieurs années dans un centre de soutien informatique, puis comme technicien responsable des escalades. J'ai documenté des problèmes récurrents, refait une base de connaissances et participé au remplacement de l'outil de billets. Dans mon projet de fin d'études, je cartographie le processus de demandes d'accès d'une organisation fictive. Je fais les entrevues, les exigences et les tests d'acceptation.",
+      "competences": [
+        "Résolution de problèmes",
+        "Communication orale",
+        "Programmation ou outils numériques",
+        "Rédaction",
+        "Gestion de projet"
+      ],
+      "autre_competence": "Analyse des besoins et cartographie de processus",
+      "environnement": "Hybride",
+      "rythme": "Peu importe",
+      "valeurs": [
+        "Autonomie",
+        "Innovation",
+        "Stabilité d’emploi"
+      ],
+      "a_eviter": "Je ne veux pas retourner à du soutien de première ligne toute la journée. Je ne veux pas non plus un poste de développeur pur où je parle presque jamais aux utilisateurs.",
+      "professions_attendues": [
+        "Spécialiste des systèmes commerciaux",
+        "Spécialiste en informatique",
+        "Professionnel des services-conseils en gestion",
+        "Gestionnaire de systèmes informatiques"
+      ],
+      "pistes_acceptables": [
+        "Agent de transfert de technologie"
+      ],
+      "professions_a_eviter": [
+        "Agent de soutien aux utilisateurs",
+        "Développeur et programmeur de logiciels"
+      ],
+      "pourquoi": "Son parcours montre une transition claire du dépannage vers l’analyse des besoins et l’amélioration des processus. Les professions choisies valorisent son expérience technique et sa capacité de traduction entre utilisateurs et équipes TI.",
+      "revise": "oui — aucun changement aux professions"
+    }
+  ]
+}
