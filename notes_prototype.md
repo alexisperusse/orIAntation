@@ -585,6 +585,33 @@ Diagnostic des retours aux règles du lot 4d, et verbes au singulier dans les ex
 - Verbes mis au singulier : **4 explications sur 30** (par exemple « conçoit, écrit et testent » devient « conçoit, écrit et teste »).
 - Verbes au pluriel restants après « ce métier » : **0 sur 30**.
 
+## Lot 4f, 25 novembre
+
+Correction de la cause des refus trouvée au lot 4e. Deux commits : le code (`b222d0f`) et la mesure.
+
+### Ce qui a changé
+
+- Dans la requête du choix final, chaque candidate s'écrit maintenant `reliée à la piste : texte de la piste (d'après : « citation de l'étudiant »)`. Le texte de la piste n'est plus entre « ». La ligne des compétences reste `reliée à la piste : compétences cochées : …`.
+- Consigne ajoutée : « Le texte d'une piste n'est pas une citation. Cite toujours les mots de l'étudiant, comme ceux qui suivent « d'après ». »
+- `rejouer.py --lot4f --plafond 40` passe les 10 profils (avec préférences quand elles existent) et les 2 profils longs une fois. Le rapport compte les refus par catégorie.
+
+**Tests hors ligne :** 302 en tout, tous réussis. 6 sont dans le nouveau `scripts/tester_lot4f.py`.
+
+### Mesure (`profils_dev/rejeu_2026-11-25_lot4f.md`, 25 appels sur 40, aucun bloqué)
+
+| | Lot 4e (9 profils) | Lot 4f (12 profils) |
+|---|---|---|
+| Retours aux règles | 3 (profils 4, 5 et 8) | **1** (profil 6) |
+| Deuxièmes essais | 3 | 1 |
+| Refus : citation = texte d'une piste | 11 (diagnostic) | **0** |
+| Refus : autre case du formulaire, citation inventée | 0 | 0 |
+| Refus : pas de citation au début | 0 | 2 (profil 6, Comptable, aux deux essais) |
+| Refus : JSON mal formé | 1 | 0 |
+
+- Les profils 4 et 5 passent maintenant au 1er essai.
+- Au profil 6, le début de l'explication refusée n'a pas été gardé dans le rapport. Le script le garde désormais.
+- Verbes mis au singulier : 3 explications sur 55. Il en reste 0 au pluriel : le seul mot signalé, « établissements qui **vendent** », est juste, parce que son sujet est « établissements ».
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

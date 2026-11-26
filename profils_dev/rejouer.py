@@ -612,7 +612,7 @@ def ecrire_rapport_4e(tours, arret, numeros_diagnostic=PROFILS_DIAGNOSTIC, nom="
     if autres:  # ajouté après la mesure du 25 novembre (les refus du profil 8 n'y étaient pas gardés)
         l += ["### Refus des autres profils", ""]
         l += [f"- profil {t['numero']} : {r['raison']} ; citation « {r['citation'] or '(aucune)'} » ; {r['classe']}"
-              for t, r in autres]
+              f" ; explication : {r['explication'] or '(aucune)'}" for t, r in autres]
         l.append("")
     for t in mesure:
         ch = t["choix"]
