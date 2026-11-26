@@ -21,6 +21,7 @@ Utilisation, dans le dossier du projet :
     python profils_dev/rejouer.py --avec-longs --plafond 26     -> les 10 profils et les 2 longs (lot 4c)
     python profils_dev/rejouer.py --preferences --plafond 25    -> 5 profils sans et avec préférences (lot 4d)
     python profils_dev/rejouer.py --lot4e --plafond 30          -> diagnostic des refus, puis les 10 profils (lot 4e)
+    python profils_dev/rejouer.py --lot4f --plafond 36          -> les 10 profils et les 2 longs, une fois (lot 4f)
 
 Plafond (--plafond N) : si le plafond est trop bas pour 3 appels par profil (découpage, choix final
 et 2e essai), le script refuse de démarrer. Le plafond ne bloque donc jamais un 2e essai.
@@ -497,7 +498,7 @@ def budget_restant():
     return COMPTEUR["plafond"] - COMPTEUR["appels"]
 
 
-def lot_4e(plafond):
+def lot_4e(plafond, diagnostic=PROFILS_DIAGNOSTIC, avec_longs=False, nom="lot4e"):
     """Partie A : profils 4 et 5, 3 fois chacun avec leurs préférences (un seul découpage par profil,
     3 vrais choix finaux sans cache). Partie C : les 10 profils une fois, avec préférences si elles existent ;
     pour les profils 4 et 5, la 1re répétition de la partie A sert de mesure (même découpage, même requête).
@@ -509,9 +510,12 @@ def lot_4e(plafond):
         sys.exit("Il faut --plafond N. Rien n'a été envoyé.")
     COMPTEUR["plafond"] = plafond
     llm.demander = demander_compte
-    profils = {str(p["numero"]): p for p in json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]}
+    liste = json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]
+    if avec_longs:  # lot 4f : les 2 profils longs, sans préférences
+        liste += json.loads((ICI / "profils_longs.json").read_text(encoding="utf-8"))["profils"]
+    profils = {str(p["numero"]): p for p in liste}
     ajoutees = json.loads(FICHIER_PREFERENCES.read_text(encoding="utf-8"))["preferences"]
-    ordre = list(PROFILS_DIAGNOSTIC) + [n for n in profils if n not in PROFILS_DIAGNOSTIC]
+    ordre = list(diagnostic) + [n for n in profils if n not in diagnostic]
     print(f"Au plus {plafond} appels. Ordre : {', '.join(ordre)}.")
     recherche.charger_modele()
     tours, arret = [], None
@@ -528,7 +532,7 @@ def lot_4e(plafond):
         domaine = APP["SPECIALISATION_VERS_DOMAINE"].get(p["specialisation"])
         fiches = [llm.fiche_candidate(c, APP["FAMILLES"].get(c["domaine"], "?"), APP["PREFIXE_COMPETENCES"])
                   for c in analyse["candidates"]]
-        repetitions = REPETITIONS_DIAGNOSTIC if numero in PROFILS_DIAGNOSTIC else 1
+        repetitions = REPETITIONS_DIAGNOSTIC if numero in diagnostic else 1
         for repetition in range(1, repetitions + 1):
             if budget_restant() < 2:
                 arret = f"arrêt au profil {numero}, répétition {repetition} : {budget_restant()} appel(s) libres"
@@ -551,11 +555,11 @@ def lot_4e(plafond):
                   f"{ch['essais']} essai(s), refus : {len(refus)}")
         if arret:
             break
-    ecrire_rapport_4e(tours, arret)
+    ecrire_rapport_4e(tours, arret, diagnostic, nom)
 
 
-def ecrire_rapport_4e(tours, arret):
-    diagnostic = [t for t in tours if t["numero"] in PROFILS_DIAGNOSTIC]
+def ecrire_rapport_4e(tours, arret, numeros_diagnostic=PROFILS_DIAGNOSTIC, nom="lot4e"):
+    diagnostic = [t for t in tours if t["numero"] in numeros_diagnostic]
     mesure = [t for t in tours if t["repetition"] == 1]
     refus = [r for t in diagnostic for r in t["refus"]]
     classes = {}
@@ -565,11 +569,18 @@ def ecrire_rapport_4e(tours, arret):
     restants = [(t, c, verbes_pluriel(c["explication"])) for t, c in explications]
     restants = [x for x in restants if x[2]]
     corriges = sum(1 for _t, c in explications if c.get("explication_modele"))
-    l = ["# Rejeu du lot 4e : diagnostic des refus (profils 4 et 5, 3 fois) et mesure sur les 10 profils", "",
+    tous_refus = [r for t in tours for r in t["refus"]]
+    par_classe = {}
+    for r in tous_refus:
+        par_classe[r["classe"]] = par_classe.get(r["classe"], 0) + 1
+    titre = ("# Rejeu du lot 4e : diagnostic des refus (profils 4 et 5, 3 fois) et mesure sur les 10 profils"
+             if numeros_diagnostic else f"# Rejeu du {nom.replace('lot', 'lot ')} : {len(tours)} profils, une fois")
+    l = [titre, "",
          "> **Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale.**", "",
          f"Appels faits : {COMPTEUR['appels']} sur un plafond de {COMPTEUR['plafond']} ; bloqués : {COMPTEUR['bloques']}."
-         + (f" **{arret}.**" if arret else " Aucun arrêt : tous les profils prévus ont été passés, avec leurs 2es essais."), "",
-         "## A. Diagnostic des refus", "",
+         + (f" **{arret}.**" if arret else " Aucun arrêt : tous les profils prévus ont été passés, avec leurs 2es essais."), ""]
+    if numeros_diagnostic:
+        l += ["## A. Diagnostic des refus", "",
          f"- Tours : {len(diagnostic)} ; retours aux règles : {sum(t['choix']['plan_b'] for t in diagnostic)} ; "
          f"2es essais : {sum(bool(t['choix'].get('deuxieme_essai')) for t in diagnostic)} ; réponses refusées : {len(refus)}",
          *[f"- {classe} : {n}" for classe, n in sorted(classes.items())], ""]
@@ -585,8 +596,8 @@ def ecrire_rapport_4e(tours, arret):
                   "", "````", r["brut"].strip(), "````", ""]
         if not t["refus"]:
             l += ["- aucune réponse refusée", ""]
-    l += ["## C. Mesure sur les 10 profils (une fois, avec préférences quand elles existent)", "",
-          f"- Profils passés : {len(mesure)} sur 10",
+    l += [f"## {'C. ' if numeros_diagnostic else ''}Mesure (une fois, avec préférences quand elles existent)", "",
+          f"- Profils passés : {len(mesure)}" + (f" (arrêt avant la fin, voir plus haut)" if arret else ""),
           f"- Retours aux règles : {sum(t['choix']['plan_b'] for t in mesure)} "
           f"{[t['numero'] for t in mesure if t['choix']['plan_b']] or ''}",
           f"- Deuxièmes essais : {sum(bool(t['choix'].get('deuxieme_essai')) for t in mesure)} "
@@ -595,7 +606,9 @@ def ecrire_rapport_4e(tours, arret):
           f"- Explications avec encore un mot en « -ent » après « ce métier » (comptage automatique, à relire) : "
           f"{len(restants)} sur {len(explications)}",
           *[f"  - profil {t['numero']} : « {c['explication']} » ; mots : {', '.join(m)}" for t, c, m in restants], ""]
-    autres = [(t, r) for t in mesure if t["numero"] not in PROFILS_DIAGNOSTIC for r in t["refus"]]
+    autres = [(t, r) for t in mesure if t["numero"] not in numeros_diagnostic for r in t["refus"]]
+    l += ["### Refus par catégorie (tous les profils)", "",
+          f"- Réponses refusées : {len(tous_refus)}", *[f"- {c} : {n}" for c, n in sorted(par_classe.items())], ""]
     if autres:  # ajouté après la mesure du 25 novembre (les refus du profil 8 n'y étaient pas gardés)
         l += ["### Refus des autres profils", ""]
         l += [f"- profil {t['numero']} : {r['raison']} ; citation « {r['citation'] or '(aucune)'} » ; {r['classe']}"
@@ -609,10 +622,10 @@ def ecrire_rapport_4e(tours, arret):
               for c in ch["choix"]] or ["- (règles d'affichage)"]
         l.append("")
     jour = datetime.date.today().isoformat()
-    base = ICI / f"rejeu_{jour}_lot4e"
+    base = ICI / f"rejeu_{jour}_{nom}"
     numero = 2
     while base.with_suffix(".md").exists():
-        base = ICI / f"rejeu_{jour}_lot4e_{numero}"
+        base = ICI / f"rejeu_{jour}_{nom}_{numero}"
         numero += 1
     base.with_suffix(".md").write_text("\n".join(l), encoding="utf-8")
     print("\n".join(l[:14]))
@@ -627,6 +640,8 @@ def principal():
     parser.add_argument("--plafond", type=int, help="nombre maximal d'appels au modèle")
     parser.add_argument("--preferences", action="store_true",
                         help="lot 4d : 5 profils de preferences_ajoutees.json, choix final sans puis avec préférences")
+    parser.add_argument("--lot4f", action="store_true",
+                        help="lot 4f : les 10 profils (préférences quand elles existent) et les 2 longs, une fois")
     parser.add_argument("--lot4e", action="store_true",
                         help="lot 4e : diagnostic des refus (profils 4 et 5, 3 fois), puis les 10 profils une fois")
     args = parser.parse_args()
@@ -635,6 +650,9 @@ def principal():
         return
     if args.lot4e:
         lot_4e(args.plafond)
+        return
+    if args.lot4f:
+        lot_4e(args.plafond, diagnostic=(), avec_longs=True, nom="lot4f")
         return
 
     profils = json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]

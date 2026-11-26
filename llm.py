@@ -505,10 +505,16 @@ def message_choix(decoupage: dict, specialisation, domaine_specialisation, annee
         lignes.append("Préférences de travail (contexte secondaire) :")
         lignes += [f"- {libelle} : {valeur}" for libelle, valeur in donnees]
     lignes += ["", "Les 20 candidates :"]
+    # Lot 4f : le texte de la piste n'est jamais entre « » (le modèle le recopiait comme une citation) ;
+    # la citation de l'étudiant suit, entre « », après « d'après ».
+    citations = {p["texte"]: p.get("citation") or p["texte"] for p in decoupage.get("pistes", [])}
     for f in fiches:
+        lien = f"reliée à la piste : {f['piste']}"
+        if f["piste"] in citations:
+            lien += f" (d'après : « {citations[f['piste']]} »)"
         lignes.append(
             f"- code {f['code']} | {f['titre']} | domaine : {f['domaine']} | famille : {f['famille']} | "
-            f"reliée à : « {f['piste']} » | {f['description']}"
+            f"{lien} | {f['description']}"
         )
     return "\n".join(lignes)
 

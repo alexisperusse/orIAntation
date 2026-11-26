@@ -25,6 +25,7 @@ Tu aides un outil d'exploration de carrière destiné à des étudiants du bacca
 Pour chaque choix, une explication **courte : une seule phrase, 35 mots au plus**, adressée à l'étudiant. C'est une limite stricte : compte les mots. Elle a **deux parties, dans cet ordre** :
 
 1. **La citation de l'étudiant entre « et »,** tout au début de l'explication. Copie ses mots tels qu'il les a écrits, fautes comprises, sans les reformuler. Si sa phrase est longue, garde seulement quelques mots qui se suivent.
+   Le texte d'une piste n'est pas une citation. Cite toujours les mots de l'étudiant, comme ceux qui suivent « d'après ».
 2. **Ce que fait la profession choisie,** après un deux-points. Reprends des mots de la description de **cette** profession (celle du même code), **jamais** ceux d'une autre candidate.
 
 Exemple, avec deux candidates :
