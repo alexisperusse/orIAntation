@@ -560,6 +560,74 @@ def verifier_citation_explication(explication: str, profil: dict) -> tuple[bool,
     return False, "introuvable"
 
 
+# ---------- Verbes au singulier après « ce métier » (lot 4e) ----------
+# Les verbes conjugués au pluriel présents dans les 118 descriptions (data_prototype/professions.csv),
+# avec leur forme au singulier. Table fixe, relue à la main : aucun nom ni adjectif (les mots en « -ment »
+# comme « gouvernement », « développement », et « talent » en sont exclus). « intégrent » et
+# « transférent » sont des fautes de frappe des descriptions.
+VERBES_SINGULIER = {
+    "acheminent": "achemine", "achètent": "achète", "administrent": "administre", "affichent": "affiche",
+    "agissent": "agit", "aident": "aide", "améliorent": "améliore", "analysent": "analyse",
+    "appliquent": "applique", "approuvent": "approuve", "assurent": "assure", "atteignent": "atteint",
+    "cernent": "cerne", "commentent": "commente", "communiquent": "communique", "conseillent": "conseille",
+    "contrôlent": "contrôle", "conçoivent": "conçoit", "coordonnent": "coordonne", "créent": "crée",
+    "cultivent": "cultive", "dirigent": "dirige", "dispensent": "dispense", "doivent": "doit",
+    "donnent": "donne", "déboursent": "débourse", "dédouanent": "dédouane", "définissent": "définit",
+    "développent": "développe", "effectuent": "effectue", "enseignent": "enseigne", "entretiennent": "entretient",
+    "examinent": "examine", "expriment": "exprime", "exécutent": "exécute", "fixent": "fixe",
+    "font": "fait", "formulent": "formule", "fournissent": "fournit", "guident": "guide",
+    "gèrent": "gère", "identifient": "identifie", "informent": "informe", "inspectent": "inspecte",
+    "intègrent": "intègre", "intégrent": "intègre", "mettent": "met", "modifient": "modifie",
+    "occupent": "occupe", "offrent": "offre", "organisent": "organise", "participent": "participe",
+    "peuvent": "peut", "planifient": "planifie", "prodiguent": "prodigue", "produisent": "produit",
+    "préparent": "prépare", "quantifient": "quantifie", "rassemblent": "rassemble", "recherchent": "recherche",
+    "recommandent": "recommande", "recrutent": "recrute", "relèvent": "relève", "renseignent": "renseigne",
+    "représentent": "représente", "revoient": "revoit", "réalisent": "réalise", "rédigent": "rédige",
+    "répartissent": "répartit", "révisent": "révise", "soient": "soit", "sont": "est",
+    "stimulent": "stimule", "supervisent": "supervise", "surveillent": "surveille", "testent": "teste",
+    "tiennent": "tient", "traduisent": "traduit", "traitent": "traite", "transférent": "transfère",
+    "travaillent": "travaille", "utilisent": "utilise", "veillent": "veille", "vendent": "vend",
+    "vérifient": "vérifie", "écrivent": "écrit", "élaborent": "élabore", "établissent": "établit",
+    "évaluent": "évalue",
+}
+# Ces mots ouvrent une proposition dont le sujet n'est plus « ce métier » (« veille à ce que les produits
+# soient expédiés », « aide les clients qui recherchent ») : on s'arrête là.
+_FIN_DU_SUJET = {"qui", "que", "qu", "dont", "où", "lorsque", "quand", "si", "puisque", "parce"}
+_MOT = re.compile(r"[^\W\d_]+", re.UNICODE)
+
+
+def _singulier(mot: str) -> str:
+    remplacement = VERBES_SINGULIER.get(mot.lower())
+    if remplacement is None:
+        return mot
+    if mot.isupper():
+        return remplacement.upper()
+    return remplacement[0].upper() + remplacement[1:] if mot[0].isupper() else remplacement
+
+
+def verbes_au_singulier(explication: str) -> str:
+    """Met au singulier (VERBES_SINGULIER) les verbes qui suivent « ce métier », mot entier par mot entier.
+
+    La citation de l'étudiant, au début, n'est jamais touchée : on cherche « ce métier » APRÈS elle.
+    On s'arrête au premier « qui », « que », « dont »… (le sujet change). Les majuscules sont gardées.
+    """
+    texte = explication or ""
+    debut_citation = _CITATION_EXPLICATION.match(texte)
+    apres_citation = debut_citation.end() if debut_citation else 0
+    repere = re.search(r"\bce métier\b", texte[apres_citation:], flags=re.IGNORECASE)
+    if not repere:
+        return texte
+    depart = apres_citation + repere.end()
+    morceaux, position = [texte[:depart]], depart
+    for m in _MOT.finditer(texte, depart):
+        if m.group().lower() in _FIN_DU_SUJET:
+            break
+        morceaux += [texte[position:m.start()], _singulier(m.group())]
+        position = m.end()
+    morceaux.append(texte[position:])
+    return "".join(morceaux)
+
+
 def lire_json_choix(texte: str, codes_candidates: list[str], avec_specialisation: bool = True,
                     profil: dict | None = None) -> list[dict]:
     """Vérifie la réponse du choix final. Lève ValueError si elle n'est pas utilisable.
@@ -658,6 +726,10 @@ def choisir_final(decoupage, specialisation, domaine_specialisation, annee, fich
             choix = lire_json_choix(resultat["texte"], [f["code"] for f in fiches], domaine_specialisation is not None,
                                     profil)
             changees = corriger_etiquettes(choix, fiches, domaine_specialisation)
+            for c in choix:  # lot 4e : après la vérification, qui ne change pas
+                corrigee = verbes_au_singulier(c["explication"])
+                if corrigee != c["explication"]:
+                    c["explication_modele"], c["explication"] = c["explication"], corrigee
             return {"choix": choix, "plan_b": False, "message": None, "detail": None, "essais": essai,
                     "deuxieme_essai": essai > 1, "detail_premier_essai": detail_premier,
                     "etiquettes_changees": changees, **suivi}
