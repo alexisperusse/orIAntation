@@ -196,7 +196,8 @@ def tests_d():
     at = page(0)
     texte = " ".join(m.value for m in at.markdown)
     verifier("consentement : nouveau point sur la mémoire",
-             "- Rien n'est sauvegardé dans un compte ni sur un disque. Pour aller plus vite, les résultats "
+             "- Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. Seuls tes votes « Utile » ou "
+             "« Pas utile », anonymes, sont gardés pour évaluer le prototype. Pour aller plus vite, les résultats "
              "restent en mémoire jusqu'à l'arrêt de l'application." in texte
              and "restent seulement dans cette session" not in texte)
     at = page(2, {"rep_interets": "trop court"})

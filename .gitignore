@@ -7,3 +7,5 @@ data_prototype/codes_index.json
 assets/
 # Fichiers système de macOS
 .DS_Store
+# Votes anonymes « Utile » / « Pas utile » (lot 5) : données d'évaluation, pas du code
+evaluation/retroaction.csv

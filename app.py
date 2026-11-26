@@ -4,13 +4,20 @@
 # Service externe : à la page de résultats, les intérêts, les expériences, les
 # compétences et « ce que tu ne veux pas » sont envoyés au modèle Mistral Small 3.2
 # par OpenRouter (llm.py), avec un fournisseur qui ne collecte pas les données.
+# Seule exception à « rien n'est sauvegardé » (lot 5) : les votes « Utile » / « Pas utile » des
+# cartes, anonymes, sont ajoutés à evaluation/retroaction.csv (date, code, étiquette, vote).
 # Le choix final reçoit aussi la spécialisation, l'année et les préférences de travail
 # (environnement, rythme, valeurs : contexte secondaire, lot 4d).
 
 import collections
 import copy
+import csv
+import datetime
 import hashlib
+import json
+import os
 import threading
+from pathlib import Path
 
 import streamlit as st
 
@@ -24,6 +31,14 @@ NOMBRE_ECRANS_FORMULAIRE = 6
 
 # Liens externes (s'ouvrent dans un nouvel onglet). Académos : mentorat en ligne, sous chaque carte.
 URL_ACADEMOS = "https://academos.qc.ca"
+
+# Rétroaction (lot 5) : une ligne par vote. Aucun texte de l'étudiant, aucune piste, aucune explication.
+# La variable ORIATATION_RETROACTION permet de tester sans toucher au vrai fichier.
+FICHIER_RETROACTION = Path(
+    os.environ.get("ORIATATION_RETROACTION", Path(__file__).resolve().parent / "evaluation" / "retroaction.csv")
+)
+ENTETE_RETROACTION = ["date_heure", "code_profession", "etiquette", "vote"]
+VOTES = {"utile": "Utile", "pas_utile": "Pas utile"}  # valeur écrite dans le fichier : texte du bouton
 
 TITRES_ECRANS = {
     1: "Ton parcours",
@@ -218,7 +233,9 @@ def afficher_consentement():
         st.subheader("Avant de commencer", anchor=False)
         st.markdown(
             "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
-            "- Rien n'est sauvegardé dans un compte ni sur un disque. Pour aller plus vite, "
+            "- Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. "
+            "Seuls tes votes « Utile » ou « Pas utile », anonymes, sont gardés pour évaluer le prototype. "
+            "Pour aller plus vite, "
             "les résultats restent en mémoire jusqu'à l'arrêt de l'application.\n"
             "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
             "tu ne veux pas, tes préférences de travail, ta spécialisation et ton année sont envoyés à un modèle de langage "
@@ -583,6 +600,38 @@ def resultats_finaux(analyse, domaine, specialisation, decoupage, profil):
     return sorted(resultats, key=lambda r: ordre.index(r[1])), None
 
 
+@st.cache_resource(show_spinner=False)
+def verrou_retroaction():
+    """Un verrou partagé entre les sessions : deux votes en même temps n'écrivent pas en même temps."""
+    return threading.Lock()
+
+
+def enregistrer_vote(code, etiquette, vote):
+    """Ajoute UNE ligne au fichier de rétroaction : date et heure, code de la profession, étiquette de la
+    carte, vote. Rien d'autre (jamais un texte de l'étudiant ni une explication)."""
+    ligne = [datetime.datetime.now().isoformat(timespec="seconds"), code, etiquette, vote]
+    with verrou_retroaction():
+        FICHIER_RETROACTION.parent.mkdir(parents=True, exist_ok=True)
+        nouveau = not FICHIER_RETROACTION.exists()
+        with FICHIER_RETROACTION.open("a", newline="", encoding="utf-8") as fichier:
+            ecrivain = csv.writer(fichier)
+            if nouveau:
+                ecrivain.writerow(ENTETE_RETROACTION)
+            ecrivain.writerow(ligne)
+
+
+def voter(code, etiquette, vote):
+    """Clic sur « Utile » ou « Pas utile » : un seul vote par carte (par profession) et par session."""
+    votes = st.session_state.setdefault("votes_cartes", {})
+    if code in votes:
+        return
+    votes[code] = vote  # noté d'abord : un double clic n'écrit jamais deux lignes
+    try:
+        enregistrer_vote(code, etiquette, vote)
+    except OSError:
+        pass  # disque plein ou dossier fermé : la démonstration continue, le vote n'est pas gardé
+
+
 def afficher_profession(position, profession, etiquette, explication=None):
     """Une carte : étiquette, titre, « Pourquoi : », description, puis appellations et domaine.
 
@@ -596,6 +645,13 @@ def afficher_profession(position, profession, etiquette, explication=None):
             profession["appellations"][:NOMBRE_APPELLATIONS], profession["domaine"],
             url_academos=URL_ACADEMOS,
         ))
+        if profession["code"] in st.session_state.get("votes_cartes", {}):
+            html(interface.merci_avis())  # à la place des boutons, pour cette carte seulement
+        else:
+            with st.container(horizontal=True, key=f"vote_{position}"):
+                for vote, libelle in VOTES.items():
+                    st.button(libelle, key=f"vote_{vote}_{position}", on_click=voter,
+                              args=(profession["code"], texte, vote))
 
 
 def modele_de_recherche_charge():
@@ -651,7 +707,17 @@ def afficher_resultats():
     # Profil vide, ou texte trop court pour donner une seule piste (par exemple « ok »).
     analyse = None
     if profil["interets"] or profil["experiences"] or morceaux_fusion:
-        decoupage, analyse, resultats, message = analyser_profil_avec_avancement(profil, morceaux_fusion)
+        # Résultats gardés dans la session (lot 5) : un clic sur « Utile » ou « Pas utile » refait la page
+        # sans refaire l'analyse, et les 5 cartes ne changent pas sous la souris de l'étudiant.
+        cle = json.dumps([profil, st.session_state.get("rep_specialisation"), st.session_state.get("rep_annee"),
+                          preferences_travail()], ensure_ascii=False, sort_keys=True)
+        memoire = st.session_state.get("memo_resultats")
+        if memoire and memoire[0] == cle:
+            decoupage, analyse, resultats, message = memoire[1]
+        else:
+            donnees = analyser_profil_avec_avancement(profil, morceaux_fusion)
+            st.session_state["memo_resultats"] = (cle, donnees)
+            decoupage, analyse, resultats, message = donnees
 
     if analyse is None:
         with st.container(key="carte_profil_vide"):

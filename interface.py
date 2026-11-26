@@ -300,6 +300,16 @@ header[data-testid="stHeader"] { background: transparent; }
     color: #4b5563; font-size: 0.9rem; line-height: 1.5;
 }
 .stApp .oria-carte .oria-carte-details strong { color: #4b5563; font-weight: 600; }
+/* Boutons de vote : petits et sobres (même famille que les autres boutons, en plus petit) */
+.stApp [class*="st-key-vote_"][class*="st-key-vote_"] { margin-top: 0.25rem; gap: 0.6rem; }
+.stApp [class*="st-key-vote_"] [data-testid="stBaseButton-secondary"] {
+    min-height: 2.1rem; padding: 0.15rem 1.1rem; border-width: 1.5px; border-color: #9aa4b2;
+}
+.stApp [class*="st-key-vote_"] [data-testid="stBaseButton-secondary"] p { font-size: 0.9rem !important; }
+.oria-merci {
+    display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0 0 !important;
+    color: #002855; font-size: 0.9rem; font-weight: 600;
+}
 /* Liens du lot 5 : bleu vif #0072ce sur blanc (contraste 4,9), soulignés */
 .stApp .oria-carte .oria-lien { color: #0072ce; text-decoration: underline; font-weight: 600; }
 .stApp .oria-carte .oria-lien:hover { color: #002855; }
@@ -678,6 +688,11 @@ def section_compris(pistes, message=None, aucune=False):
         f'<summary><span class="oria-compris-titre">Ce que nous avons compris de ton profil</span>{CHEVRON}</summary>'
         f"{corps}</details>"
     )
+
+
+def merci_avis():
+    """« Merci pour ton avis » : remplace les boutons de vote d'une carte (texte fixe, icône SVG)."""
+    return f'<p class="oria-merci" role="status">{icone_crochet(16)}<span>Merci pour ton avis</span></p>'
 
 
 def pilule(etiquette_classe, texte):
