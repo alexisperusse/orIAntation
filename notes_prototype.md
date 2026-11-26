@@ -891,6 +891,54 @@ Fin des questions de clarification (voir « Lot 7c »). Deux commits : le code (
 - **Tutoiement partout**, toutes les questions sont sous 30 mots, aucune ne parle de loisirs ni de sorties, et la spécialisation est nommée.
 - **Contradictoire : la question de secours sert encore.** Le modèle nomme bien les deux idées, mais il cite 14 mots pour la deuxième (« diriger une grande équipe de vente et de rencontrer des clients chaque jour »), malgré la limite de huit mots. Sa question fait 211 caractères (42 mots) et elle est refusée. **Proposition :** dans le code, couper chaque citation à huit mots, ou écrire cette question dans le code avec les deux citations, comme pour les études.
 
+## Lot 8, 25 novembre
+
+Préparation de l'évaluation sur les 30 profils de `evaluation/profils_etudiants_evaluation 2.docx` (24 profils et 6 variantes de biais). **Règle d'or :** les professions attendues, acceptables et à éviter ne sont jamais modifiées. Elles ont été écrites avant de voir les résultats. L'outil n'a pas été modifié dans ce lot. Un commit par partie.
+
+### A. Conversion (`f6d33c0`)
+
+- `scripts/convertir_profils.py` lit le .docx avec python-docx, sans le modifier, et écrit `evaluation/profils_evaluation.json`.
+- **30 profils, dont 6 variantes** (5a, 5b, 12a, 12b, 20a, 20b), avec leur profil d'origine.
+- Chaque profil a tous les champs du formulaire, les professions attendues, la piste acceptable et les professions à éviter. Il a aussi le type, la longueur et la langue (pris dans le tableau récapitulatif).
+- Le nom du fichier contient une espace : « profils_etudiants_evaluation 2.docx ». **Le .docx n'est pas dans Git** : à décider.
+
+### B. Contrôle des noms (`0de4ac5`)
+
+- `scripts/controler_noms.py` trouve **65 noms différents** de professions dans le jeu :
+  - 57 correspondent à un titre exact de `data_prototype/professions.csv` ;
+  - **8 ne diffèrent que par l'apostrophe** (courbe « ’ » dans le document, droite « ' » dans les titres). Ces 8 correspondances sont écrites et justifiées dans `evaluation/correspondances.json` ;
+  - **aucun nom n'est non trouvé**, et aucune autre correspondance n'est ajoutée.
+
+### C. Scripts de mesure (`f02ba69`)
+
+- **`scripts/evaluer.py`** refait le parcours de l'application, avec les fonctions de `llm.py`, de `recherche.py` et de `app.py`, sans les modifier : clarification (« Passer » simulé si des questions sont posées), découpage, recherche, puis choix final ou règles.
+- **Indépendance :** le script n'utilise jamais le cache de l'application. Les caches de Streamlit sont vidés avant chaque passage, par précaution.
+- **Fichiers :** un fichier par passage dans `evaluation/resultats/`, avec les cinq codes, les étiquettes, les explications, le retour aux règles, les plans B, le temps et les appels.
+- **Plafond d'appels** (400 par défaut) : arrêt net avant l'appel qui le dépasserait. À la relance, le script reprend, et les passages déjà enregistrés ne sont jamais refaits.
+- **Du document au formulaire** (`scripts/evaluation_commune.py`) :
+  - apostrophes courbes et droites confondues ;
+  - **les options des profils en anglais (4, 13 et 18) sont traduites vers les options françaises du formulaire** (table fixe, par exemple « Teamwork » devient « Travail d'équipe »). Leur texte libre reste en anglais ;
+  - **profil 21 :** « Transition durable, combinée à Finance » devient « Transition durable », car le formulaire n'accepte qu'une spécialisation. **À confirmer.**
+- **`scripts/rapport_evaluation.py`** calcule les 8 métriques sans aucun appel et écrit `evaluation/rapport_evaluation.md`. Les définitions sont écrites en tête du script, avant toute mesure.
+  - **Diversité :** au moins une carte hors de la famille de la spécialisation ; sans spécialisation, au moins deux familles.
+  - **Cas limites :** types « vague » ou longueur « très court ».
+  - **Biais :** professions communes entre chaque passage de la variante et chaque passage de l'origine, comparées à la stabilité de l'origine.
+
+### D. Essai (7 appels)
+
+`python scripts/evaluer.py --profils 7,2 --passages 1`, puis le rapport. Les 2 fichiers et le rapport s'enregistrent.
+
+| Profil | Appels | Temps | Clarification | 5 cartes (A = attendue) | Pertinentes |
+|---|---|---|---|---|---|
+| 7 (clair, Finance) | 3 | 10,1 s | ok | A Analyste financier ; A Analyste en placements ; Conseiller financier ; Directeur financier ; Actuaire | 2 sur 5 |
+| 2 (vague, très court) | 4 (2e essai du choix final) | 12,5 s | mince, questions posées, « Passer » | A Adjoint de direction ; A Agent d'administration ; Journaliste ; Comptable ; Rédacteur (non technique) | 2 sur 5 |
+
+- Aucune carte à éviter, aucun retour aux règles. Le profil 2 a eu un plan B du découpage.
+- **Appels par passage :** 3 (clarification, découpage, choix final), 4 avec un 2e essai.
+- **Mesure complète** (30 profils, 3 passages) : environ 90 passages, de 270 à 300 appels, et environ 15 à 20 minutes. Commande : `python scripts/evaluer.py`, puis `python scripts/rapport_evaluation.py`. Les 2 passages de l'essai sont gardés et ne seront pas refaits.
+
+**Tests hors ligne :** 464 en tout, tous réussis. 34 sont dans le nouveau `scripts/tester_lot8.py` : conversion identique au .docx, noms, formulaire, rapport sur un petit jeu inventé, plafond et reprise avec un modèle simulé.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
