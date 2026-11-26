@@ -499,6 +499,15 @@ def texte_envoye_clarification(profil: dict) -> str:
     return json.dumps(messages_clarification(profil), ensure_ascii=False, sort_keys=True)
 
 
+_PAIRE_GUILLEMETS = re.compile(r'["“”«]\s*([^"“”«»]+?)\s*["“”»]')
+
+
+def guillemets_question(question: str) -> str:
+    """Les mots de l'étudiant cités dans une question : entre « » avec des espaces insécables (lot 7b).
+    Le modèle met presque toujours des guillemets droits."""
+    return _PAIRE_GUILLEMETS.sub(lambda m: f"«\u00a0{m.group(1)}\u00a0»", question)
+
+
 def lire_json_clarification(texte: str) -> dict:
     """{"statut", "questions"} tels que donnés par le modèle. Lève ValueError si la réponse est inutilisable."""
     texte = re.sub(r"^```(?:json)?\s*|\s*```$", "", (texte or "").strip())
@@ -513,7 +522,7 @@ def lire_json_clarification(texte: str) -> dict:
         raise ValueError("« questions » n'est pas une liste.")
     propres = []
     for q in questions:
-        q = " ".join(str(q or "").split())
+        q = guillemets_question(" ".join(str(q or "").split()))
         if q and len(q) <= LONGUEUR_MAX_QUESTION and q not in propres:
             propres.append(q)
     return {"statut": statut, "questions": propres[:MAX_QUESTIONS]}

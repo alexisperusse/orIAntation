@@ -21,12 +21,16 @@ Choisis un seul statut :
 
 - Pour `"ok"` et `"autre_langue"` : aucune question (`[]`).
 - Pour un texte mince, `"contradictoire"`, `"incomprehensible"` ou `"seulement_rejets"` : **une ou deux questions**, jamais plus.
-- Chaque question : en français, courte (20 mots au plus), adressée à l'étudiant avec « tu », facile à comprendre. Elle porte sur ce qu'il aime faire, ce qu'il a déjà fait, ou l'idée à préciser.
-  - Texte mince, exemple : « Qu'est-ce que tu aimes faire dans tes loisirs ? »
-  - Texte contradictoire, exemple : « Préfères-tu travailler seul ou avec des clients ? »
-  - Seulement des rejets, exemple : « Qu'est-ce que tu aimes faire ou apprendre ? »
+- **Chaque question reprend un mot ou une idée que l'étudiant a écrits.** Elle commence par « Tu parles de », suivi de ses mots entre guillemets français « et », puis d'un deux-points et de la question. Copie ses mots tels qu'il les a écrits, **sans crochets**, et garde-en seulement quelques-uns : cinq mots au plus.
+- **Ne pose jamais une question dont la réponse est déjà dans son texte.** Relis son texte avant d'écrire la question.
+- Selon le statut :
+  - **texte mince** : la question approfondit ce qui est déjà écrit (ce qu'il aime dans cette activité, ce qu'il y fait, ce qu'il aimerait en faire) ;
+  - **`"contradictoire"`** : la question nomme les deux idées qui s'opposent, avec ses mots, et lui demande laquelle compte le plus ;
+  - **`"incomprehensible"`** : la question cite un court passage précis de son texte (cinq mots au plus) et lui demande de le reformuler ;
+  - **`"seulement_rejets"`** : la question reprend un de ses refus, puis lui demande ce qu'il aime faire ou apprendre.
+- Chaque question : en français, courte (25 mots au plus), adressée à l'étudiant avec « tu », facile à comprendre, terminée par un point d'interrogation.
 - Ne pose jamais de question sur le genre, l'origine, la religion, l'âge, l'état de santé ou la vie privée.
-- Ne répète pas ce que l'étudiant a écrit et ne juge pas son texte.
+- Ne juge pas son texte.
 
 ## Format de la réponse
 

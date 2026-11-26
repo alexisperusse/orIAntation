@@ -217,9 +217,48 @@ def tests_b():
         llm.demander = original
 
 
+def tests_7b():
+    print("\nLot 7b. Consigne de clarification sans exemple de question")
+    texte = (RACINE / "prompts" / "clarification.md").read_text(encoding="utf-8")
+    verifier("aucun point d'interrogation dans la consigne (donc aucune question toute faite à recopier)",
+             "?" not in texte and "？" not in texte)
+    anciennes = ["Qu'est-ce que tu aimes faire dans tes loisirs", "Préfères-tu travailler seul ou avec des clients",
+                 "Qu'est-ce que tu aimes faire ou apprendre ?"]
+    verifier("les anciens exemples de questions ont disparu", not any(q in texte for q in anciennes))
+    verifier("chaque question reprend un mot de l'étudiant et ne demande rien de déjà écrit",
+             "reprend un mot ou une idée que l'étudiant a écrits" in texte
+             and "Ne pose jamais une question dont la réponse est déjà dans son texte" in texte)
+    import re
+
+    verifier("aucun gabarit entre crochets à recopier (« [mot de l'étudiant] »)",
+             not re.search(r"\[[^\]]*\w[^\]]*\]", texte))  # « [] » du format JSON permis
+    verifier("les mots de l'étudiant entre « », cinq au plus", "entre guillemets français" in texte and "cinq mots au plus" in texte)
+    verifier("une règle par statut (mince, contradictoire, incompréhensible, seulement des refus)",
+             all(m in texte for m in ("approfondit ce qui est déjà écrit", "nomme les deux idées qui s'opposent",
+                                      "lui demande de le reformuler", "lui demande ce qu'il aime faire ou apprendre")))
+
+
+def tests_guillemets():
+    print("\nLot 7b. Guillemets français dans les questions")
+    nb = "\u00a0"
+    lu = llm.lire_json_clarification(json.dumps({"statut": "contradictoire", "questions": [
+        'Tu parles de "travailler seul" et "diriger une équipe" : laquelle compte le plus ?',
+        "Tu parles de “hockey” : qu'aimes-tu ?", "Tu parles de « vente » : et toi ?"]}))
+    verifier("guillemets droits remplacés par « » avec espaces insécables, pour chaque paire",
+             lu["questions"][0] == f"Tu parles de «{nb}travailler seul{nb}» et «{nb}diriger une équipe{nb}» : laquelle compte le plus ?",
+             lu["questions"][0])
+    verifier("guillemets courbes aussi", lu["questions"][1] == f"Tu parles de «{nb}hockey{nb}» : qu'aimes-tu ?", lu["questions"][1])
+    verifier("deux questions au plus, toujours", len(lu["questions"]) == 2)
+    verifier("guillemets français : espaces rendues insécables",
+             llm.lire_json_clarification('{"statut": "mince", "questions": ["Tu parles de « vente » : et toi ?"]}')["questions"][0]
+             == f"Tu parles de «{nb}vente{nb}» : et toi ?")
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
     tests_c()
+    tests_7b()
+    tests_guillemets()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
