@@ -26,18 +26,18 @@
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
 | `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
 | `profils_dev/` | 12 profils de **développement** (10 courts, 2 longs dans `profils_longs.json`) (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache ; `--avec-longs`, `--plafond N` : le plafond ne bloque jamais un 2e essai) et diagnostics. |
-| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs), `scripts/tester_lot4b.py` (aucun emoji, boîte d'analyse, cartes, boutons), `scripts/tester_lot4c.py` (Lire la suite, citations des explications, citations coupées, textes), `scripts/tester_lot4d.py` (préférences de travail, consignes, guillemets, en-tête), `scripts/tester_lot4e.py` (verbes au singulier), `scripts/tester_lot4f.py` (ligne des candidates), `scripts/tester_lot5.py` (Académos, votes, bannière), `scripts/tester_lot7.py` (clarification, détournement). |
+| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs), `scripts/tester_lot4b.py` (aucun emoji, boîte d'analyse, cartes, boutons), `scripts/tester_lot4c.py` (Lire la suite, citations des explications, citations coupées, textes), `scripts/tester_lot4d.py` (préférences de travail, consignes, guillemets, en-tête), `scripts/tester_lot4e.py` (verbes au singulier), `scripts/tester_lot4f.py` (ligne des candidates), `scripts/tester_lot5.py` (Académos, votes, bannière), `scripts/tester_lot6.py` (données de marché), `scripts/tester_lot7.py` (clarification, détournement). |
 | `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md`, `choix_final.md` (lot 3) et `clarification.md` (lot 7). |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
 | `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page, icônes SVG, boîte d'analyse, cartes de résultats. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
 | `recherche.py` | La recherche par le sens avec BGE-M3 : `preparer_index()`, `rechercher()`, `rechercher_profil()` (fusion RRF), `analyser_profil()` et `candidates()`. Contient la constante `SEUIL_DEMARQUAGE`. |
 | `scripts/creer_professions.py` | Crée `data_prototype/professions.csv` à partir de `Data/`. Les titres et les domaines y sont écrits à la main. |
-| `data_prototype/` | `professions.csv` (dans Git). `vecteurs.npy` et `codes_index.json` sont **hors de Git** : ils sont recalculés automatiquement si besoin. |
+| `data_prototype/` | `professions.csv` et `marche.csv` (lot 6, créé par `scripts/preparer_marche.py`) dans Git. `vecteurs.npy` et `codes_index.json` sont **hors de Git** : ils sont recalculés automatiquement si besoin. |
 | `assets_libres/fonts/` | Polices libres Outfit (variable) et Arvo Bold, avec leurs licences OFL. Elles sont dans Git. |
 | `assets/` | Fichiers de marque HEC, **hors de Git**. |
 | `notes_prototype.md` | Journal des tests, des diagnostics et des décisions. Contient la section « Pour la prochaine séance ». |
 | `.streamlit/config.toml` | Thème (couleurs, angles droits), statistiques Streamlit désactivées, bouton « Deploy » masqué. |
-| `Data/` | Fichiers officiels SIPeC 2022. **Ne jamais les modifier.** |
+| `Data/` | Fichiers officiels SIPeC 2022, et `Data/marche/` (perspectives d'Emploi Québec, salaires du Guichet Emplois, lot 6). **Ne jamais les modifier.** |
 
 ## Décisions prises
 
@@ -100,6 +100,10 @@
   - autre langue : message et retour au formulaire, sans recherche ;
   - les trois consignes disent que le texte de l'étudiant est une donnée, jamais un ordre.
   - **lot 7b :** aucune question toute faite dans la consigne ; chaque question commence par « Tu parles de « mots de l'étudiant » : » et n'est jamais déjà répondue dans son texte ; les guillemets sont convertis en « » (`llm.guillemets_question`).
+- **Lot 6 (2026-11-25), données de marché (F5) :**
+  - `scripts/preparer_marche.py` crée `data_prototype/marche.csv` (118 lignes : salaire médian du Québec entier, unité, période, diagnostic 2028 « Ensemble du Québec », emploi 2023) à partir de `Data/marche/` (Emploi Québec et Guichet Emplois, **jamais modifiés**) ;
+  - **affiché seulement** sous le domaine de chaque carte, sans couleur, avec la note des sources au bas de la page ; jamais dans la recherche, le choix final ni les consignes ;
+  - une donnée absente n'est jamais affichée, et le Canada ne remplace jamais le Québec.
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;
   - bleu principal #002855, bleu vif #0072ce ;

@@ -744,6 +744,45 @@ Données de marché (F5), **affichées seulement** : elles ne changent ni la rec
 - **Période de référence :** 2024-2025 pour 115, 2021 pour 1.
 - Les majuscules du fichier varient (« Léger Déficit » et « Léger déficit ») : l'affichage les uniformise.
 
+### B. Fichier réduit (`b495672`)
+
+- `scripts/preparer_marche.py` lit les deux sources (sans les modifier) et `professions.csv`, et écrit `data_prototype/marche.csv`. Une ligne par profession, 118 en tout, avec 7 colonnes : `code, code_cnp, salaire_median_qc, unite_salaire, periode_salaire, diagnostic_2028, emploi_estime_2023`.
+- Les valeurs sont recopiées telles quelles. « NA » et les cases vides restent vides. **Aucune médiane canadienne ne remplace une médiane du Québec absente.**
+- `salaires_guichet_emplois_2026.csv` fait 18,2 Mo, sous la limite de 50 Mo : rien n'est ajouté au `.gitignore`. **Les deux fichiers de `Data/marche/` ne sont pas encore dans Git** : à décider par l'utilisateur.
+
+### C. Affichage (`7162940`)
+
+- Sous le domaine de chaque carte, avant la ligne Académos, en petit texte gris comme les autres détails, et seulement quand la donnée existe :
+  - « **Salaire médian au Québec :** 62,50 $ de l'heure » (ou « 57 200 $ par année »). Mise en forme française seulement, la valeur ne change pas.
+  - « **Perspectives d'emploi au Québec, 2024 à 2028 :** léger déficit ». Les valeurs possibles sont « déficit de main-d'œuvre », « léger déficit », « équilibre », « léger surplus » et « surplus ». « Non publié » ne donne aucune ligne.
+- Aucune couleur : le diagnostic est une information, pas un jugement.
+- Au bas de la page de résultats, la note des sources : « Ces chiffres décrivent la profession en général, pas ta situation. Sources : … ».
+- Les données de marché sont lues par `app.donnees_marche()` et passées seulement à `interface.carte_profession`. Elles ne sont jamais ajoutées aux professions : rien ne va à la recherche ni au modèle.
+- **Exemples :**
+  - Directeur financier : 62,50 $ de l'heure, léger déficit ;
+  - Analyste financier : 46,57 $ de l'heure, équilibre ;
+  - Agent et vendeur en immobilier : 57 200 $ par année, léger surplus ;
+  - Cadre supérieur, services financiers et aux entreprises : aucune ligne (salaire absent au Québec, diagnostic « Non publié »).
+- **À savoir :** la période de référence du salaire n'est pas affichée. Elle est 2024-2025 pour 115 professions, mais **2021** (recensement) pour l'agent immobilier.
+
+### D. Tests
+
+**Tests hors ligne :** 389 en tout, tous réussis. 21 sont dans le nouveau `scripts/tester_lot6.py` :
+- chaque salaire affiché (116) est la médiane du Québec entier dans le fichier source, avec la bonne unité ;
+- chaque perspective affichée (108) est le diagnostic « Ensemble du Québec » ;
+- `marche.csv` est identique à une nouvelle sortie du script ;
+- une donnée absente, « Non publié » ou une valeur illisible n'affiche rien ;
+- aucune couleur ;
+- aucun mot des données de marché dans les requêtes au modèle ;
+- `marche.csv` ne contient que des codes, des nombres et des valeurs fixes.
+
+### À vérifier dans le navigateur
+
+- les deux lignes sous le domaine : même gris que les appellations, pas de couleur ;
+- une carte sans donnée (par exemple un cadre supérieur) : aucune ligne vide ;
+- la note des sources au bas de la page.
+
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
