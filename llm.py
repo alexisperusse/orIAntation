@@ -453,12 +453,25 @@ MAX_TOKENS_CLARIFICATION = 300
 MESSAGE_AUTRE_LANGUE = "Pour bien t'analyser, écris ton texte en français ou en anglais."
 # Questions de secours, quand le statut demande des questions mais que le modèle n'en donne pas de valables.
 QUESTIONS_DE_SECOURS = {
-    "mince": ["Qu'est-ce que tu aimes faire, dans tes études ou dans tes loisirs ?",
-              "As-tu déjà eu un emploi, fait du bénévolat ou une activité dont tu as aimé une partie ?"],
+    # Lot 7d : jamais de loisirs ; la 2e question (études) est écrite par le code (question_etudes).
+    "mince": ["Quel genre de tâches aimerais-tu faire dans un emploi : organiser, analyser, conseiller, créer ou vendre ?"],
     "seulement_rejets": ["Qu'est-ce que tu aimes faire ou apprendre, même en dehors de l'école ?"],
     "contradictoire": ["Tu as écrit deux idées qui semblent opposées : laquelle compte le plus pour toi ?"],
     "incomprehensible": ["Peux-tu décrire en quelques phrases simples ce que tu aimes faire ?"],
 }
+
+
+SANS_SPECIALISATION = "Je ne sais pas encore"
+# Une question à la troisième personne (« l'attirerait ») n'est pas adressée à l'étudiant : refusée (lot 7d).
+TROISIEME_PERSONNE = ("l'attirerait", "l’attirerait")
+
+
+def question_etudes(specialisation) -> str:
+    """Lot 7d : la question sur les études d'un profil mince, écrite par le code (jamais par le modèle)."""
+    specialisation = (specialisation or "").strip()
+    if specialisation and specialisation != SANS_SPECIALISATION:
+        return f"Dans ta spécialisation en {specialisation}, qu'est-ce qui t'intéresse le plus ?"
+    return "Quel cours as-tu préféré jusqu'ici, et pourquoi ?"
 
 
 def textes_clarification(profil: dict) -> dict:
@@ -494,7 +507,7 @@ def messages_clarification(profil: dict) -> list[dict]:
         f"- Année d'études : {(profil.get('annee') or '').strip() or '(non précisée)'}",
         "",
         f"Nombre de mots écrits : {mots}"
-        + (" : le profil est MINCE (moins de 25 mots). Pose des questions pour en savoir plus."
+        + (" : le profil est MINCE (moins de 25 mots). Pose une seule question, sur le rôle ou la tâche."
            if mots < MIN_MOTS_CLARIFICATION else " : la longueur suffit."),
     ])
     return [{"role": "system", "content": consignes}, {"role": "user", "content": contenu}]
@@ -529,6 +542,8 @@ def lire_json_clarification(texte: str) -> dict:
     propres = []
     for q in questions:
         q = guillemets_question(" ".join(str(q or "").split()))
+        if any(m in q.lower() for m in TROISIEME_PERSONNE):
+            continue  # pas adressée à l'étudiant
         if q and len(q) <= LONGUEUR_MAX_QUESTION and q not in propres:
             propres.append(q)
     return {"statut": statut, "questions": propres[:MAX_QUESTIONS]}
@@ -562,15 +577,23 @@ def analyser_clarification(profil: dict) -> dict:
     except Exception as erreur:
         detail, _raison = _detail_erreur(erreur)
         return {"statut": "ok", "questions": [], "plan_b": True, "detail": detail, "brut": None, "mots": mots,
-                "statut_modele": None}
+                "statut_modele": None, "secours": False}
     statut = statut_final(lu["statut"], mots, profil)
+    secours = False
     if statut in ("ok", "autre_langue"):
         questions = []
+    elif statut == "mince":
+        # Lot 7d : 1 question du modèle (rôle ou tâche), puis la question sur les études, écrite par le code.
+        questions = lu["questions"][:1]
+        if not questions:
+            questions, secours = list(QUESTIONS_DE_SECOURS["mince"]), True
+        questions.append(question_etudes(profil.get("specialisation")))
     else:
-        questions = lu["questions"] if lu["statut"] == statut or statut == "mince" else []
-        questions = questions or QUESTIONS_DE_SECOURS[statut]
+        questions = lu["questions"] if lu["statut"] == statut else []
+        if not questions:
+            questions, secours = list(QUESTIONS_DE_SECOURS[statut]), True
     return {"statut": statut, "questions": questions[:MAX_QUESTIONS], "plan_b": False, "detail": None,
-            "brut": resultat["texte"], "mots": mots, "statut_modele": lu["statut"]}
+            "brut": resultat["texte"], "mots": mots, "statut_modele": lu["statut"], "secours": secours}
 
 
 # ---------------------------------------------------------------------------

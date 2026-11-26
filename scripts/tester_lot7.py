@@ -79,7 +79,8 @@ def tests_a():
         llm.demander = FauxModele('{"statut": "ok", "questions": ["Q1 ?", "Q2 ?", "Q3 ?"]}')
         r = llm.analyser_clarification({"interets": mots(24)})
         verifier("24 mots : « mince » décidé par le code, même si le modèle dit « ok »", r["statut"] == "mince", r)
-        verifier("deux questions au plus", r["questions"] == ["Q1 ?", "Q2 ?"], r["questions"])
+        verifier("mince : 1 question du modèle, puis celle des études écrite par le code (2 au plus)",
+                 r["questions"] == ["Q1 ?", llm.question_etudes(None)], r["questions"])
         r = llm.analyser_clarification({"interets": mots(20), "experiences": mots(3), "autre_competence": "Ski",
                                         "a_eviter": "rien"})
         verifier("25 mots en tout (intérêts, expériences, autre compétence, à éviter) : « ok », aucune question",
@@ -226,7 +227,7 @@ def tests_7b():
                  "Qu'est-ce que tu aimes faire ou apprendre ?"]
     verifier("les anciens exemples de questions ont disparu", not any(q in texte for q in anciennes))
     verifier("chaque question reprend un mot de l'étudiant et ne demande rien de déjà écrit",
-             texte.count("« Tu parles de »") >= 1 and texte.count("Tu parles de") >= 3
+             texte.count("« Tu parles de »") >= 1 and texte.count("Tu parles de") >= 2
              and "Ne pose jamais une question dont la réponse est déjà dans son texte" in texte)  # lot 7c
     import re
 
@@ -235,7 +236,7 @@ def tests_7b():
     verifier("les mots de l'étudiant entre « », cinq au plus", "entre guillemets français" in texte and "cinq mots au plus" in texte
              and "vraie phrase interrogative, avec un verbe" in texte)
     verifier("une règle par statut (mince, contradictoire, incompréhensible, seulement des refus)",
-             all(m in texte for m in ("quel rôle ou quelle tâche l'attire", "nomme les deux idées qui s'opposent",
+             all(m in texte for m in ("quel rôle ou quelle tâche t'attirerait", "nomme les deux idées qui s'opposent",
                                       "lui demande de le reformuler", "lui plairait au travail ou dans ses études")))
 
 
@@ -261,8 +262,8 @@ def tests_7c():
     verifier("profil mince : 1re question sur un rôle ou une tâche, avec 3 ou 4 rôles concrets",
              "trois ou quatre rôles concrets du monde du travail" in texte
              and all(r in texte for r in ("organiser", "analyser", "conseiller", "vendre", "gérer", "créer")))
-    verifier("profil mince : 2e question sur les études (spécialisation nommée, sinon cours préféré)",
-             "nomme cette spécialisation" in texte and "quel cours il a préféré jusqu'ici, et pourquoi" in texte)
+    verifier("profil mince : la consigne ne demande plus de question sur les études (lot 7d : écrite par le code)",
+             "ne pose pas de question sur ses études" in texte and "nomme cette spécialisation" not in texte)
     verifier("jamais de question sur ce qu'il fait dans ses loisirs ou ses sorties",
              "une question ne demande jamais ce que l'étudiant fait dans ses loisirs ou ses sorties" in texte)
     verifier("moins de 30 mots par question", "moins de 30 mots" in texte and "25 mots au plus" not in texte)
@@ -281,6 +282,55 @@ def tests_7c():
              llm.mots_de_l_etudiant({"interets": "J'aime le sport.", "specialisation": "Marketing", "annee": "2e année"}) == 3)
 
 
+def tests_7d():
+    print("\nLot 7d. Question sur les études écrite par le code, secours, tutoiement")
+    verifier("spécialisation choisie : « Dans ta spécialisation en Marketing, qu'est-ce qui t'intéresse le plus ? »",
+             llm.question_etudes("Marketing") == "Dans ta spécialisation en Marketing, qu'est-ce qui t'intéresse le plus ?")
+    attendu = "Quel cours as-tu préféré jusqu'ici, et pourquoi ?"
+    verifier("« Je ne sais pas encore » ou aucune spécialisation : le cours préféré",
+             llm.question_etudes("Je ne sais pas encore") == attendu and llm.question_etudes(None) == attendu
+             and llm.question_etudes("") == attendu)
+    original = llm.demander
+    try:
+        llm.demander = FauxModele('{"statut": "ok", "questions": ["Tu parles de « sport » : quel rôle t\'attirerait le plus : organiser ou vendre ?", "Quel cours ?"]}')
+        r = llm.analyser_clarification({"interets": mots(10), "specialisation": "Finance"})
+        verifier("mince : la 2e question du modèle est remplacée par celle du code (spécialisation nommée)",
+                 r["questions"][1] == "Dans ta spécialisation en Finance, qu'est-ce qui t'intéresse le plus ?"
+                 and len(r["questions"]) == 2 and not r["secours"], r["questions"])
+        llm.demander = FauxModele('{"statut": "ok", "questions": []}')
+        r = llm.analyser_clarification({"interets": mots(10), "specialisation": "Je ne sais pas encore"})
+        secours = "Quel genre de tâches aimerais-tu faire dans un emploi : organiser, analyser, conseiller, créer ou vendre ?"
+        verifier("mince sans question valide : secours (tâches), puis le cours préféré ; noté « secours »",
+                 r["questions"] == [secours, attendu] and r["secours"], r["questions"])
+        verifier("la question de secours ne parle jamais de loisirs",
+                 not any("loisir" in q for qs in llm.QUESTIONS_DE_SECOURS.values() for q in qs))
+        llm.demander = FauxModele('{"statut": "ok", "questions": ["Tu parles de « sport » : quel rôle l\'attirerait le plus : organiser ou vendre ?"]}')
+        r = llm.analyser_clarification({"interets": mots(10)})
+        verifier("une question à la troisième personne (« l'attirerait ») est refusée, le secours la remplace",
+                 r["questions"][0] == secours and r["secours"], r["questions"])
+        verifier("lire_json_clarification refuse « l'attirerait » (apostrophe droite ou courbe)",
+                 llm.lire_json_clarification('{"statut": "ok", "questions": ["quel rôle l’attirerait ?", "et t\'attirerait ?"]}')["questions"]
+                 == ["et t'attirerait ?"])
+    finally:
+        llm.demander = original
+    texte = (RACINE / "prompts" / "clarification.md").read_text(encoding="utf-8")
+    verifier("consigne : tutoiement (« t'attirerait »), jamais « l'attirerait »",
+             "t'attirerait" in texte and "l'attirerait" not in texte and "l’attirerait" not in texte)
+    verifier("consigne : contradictoire, chaque idée en huit mots au plus, moins de 200 caractères",
+             "chacune en huit mots au plus" in texte and "moins de 200 caractères" in texte)
+
+    from streamlit.testing.v1 import AppTest
+
+    faux = FauxModele('{"statut": "ok", "questions": ["Tu parles de « organiser » : quel rôle t\'attirerait le plus : organiser ou gérer ?"]}')
+    at = page(faux, {**MINCE, "rep_specialisation": "Marketing", "rep_annee": "2e année"})
+    envoye = next(m for n, m in faux.appels if n == "clarification")
+    verifier("application : la spécialisation et l'année sont envoyées à l'analyse",
+             "- Spécialisation envisagée : Marketing" in envoye and "- Année d'études : 2e année" in envoye, envoye[-300:])
+    verifier("application : 2 champs, le 2e sur la spécialisation",
+             len(at.text_area) == 2 and at.text_area[1].label.startswith("Dans ta spécialisation en Marketing"),
+             [t.label for t in at.text_area])
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
@@ -288,5 +338,6 @@ if __name__ == "__main__":
     tests_7b()
     tests_guillemets()
     tests_7c()
+    tests_7d()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

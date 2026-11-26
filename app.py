@@ -410,6 +410,10 @@ def construire_profil():
         # Lot 7 : « autre compétence » à part, pour l'analyse de clarification (llm.textes_clarification).
         # N'est pas lu par le découpage (llm.message_profil), qui la reçoit déjà dans « competences ».
         "autre_competence": autre,
+        # Lot 7d : contexte pour l'analyse de clarification seulement (llm.messages_clarification,
+        # llm.question_etudes). Ni le découpage ni la recherche ne lisent ces deux clés.
+        "specialisation": etat.get("rep_specialisation"),
+        "annee": etat.get("rep_annee"),
     }
 
 
