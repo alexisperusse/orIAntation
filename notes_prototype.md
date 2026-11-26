@@ -541,6 +541,50 @@ Les chiffres ont été relus à la main : les premiers comptes automatiques se t
 - **Retours aux règles :** 3 sur 10, contre 0 sur 12 au lot 4c2. Les profils 4 et 5 donnaient des réponses valides au lot 4c2. La réponse refusée n'était pas gardée par le script, donc la citation fautive n'est pas connue.
 - **Verbes au pluriel :** la consigne ne suffit pas. Le modèle recopie encore « planifient, organisent, dirigent… » de la description.
 
+## Lot 4e, 25 novembre
+
+Diagnostic des retours aux règles du lot 4d, et verbes au singulier dans les explications. Un commit par partie.
+
+### Ce qui a changé
+
+- **A** (`1545883`).
+  - `rejouer.py --lot4e --plafond 30` garde chaque réponse refusée du choix final, avec la raison exacte, l'explication et la citation en faute, puis classe chaque refus : reformulée, autre case du formulaire, inventée ou autre.
+  - Le plafond ne bloque jamais un 2e essai. Il faut 3 appels libres avant un profil et 2 avant un choix final, sinon le script s'arrête et le note.
+  - Pour les 3 répétitions d'un profil, un seul découpage est fait. Les 3 choix finaux sont de vrais appels, sans cache.
+- **B** (`14fa4cc`).
+  - `llm.VERBES_SINGULIER` : **89 verbes**. Ce sont tous les verbes en « -ent » et « -ont » des 118 descriptions, relus à la main : aucun nom ni adverbe (« gouvernement », « développement », « talent » sont exclus).
+  - `llm.verbes_au_singulier()` corrige mot entier par mot entier, après « ce métier », en gardant les majuscules. Elle ne touche jamais à la citation.
+  - Elle s'arrête au premier « qui », « que », « dont »… (« veille à ce que les produits **soient** expédiés » reste juste).
+  - Elle est appliquée dans `choisir_final()` après la vérification. Le texte du modèle est gardé dans `explication_modele`.
+
+**Tests hors ligne :** 296 en tout, tous réussis. 18 sont dans le nouveau `scripts/tester_lot4e.py`.
+
+### Mesure (`profils_dev/rejeu_2026-11-25_lot4e.md`, 29 appels sur 30, aucun bloqué)
+
+**A. Diagnostic : profils 4 et 5, 3 fois chacun avec leurs préférences.**
+
+- Retours aux règles : **6 sur 6**, toujours après 2 essais. Les réponses sont identiques d'une fois à l'autre (seed fixe).
+- 12 réponses refusées :
+
+  | Classement | Nombre |
+  |---|---|
+  | Citation légèrement reformulée : c'est le **texte d'une piste du découpage**, pas les mots de l'étudiant | 11 |
+  | Citation tirée d'une autre case (préférences, spécialisation, année) | 0 |
+  | Citation vraiment inventée | 0 |
+  | Autre : JSON mal formé (une virgule manquante) | 1 |
+
+  Les citations en faute sont toujours les mêmes : « créer des campagnes sur les réseaux sociaux » (profil 4, Analyste en marketing) et « analyser des données financières pour des projets durables » (profil 5, Analyste financier).
+- **Cause probable :** chaque ligne de candidate envoyée au modèle contient `reliée à : « texte de la piste »`. Le texte de la piste, écrit par le modèle de découpage, y est **entre « »**, comme une citation, et le modèle le recopie comme si c'étaient les mots de l'étudiant.
+- **Correction proposée, non faite :** dans `llm.message_choix()`, écrire `reliée à la piste : texte de la piste (d'après : « citation de l'étudiant »)`, ou retirer les « » autour du texte de la piste. Ajouter dans la consigne : « le texte d'une piste n'est pas une citation ».
+
+**C. Mesure : les 10 profils une fois, avec préférences quand elles existent.**
+
+- **Profils passés : 9 sur 10.** Le profil 10 n'a pas été passé : il restait 1 appel, il en fallait 3.
+- Retours aux règles : **3 sur 9** (profils 4, 5 et 8), avec autant de deuxièmes essais.
+- La raison des refus du profil 8 n'a pas été gardée dans le rapport. Le script la garde désormais.
+- Verbes mis au singulier : **4 explications sur 30** (par exemple « conçoit, écrit et testent » devient « conçoit, écrit et teste »).
+- Verbes au pluriel restants après « ce métier » : **0 sur 30**.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

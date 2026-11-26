@@ -595,6 +595,12 @@ def ecrire_rapport_4e(tours, arret):
           f"- Explications avec encore un mot en « -ent » après « ce métier » (comptage automatique, à relire) : "
           f"{len(restants)} sur {len(explications)}",
           *[f"  - profil {t['numero']} : « {c['explication']} » ; mots : {', '.join(m)}" for t, c, m in restants], ""]
+    autres = [(t, r) for t in mesure if t["numero"] not in PROFILS_DIAGNOSTIC for r in t["refus"]]
+    if autres:  # ajouté après la mesure du 25 novembre (les refus du profil 8 n'y étaient pas gardés)
+        l += ["### Refus des autres profils", ""]
+        l += [f"- profil {t['numero']} : {r['raison']} ; citation « {r['citation'] or '(aucune)'} » ; {r['classe']}"
+              for t, r in autres]
+        l.append("")
     for t in mesure:
         ch = t["choix"]
         l += [f"### Profil {t['numero']} : {t['profil']['nom']}", ""]
