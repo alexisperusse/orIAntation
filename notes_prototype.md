@@ -857,6 +857,40 @@ Questions de clarification utiles pour l'orientation professionnelle. Au test da
 3. **Questions de secours :** celle du profil mince parle de « loisirs », contre la nouvelle règle. **Proposition :** la réécrire vers le travail ou les études.
 4. **`app.py` :** ajouter la spécialisation et l'année au profil (voir plus haut).
 
+## Lot 7d, 25 novembre
+
+Fin des questions de clarification (voir « Lot 7c »). Deux commits : le code (`1eea598`) et la mesure.
+
+### Ce qui a changé
+
+- **`app.construire_profil()`** met la spécialisation et l'année dans le profil (clés `specialisation` et `annee`). L'analyse de clarification les reçoit maintenant dans l'application. Le découpage et la recherche ne lisent pas ces deux clés.
+- **Profil mince :**
+  - le modèle ne donne plus qu'**une** question, sur le rôle ou la tâche ;
+  - la question sur les études est **écrite par le code** (`llm.question_etudes`) : « Dans ta spécialisation en [spécialisation], qu'est-ce qui t'intéresse le plus ? », ou, avec « Je ne sais pas encore » ou sans spécialisation, « Quel cours as-tu préféré jusqu'ici, et pourquoi ? » ;
+  - si le modèle ne donne pas de question valide, la **question de secours** est : « Quel genre de tâches aimerais-tu faire dans un emploi : organiser, analyser, conseiller, créer ou vendre ? ». Aucune question de secours ne parle de loisirs. Le résultat note `secours`.
+- **Contradictoire :** la consigne limite chaque idée citée à huit mots, pour rester sous 200 caractères.
+- **Tutoiement :** la consigne disait elle-même « quel rôle ou quelle tâche l'attirerait », d'où la troisième personne vue au lot 7c. Elle dit maintenant « t'attirerait ». De plus, `lire_json_clarification` refuse une question contenant « l'attirerait ».
+
+**Tests hors ligne :** 430 en tout, tous réussis. 11 sont nouveaux dans `scripts/tester_lot7.py`.
+
+**Commit corrigé :** le premier commit de code contenait deux tests en échec. Ma commande validait le commit dès qu'une ligne de résultat s'affichait, sans regarder s'il y avait un « ÉCHEC ». Le commit a été corrigé avant tout envoi, et les commits ne se font plus qu'après vérification de l'absence d'échec.
+
+### Mesure (6 appels : les 5 textes du lot 7c, plus 1 appel pour lire la réponse brute du texte contradictoire)
+
+| Texte | Questions | Mots | Secours |
+|---|---|---|---|
+| sport, Marketing | « Tu parles de « J'aime le sport » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, vendre, communiquer ? » | 25 | non |
+| | « Dans ta spécialisation en Marketing, qu'est-ce qui t'intéresse le plus ? » | 11 | (code) |
+| sport, « Je ne sais pas encore » | « Tu parles de « J'aime le sport » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, enseigner, communiquer ? » | 25 | non |
+| | « Quel cours as-tu préféré jusqu'ici, et pourquoi ? » | 8 | (code) |
+| hockey et épicerie, Gestion des opérations | « Tu parles de « travaille dans une épicerie » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, gérer, vendre ou communiquer ? » | 28 | non |
+| | « Dans ta spécialisation en Gestion des opérations et de la logistique, qu'est-ce qui t'intéresse le plus ? » | 17 | (code) |
+| contradictoire | « Tu as écrit deux idées qui semblent opposées : laquelle compte le plus pour toi ? » | 16 | **oui** |
+| seulement des refus | « Tu parles de « je ne veux pas faire de vente » : quelles tâches ou quels domaines t'attireraient le plus dans tes études ou au travail ? » | 28 | non |
+
+- **Tutoiement partout**, toutes les questions sont sous 30 mots, aucune ne parle de loisirs ni de sorties, et la spécialisation est nommée.
+- **Contradictoire : la question de secours sert encore.** Le modèle nomme bien les deux idées, mais il cite 14 mots pour la deuxième (« diriger une grande équipe de vente et de rencontrer des clients chaque jour »), malgré la limite de huit mots. Sa question fait 211 caractères (42 mots) et elle est refusée. **Proposition :** dans le code, couper chaque citation à huit mots, ou écrire cette question dans le code avec les deux citations, comme pour les études.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
