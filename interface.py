@@ -300,6 +300,10 @@ header[data-testid="stHeader"] { background: transparent; }
     color: #4b5563; font-size: 0.9rem; line-height: 1.5;
 }
 .stApp .oria-carte .oria-carte-details strong { color: #4b5563; font-weight: 600; }
+/* Liens du lot 5 : bleu vif #0072ce sur blanc (contraste 4,9), soulignés */
+.stApp .oria-carte .oria-lien { color: #0072ce; text-decoration: underline; font-weight: 600; }
+.stApp .oria-carte .oria-lien:hover { color: #002855; }
+.stApp .oria-carte .oria-lien:focus-visible { outline: 3px solid #002855; outline-offset: 2px; }
 
 /* Section « Ce que nous avons compris » (<details> natif, chevron en SVG) */
 .stApp details.oria-compris { border: 0; background: none; }
@@ -605,7 +609,8 @@ def guillemets_francais(explication):
     )
 
 
-def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine):
+def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine,
+                     url_academos=None):
     """Contenu d'une carte : pastille, titre, « Pourquoi : », description (deux phrases, puis
     « Lire la suite » si elle est plus longue), puis appellations et domaine sous un filet gris."""
     pourquoi = (
@@ -623,6 +628,13 @@ def carte_profession(etiquette_classe, etiquette_texte, titre, explication, desc
     if appellations:
         details.append(f"<p><strong>Exemples d'appellations d'emploi :</strong> {_e(' ; '.join(appellations))}</p>")
     details.append(f"<p><strong>Domaine :</strong> {_e(domaine)}</p>")
+    if url_academos:  # lot 5 : lien vers Académos, dans un nouvel onglet
+        details.append(
+            "<p><strong>Parler à quelqu'un qui fait ce métier :</strong> "
+            f"cherche « {_e(titre)} » sur "
+            f'<a class="oria-lien" href="{_e(url_academos)}" target="_blank" rel="noopener noreferrer">Académos'
+            '<span class="oria-cache"> (s\'ouvre dans un nouvel onglet)</span></a></p>'
+        )
     return (
         '<article class="oria-carte">'
         + pilule(etiquette_classe, _e(etiquette_texte))

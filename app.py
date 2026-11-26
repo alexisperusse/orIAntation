@@ -22,6 +22,9 @@ st.set_page_config(page_title="orIAtation", page_icon=interface.icone_onglet())
 
 NOMBRE_ECRANS_FORMULAIRE = 6
 
+# Liens externes (s'ouvrent dans un nouvel onglet). Académos : mentorat en ligne, sous chaque carte.
+URL_ACADEMOS = "https://academos.qc.ca"
+
 TITRES_ECRANS = {
     1: "Ton parcours",
     2: "Tes intérêts",
@@ -591,6 +594,7 @@ def afficher_profession(position, profession, etiquette, explication=None):
         html(interface.carte_profession(
             style_pilule, texte, profession["titre"], explication, profession["enonce"],
             profession["appellations"][:NOMBRE_APPELLATIONS], profession["domaine"],
+            url_academos=URL_ACADEMOS,
         ))
 
 
