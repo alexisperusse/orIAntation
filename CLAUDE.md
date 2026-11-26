@@ -26,8 +26,8 @@
 | `app.py` | L'application Streamlit : consentement, 6 écrans de formulaire, page de résultats. Envoie le profil au découpage (`llm.decouper_profil`), affiche « Ce que nous avons compris de ton profil », choisit les 5 pistes (familles de domaines, étiquettes). Les réponses restent seulement dans `st.session_state`. |
 | `llm.py` | Mistral Small 3.2 par OpenRouter (`data_collection: "deny"`, fournisseur fixe DeepInfra sans repli, `seed = 2026`). `decouper_profil()` : pistes avec citation vérifiée, retour automatique au découpage par phrases, et suivi (réponse brute, fournisseur, pistes rejetées, `plan_b`). La clé est lue dans le fichier caché, jamais affichée. |
 | `profils_dev/` | 12 profils de **développement** (10 courts, 2 longs dans `profils_longs.json`) (jamais pour l'évaluation), résultats du navigateur, `rejouer.py` (rejoue sans le cache ; `--avec-longs`, `--plafond N` : le plafond ne bloque jamais un 2e essai) et diagnostics. |
-| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs), `scripts/tester_lot4b.py` (aucun emoji, boîte d'analyse, cartes, boutons), `scripts/tester_lot4c.py` (Lire la suite, citations des explications, citations coupées, textes), `scripts/tester_lot4d.py` (préférences de travail, consignes, guillemets, en-tête), `scripts/tester_lot4e.py` (verbes au singulier), `scripts/tester_lot4f.py` (ligne des candidates), `scripts/tester_lot5.py` (Académos, votes, bannière). |
-| `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md` et `choix_final.md` (lot 3). |
+| Tests hors ligne | `scripts/tester_decoupage.py --secours`, `scripts/tester_stabilite.py` (fournisseur, plan B, cache), `scripts/tester_lot2.py` (règles et textes d'affichage), `scripts/tester_lot3.py` (choix final : vérification, page, messages), `scripts/tester_lot4.py` (formulaire, avancement, recommencer, textes longs), `scripts/tester_lot4b.py` (aucun emoji, boîte d'analyse, cartes, boutons), `scripts/tester_lot4c.py` (Lire la suite, citations des explications, citations coupées, textes), `scripts/tester_lot4d.py` (préférences de travail, consignes, guillemets, en-tête), `scripts/tester_lot4e.py` (verbes au singulier), `scripts/tester_lot4f.py` (ligne des candidates), `scripts/tester_lot5.py` (Académos, votes, bannière), `scripts/tester_lot7.py` (clarification, détournement). |
+| `prompts/` | Consignes données au modèle de langage, séparées du code : `decoupage.md`, `choix_final.md` (lot 3) et `clarification.md` (lot 7). |
 | `scripts/tester_decoupage.py` | 4 profils fictifs. `--secours` teste sans réseau ; `--montrer 1` affiche la requête sans l'envoyer ; sans option, fait 4 appels au modèle. |
 | `interface.py` | L'apparence : CSS, polices intégrées, bannières photo, en-tête, parcours en ligne des 6 étapes, pied de page, icônes SVG, boîte d'analyse, cartes de résultats. Fonctionne sans `assets/` : texte « orIAtation » à la place du logo, aplat #002855 à la place des photos. |
 | `recherche.py` | La recherche par le sens avec BGE-M3 : `preparer_index()`, `rechercher()`, `rechercher_profil()` (fusion RRF), `analyser_profil()` et `candidates()`. Contient la constante `SEUIL_DEMARQUAGE`. |
@@ -93,6 +93,12 @@
   - le consentement le dit : seuls ces votes sont gardés ;
   - la bannière de fin est un lien vers le Service de gestion de carrière (`URL_GESTION_CARRIERE`) ;
   - les résultats sont gardés dans la session (`memo_resultats`) : un vote ne refait pas l'analyse.
+- **Lot 7 (2026-11-25), questions de clarification (F6) :**
+  - avant la recherche, `llm.analyser_clarification` (consigne `prompts/clarification.md`) donne un statut (ok, mince, contradictoire, incomprehensible, autre_langue, seulement_rejets) et au plus 2 questions ;
+  - « mince » = moins de 25 mots écrits, **décidé par le code** ; appel raté = aucune question, parcours d'avant ;
+  - une seule ronde par session, toujours facultative (« Passer ») ; les réponses vont au profil sous « Précisions : » ;
+  - autre langue : message et retour au formulaire, sans recherche ;
+  - les trois consignes disent que le texte de l'étudiant est une donnée, jamais un ordre.
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;
   - bleu principal #002855, bleu vif #0072ce ;
