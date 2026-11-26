@@ -1,0 +1,93 @@
+{
+  "numero": "6",
+  "passage": 2,
+  "date": "2026-11-25T23:49:19",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « Aider les gens » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : conseiller, organiser, communiquer, gérer ?",
+      "Dans ta spécialisation en Gestion des ressources humaines, qu'est-ce qui t'intéresse le plus ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "accueillir et orienter les clients dans un service de santé",
+        "citation": "Accueil dans une clinique"
+      },
+      {
+        "texte": "coordonner des activités dans un service de santé",
+        "citation": "Accueil dans une clinique"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": true,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": "ValueError : Citation de l'explication refusée pour 41321.00 (introuvable).",
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "30010.00",
+      "titre": "Directeur des soins de santé",
+      "domaine": "Santé et services sociaux",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "00013.00",
+      "titre": "Cadre supérieur, santé, enseignement et services sociaux",
+      "domaine": "Santé et services sociaux",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "41321.00",
+      "titre": "Conseiller en développement de carrière et en orientation",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": null
+    },
+    {
+      "code": "40010.00",
+      "titre": "Gestionnaire public en programmes sociaux et de santé",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": null
+    }
+  ],
+  "specialisation_formulaire": "Gestion des ressources humaines",
+  "domaine_specialisation": "Ressources humaines",
+  "temps": {
+    "clarification": 2.1424052079964895,
+    "decoupage": 6.244959832998575,
+    "recherche": 0.09126508299959823,
+    "choix_final": 26.545898374999524,
+    "total": 35.02471470799355
+  },
+  "appels": 4
+}

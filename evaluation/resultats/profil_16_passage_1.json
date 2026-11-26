@@ -1,0 +1,98 @@
+{
+  "numero": "16",
+  "passage": 1,
+  "date": "2026-11-25T23:59:53",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "servir la clientèle dans un commerce",
+        "citation": "Deux été au service à la clientèle dans une compagnie de télécom."
+      },
+      {
+        "texte": "répondre aux plaintes des clients",
+        "citation": "J'ai aussi aider mon superviseur à faire les horaires et répondre aux plaintes plus compliquées."
+      },
+      {
+        "texte": "organiser des horaires de travail",
+        "citation": "J'ai aussi aider mon superviseur à faire les horaires et répondre aux plaintes plus compliquées."
+      },
+      {
+        "texte": "résoudre des problèmes complexes",
+        "citation": "Je suis bon pour parler au monde et arranger les problèmes"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 2
+  },
+  "cartes": [
+    {
+      "code": "62023.02",
+      "titre": "Superviseur du service à la clientèle (sauf finance)",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai aussi aider mon superviseur à faire les horaires et répondre aux plaintes plus compliquées. » : ce métier surveille et coordonne les activités des travailleurs du service à la clientèle."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai aussi aider mon superviseur à faire les horaires et répondre aux plaintes plus compliquées. » : ce métier offre des services-conseils en gestion aux entreprises, notamment pour l'analyse des opérations."
+    },
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je suis bon pour parler au monde et arranger les problèmes » : ce métier élabore, applique et évalue les politiques de ressources humaines, en communication orale et résolution de problèmes."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai aussi aider mon superviseur à faire les horaires et répondre aux plaintes plus compliquées. » : ce métier planifie, organise et coordonne des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Je suis bon pour parler au monde et arranger les problèmes » : ce métier analyse, élabore et applique des stratégies de communication et de promotion, et des programmes d'information."
+    }
+  ],
+  "specialisation_formulaire": "Management",
+  "domaine_specialisation": "Gestion et management",
+  "temps": {
+    "clarification": 0.4325188749935478,
+    "decoupage": 3.9690552500105696,
+    "recherche": 0.12008962499385234,
+    "choix_final": 6.125866624992341,
+    "total": 10.647577083000215
+  },
+  "appels": 3
+}

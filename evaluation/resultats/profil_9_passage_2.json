@@ -1,0 +1,102 @@
+{
+  "numero": "9",
+  "passage": 2,
+  "date": "2026-11-25T23:53:31",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser les finances d'organisations culturelles",
+        "citation": "J'aimerais trouver un emploi qui me permette de comprendre les finances d'une organisation culturelle."
+      },
+      {
+        "texte": "tenir la comptabilité d'un groupe musical",
+        "citation": "Je tiens la comptabilité d'un petit ensemble musical étudiant"
+      },
+      {
+        "texte": "préparer des demandes de financement pour des projets culturels",
+        "citation": "j'aide à préparer ses demandes de financement."
+      },
+      {
+        "texte": "gérer les comptes payables",
+        "citation": "J'ai également travaillé comme commis aux comptes payables l'été dernier."
+      },
+      {
+        "texte": "organiser des spectacles",
+        "citation": "je suis aussi passionné par la musique et l'organisation de spectacles."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "11100.02",
+      "titre": "Comptable",
+      "domaine": "Comptabilité",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je tiens la comptabilité d'un petit ensemble musical étudiant » : ce métier planifie, organise et administre des systèmes de comptabilité."
+    },
+    {
+      "code": "12200.00",
+      "titre": "Technicien en comptabilité et teneur de livres",
+      "domaine": "Comptabilité",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je tiens la comptabilité d'un petit ensemble musical étudiant » : ce métier gère des séries complètes de livres et tient les registres des comptes."
+    },
+    {
+      "code": "11100.01",
+      "titre": "Vérificateur",
+      "domaine": "Comptabilité",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je tiens la comptabilité d'un petit ensemble musical étudiant » : ce métier examine et analyse les documents comptables et registres financiers."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« je suis aussi passionné par la musique et l'organisation de spectacles. » : ce métier planifie, organise et coordonne des événements."
+    },
+    {
+      "code": "50011.00",
+      "titre": "Directeur d'édition, de cinéma ou d'arts de la scène",
+      "domaine": "Culture",
+      "famille": "Création et culture",
+      "etiquette": "Piste moins évidente",
+      "explication": "« J'aimerais trouver un emploi qui me permette de comprendre les finances d'une organisation culturelle. » : ce métier planifie, organise, dirige, contrôle et évalue les activités de troupes de spectacle."
+    }
+  ],
+  "specialisation_formulaire": "Comptabilité professionnelle",
+  "domaine_specialisation": "Comptabilité",
+  "temps": {
+    "clarification": 1.2991339999862248,
+    "decoupage": 12.626512374990853,
+    "recherche": 0.13016049998987,
+    "choix_final": 12.258676333003677,
+    "total": 26.314516375001404
+  },
+  "appels": 3
+}

@@ -1,0 +1,97 @@
+{
+  "numero": "5",
+  "passage": 1,
+  "date": "2026-11-25T23:47:37",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « événements » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, gérer, communiquer ou créer ?",
+      "Dans ta spécialisation en Marketing, qu'est-ce qui t'intéresse le plus ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "entraîner des équipes sportives",
+        "citation": "Coach adjoint de soccer"
+      },
+      {
+        "texte": "créer du contenu pour les réseaux sociaux",
+        "citation": "TikTok"
+      },
+      {
+        "texte": "organiser des événements sportifs",
+        "citation": "les événements"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "51111.03",
+      "titre": "Concepteur-rédacteur publicitaire",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« TikTok » : ce métier rédige des textes pour la publicité ou les annonces commerciales."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« les événements » : ce métier planifie, organise et coordonne des congrès, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« TikTok » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« TikTok » : ce métier analyse, élabore et applique des stratégies de communication et de promotion et des programmes d'information, analyse les besoins en publicité, en marketing et en relations publiques."
+    },
+    {
+      "code": "51120.01",
+      "titre": "Producteur de films, télévision, radio et jeux vidéo",
+      "domaine": "Culture",
+      "famille": "Création et culture",
+      "etiquette": "Piste moins évidente",
+      "explication": "« TikTok » : ce métier supervise les différentes étapes et les horaires de la production de spectacles, de films cinématographiques ou d'émissions de télévision."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "domaine_specialisation": "Marketing et ventes",
+  "temps": {
+    "clarification": 1.3019448750128504,
+    "decoupage": 2.8441935000009835,
+    "recherche": 0.10568974999478087,
+    "choix_final": 8.137708249996649,
+    "total": 12.389580582996132
+  },
+  "appels": 3
+}

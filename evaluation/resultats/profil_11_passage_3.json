@@ -1,0 +1,106 @@
+{
+  "numero": "11",
+  "passage": 3,
+  "date": "2026-11-25T23:56:43",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "concevoir des concepts de jeux vidéo",
+        "citation": "Je joue et je crée des petits jeux vidéo. J'aime surtout imaginer le concept"
+      },
+      {
+        "texte": "interagir avec les joueurs pour tester et améliorer les jeux",
+        "citation": "parler aux joueurs et trouver comment un projet pourrait devenir viable"
+      },
+      {
+        "texte": "organiser et gérer des projets de développement de jeux",
+        "citation": "J'ai fait un prototype avec deux amis pendant un game jam. Je me suis occupé du calendrier"
+      },
+      {
+        "texte": "tester des jeux vidéo avec des joueurs",
+        "citation": "des tests avec les joueurs"
+      },
+      {
+        "texte": "créer des pages de présentation pour des jeux vidéo",
+        "citation": "de la page de présentation"
+      },
+      {
+        "texte": "développer des prototypes de jeux vidéo",
+        "citation": "Prototypage de jeux"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": true,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": "ValueError : Code en double : 51120.01.",
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21233.00",
+      "titre": "Concepteur de sites Web",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "21232.00",
+      "titre": "Développeur et programmeur de logiciels",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "51120.01",
+      "titre": "Producteur de films, télévision, radio et jeux vidéo",
+      "domaine": "Culture",
+      "famille": "Création et culture",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "53123.03",
+      "titre": "Concepteur d'expositions",
+      "domaine": "Design",
+      "famille": "Création et culture",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "50012.00",
+      "titre": "Directeur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Piste moins évidente",
+      "explication": null
+    }
+  ],
+  "specialisation_formulaire": "Entrepreneuriat",
+  "domaine_specialisation": "Entrepreneuriat",
+  "temps": {
+    "clarification": 0.9597087500005728,
+    "decoupage": 7.4252043750020675,
+    "recherche": 0.13994479100801982,
+    "choix_final": 18.403678958988166,
+    "total": 26.928851249991567
+  },
+  "appels": 4
+}

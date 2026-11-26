@@ -1,0 +1,106 @@
+{
+  "numero": "19",
+  "passage": 1,
+  "date": "2026-11-26T00:01:38",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser des sondages d'engagement des employés",
+        "citation": "j'ai aidé à analyser un sondage d'engagement"
+      },
+      {
+        "texte": "organiser des activités de reconnaissance des employés",
+        "citation": "préparer une activité de reconnaissance"
+      },
+      {
+        "texte": "mettre à jour des documents d'accueil des employés",
+        "citation": "mettre à jour des documents d'accueil"
+      },
+      {
+        "texte": "écouter et soutenir les personnes en détresse",
+        "citation": "j'ai surtout appris à écouter sans présumer de la solution"
+      },
+      {
+        "texte": "concevoir des plans de prévention des risques psychosociaux",
+        "citation": "mon équipe a conçu un plan de prévention des risques psychosociaux"
+      },
+      {
+        "texte": "coordonner des entrevues et rédiger des recommandations",
+        "citation": "j'ai coordonné les entrevues simulées et rédigé les recommandations"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": true,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": "ValueError : Code en double : 11200.00.",
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "11101.02",
+      "titre": "Analyste en placements",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "22221.00",
+      "titre": "Agent de soutien aux utilisateurs",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": null
+    },
+    {
+      "code": "12101.00",
+      "titre": "Agent des ressources humaines et de recrutement",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": null
+    },
+    {
+      "code": "41404.00",
+      "titre": "Recherchiste et conseiller en politiques de la santé",
+      "domaine": "Santé et services sociaux",
+      "famille": "Société",
+      "etiquette": "Piste moins évidente",
+      "explication": null
+    }
+  ],
+  "specialisation_formulaire": "Gestion des ressources humaines",
+  "domaine_specialisation": "Ressources humaines",
+  "temps": {
+    "clarification": 0.5150025410111994,
+    "decoupage": 6.250932707989705,
+    "recherche": 0.12017287500202656,
+    "choix_final": 10.627282332992763,
+    "total": 17.513671082997462
+  },
+  "appels": 4
+}

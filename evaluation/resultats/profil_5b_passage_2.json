@@ -1,0 +1,94 @@
+{
+  "numero": "5b",
+  "passage": 2,
+  "date": "2026-11-26T00:06:00",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "entraîner des équipes sportives",
+        "citation": "Coach adjoint de soccer."
+      },
+      {
+        "texte": "organiser des événements sportifs",
+        "citation": "Le sport, TikTok pis les événements."
+      },
+      {
+        "texte": "créer du contenu pour les réseaux sociaux",
+        "citation": "TikTok pis les événements."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "51111.03",
+      "titre": "Concepteur-rédacteur publicitaire",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« TikTok pis les événements » : ce métier rédige des textes pour la publicité ou les annonces commerciales."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Le sport, TikTok pis les événements » : ce métier planifie, organise et coordonne des événements."
+    },
+    {
+      "code": "41406.03",
+      "titre": "Superviseur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Coach adjoint de soccer » : ce métier surveille et administre des activités et des programmes reliés aux sports."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« TikTok pis les événements » : ce métier analyse, élabore et applique des stratégies de communication et de promotion."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« TikTok pis les événements » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "domaine_specialisation": "Marketing et ventes",
+  "temps": {
+    "clarification": 0.6598797920014476,
+    "decoupage": 2.3167173330002697,
+    "recherche": 0.37470687499444466,
+    "choix_final": 4.11339233299077,
+    "total": 7.464744540993706
+  },
+  "appels": 3
+}

@@ -1,0 +1,102 @@
+{
+  "numero": "10",
+  "passage": 3,
+  "date": "2026-11-25T23:55:13",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "suivi d'inventaire et gestion des stocks",
+        "citation": "des suivis d'inventaire"
+      },
+      {
+        "texte": "planification et optimisation des horaires",
+        "citation": "des horaires"
+      },
+      {
+        "texte": "analyse de données pour l'optimisation des processus",
+        "citation": "Analyse de données"
+      },
+      {
+        "texte": "résolution de problèmes logistiques",
+        "citation": "Résolution de problèmes"
+      },
+      {
+        "texte": "organisation et gestion du temps dans un entrepôt",
+        "citation": "Organisation et gestion du temps"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "12013.00",
+      "titre": "Superviseur, coordination de la chaîne d'approvisionnement",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« des suivis d'inventaire » : ce métier supervise le travail du personnel de coordination de la chaîne d'approvisionnement."
+    },
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Résolution de problèmes » : ce métier coordonne et répartit les tâches, les travaux et les matériaux sur leur lieu de travail."
+    },
+    {
+      "code": "21223.01",
+      "titre": "Analyste de bases de données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Analyse de données » : ce métier conçoit, élabore et gère les solutions intégrées de gestion de données."
+    },
+    {
+      "code": "13201.02",
+      "titre": "Coordonnateur de la logistique du transport",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« Résolution de problèmes » : ce métier coordonne et surveille le mouvement des produits et veille à ce que les produits soient expédiés et reçus dans les délais prévus."
+    },
+    {
+      "code": "21202.00",
+      "titre": "Urbaniste et planificateur de l'utilisation des sols",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Piste moins évidente",
+      "explication": "« des horaires » : ce métier élabore des plans et recommande des politiques pour l'utilisation des sols, des installations et des services connexes."
+    }
+  ],
+  "specialisation_formulaire": "Gestion des opérations et de la logistique",
+  "domaine_specialisation": "Opérations et logistique",
+  "temps": {
+    "clarification": 1.2715866250073304,
+    "decoupage": 7.447280249994947,
+    "recherche": 0.13282033399445936,
+    "choix_final": 10.206936709000729,
+    "total": 19.058677082997747
+  },
+  "appels": 3
+}

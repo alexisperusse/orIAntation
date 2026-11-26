@@ -1,0 +1,108 @@
+{
+  "numero": "21",
+  "passage": 1,
+  "date": "2026-11-26T00:02:59",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [
+    "spécialisation « Transition durable, combinée à Finance » -> « Transition durable »"
+  ],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "évaluer des projets énergétiques propres",
+        "citation": "l'évaluation des projets propres"
+      },
+      {
+        "texte": "analyser le risque climatique",
+        "citation": "le risque climatique"
+      },
+      {
+        "texte": "comparer des promesses environnementales avec des résultats mesurables",
+        "citation": "comparer une promesse environnementale avec des résultats mesurables"
+      },
+      {
+        "texte": "travailler avec des données financières",
+        "citation": "Je veux travailler avec des données financières"
+      },
+      {
+        "texte": "bâtir des hypothèses et calculer des scénarios pour des projets énergétiques",
+        "citation": "Mon rôle était de bâtir les hypothèses, calculer plusieurs scénarios"
+      },
+      {
+        "texte": "préparer des fiches sur des entreprises avec des indicateurs environnementaux",
+        "citation": "Je préparais des fiches sur des entreprises et j'ai proposé d'ajouter quelques indicateurs environnementaux"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "12203.02",
+      "titre": "Expert en évaluation d'entreprise",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"l'évaluation des projets propres\" : ce métier quantifie la valeur d’une entreprise, de ses titres ou de ses actifs incorporels."
+    },
+    {
+      "code": "21120.00",
+      "titre": "Professionnel en santé et sécurité environnementale",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"comparer une promesse environnementale avec des résultats mesurables\" : ce métier examine, évalue et contrôle les dangers pour la santé et la sécurité et élabore des stratégies pour prévenir, contrôler et éliminer les dangers."
+    },
+    {
+      "code": "11101.01",
+      "titre": "Analyste financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je veux travailler avec des données financières\" : ce métier rassemble et analyse de l'information financière comme les prévisions économiques, le volume d'échanges et les mouvements de capitaux, les résultats financiers des entreprises, le rendement."
+    },
+    {
+      "code": "21210.03",
+      "titre": "Actuaire",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Mon rôle était de bâtir les hypothèses, calculer plusieurs scénarios\" : ce métier applique les principes des mathématiques, de la statistique, des probabilités et de la théorie du risque pour évaluer l'incidence financière éventuelle de circonstances futures."
+    },
+    {
+      "code": "21202.00",
+      "titre": "Urbaniste et planificateur de l'utilisation des sols",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"comparer une promesse environnementale avec des résultats mesurables\" : ce métier élabore des plans et recommande des politiques pour l'utilisation des sols, des installations et des services connexes dans les zones urbaines et rurales."
+    }
+  ],
+  "specialisation_formulaire": "Transition durable",
+  "domaine_specialisation": "Environnement",
+  "temps": {
+    "clarification": 0.6496279580023838,
+    "decoupage": 4.06279949999589,
+    "recherche": 0.12673904199618846,
+    "choix_final": 5.525469833009993,
+    "total": 10.36465866699291
+  },
+  "appels": 3
+}

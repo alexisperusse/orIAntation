@@ -1,0 +1,106 @@
+{
+  "numero": "13",
+  "passage": 2,
+  "date": "2026-11-25T23:58:02",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "conseiller la clientèle dans plusieurs langues",
+        "citation": "I helped a small family business answer customers in three languages"
+      },
+      {
+        "texte": "préparer des documents pour l'exportation",
+        "citation": "prepare shipping documents"
+      },
+      {
+        "texte": "analyser les marchés pour l'entrée de produits",
+        "citation": "I joined a case competition about market entry"
+      },
+      {
+        "texte": "adapter des produits aux différentes cultures",
+        "citation": "how companies adapt products to different cultures"
+      },
+      {
+        "texte": "communiquer en plusieurs langues : espagnol, catalan, anglais",
+        "citation": "I helped a small family business answer customers in three languages"
+      },
+      {
+        "texte": "analyser l'impact des réglementations sur les décisions commerciales",
+        "citation": "learning how regulations affect business decisions"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"learning how regulations affect business decisions\" : ce métier effectue des recherches, contrôle des données, analyse de l'information et prépare des plans et des rapports."
+    },
+    {
+      "code": "41402.00",
+      "titre": "Agent de développement économique et analyste en marketing",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"I joined a case competition about market entry\" : ce métier effectue des recherches, offre du soutien statistique et analytique, cerne les tendances du marché et les débouchés potentiels."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"learning how regulations affect business decisions\" : ce métier offre leurs services à la direction dans des domaines tels que l'analyse de la structure, des opérations, de la gestion des méthodes ou des procédés."
+    },
+    {
+      "code": "41403.04",
+      "titre": "Consultant en immigration et en citoyenneté",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"prepare shipping documents\" : ce métier effectue des recherches, informe les clients et prépare les applications d'immigration, de citoyenneté et de visas."
+    },
+    {
+      "code": "51114.03",
+      "titre": "Interprète",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"I helped a small family business answer customers in three languages\" : ce métier exprime oralement dans une langue ce qui a été dit dans une autre langue lors de discours, de réunions, de conférences, de débats, de dialogues, ou devant des cours de justice et des tribunaux."
+    }
+  ],
+  "specialisation_formulaire": "Affaires internationales",
+  "domaine_specialisation": "Affaires internationales",
+  "temps": {
+    "clarification": 0.7366217499948107,
+    "decoupage": 6.008584167007939,
+    "recherche": 0.13590120800654404,
+    "choix_final": 6.836522874989896,
+    "total": 13.717690499994205
+  },
+  "appels": 3
+}

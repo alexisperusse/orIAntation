@@ -1,0 +1,106 @@
+{
+  "numero": "22",
+  "passage": 3,
+  "date": "2026-11-26T00:03:57",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "construire des tableaux de bord pour aider à la prise de décision",
+        "citation": "J'aime construire des tableaux de bord qui répondent à une vraie question, pas simplement afficher vingt indicateurs."
+      },
+      {
+        "texte": "automatiser des rapports et améliorer des processus",
+        "citation": "Lors de mon stage, j'ai automatisé un rapport hebdomadaire et réduit plusieurs manipulations manuelles."
+      },
+      {
+        "texte": "analyser les besoins des gestionnaires et simplifier les indicateurs",
+        "citation": "J'ai rencontré les gestionnaires pour comprendre quelles décisions ils prenaient réellement avec le rapport, puis j'ai retiré des indicateurs peu utilisés."
+      },
+      {
+        "texte": "créer des tableaux de bord pour suivre les inscriptions et la participation",
+        "citation": "J'ai aussi créé un tableau de bord pour une association étudiante afin de suivre les inscriptions et la participation aux événements."
+      },
+      {
+        "texte": "présenter des analyses à des personnes non techniques",
+        "citation": "Je suis à l'aise pour présenter une analyse à des personnes non techniques."
+      },
+      {
+        "texte": "utiliser SQL, Power BI et la modélisation dimensionnelle pour l'analyse de données",
+        "citation": "SQL, Power BI et modélisation dimensionnelle"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« SQL, Power BI et modélisation dimensionnelle » : ce métier utilise des technologies analytiques avancées, notamment l'apprentissage automatique et la modélisation prédictive, pour identifier les tendances."
+    },
+    {
+      "code": "21223.01",
+      "titre": "Analyste de bases de données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« SQL, Power BI et modélisation dimensionnelle » : ce métier conçoit, élabore et gère les solutions intégrées de gestion de données."
+    },
+    {
+      "code": "21230.00",
+      "titre": "Développeur et programmeur de systèmes informatiques",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« Lors de mon stage, j'ai automatisé un rapport hebdomadaire et réduit plusieurs manipulations manuelles. » : ce métier écrit, modifie, intègre et met à l'essai le code informatique pour des applications logicielles."
+    },
+    {
+      "code": "21232.00",
+      "titre": "Développeur et programmeur de logiciels",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« Lors de mon stage, j'ai automatisé un rapport hebdomadaire et réduit plusieurs manipulations manuelles. » : ce métier conçoit, écrit et teste les codes des nouveaux systèmes et logiciels pour en assurer l'efficacité."
+    },
+    {
+      "code": "22221.00",
+      "titre": "Agent de soutien aux utilisateurs",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Je suis à l'aise pour présenter une analyse à des personnes non techniques. » : ce métier fournit une assistance technique de première ligne aux utilisateurs d'ordinateurs."
+    }
+  ],
+  "specialisation_formulaire": "Intelligence d'affaires",
+  "domaine_specialisation": "Technologies de l'information",
+  "temps": {
+    "clarification": 0.3865479999949457,
+    "decoupage": 4.946147666996694,
+    "recherche": 0.14081545801309403,
+    "choix_final": 5.276952166997944,
+    "total": 10.750508707991685
+  },
+  "appels": 3
+}

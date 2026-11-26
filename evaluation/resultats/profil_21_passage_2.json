@@ -1,0 +1,108 @@
+{
+  "numero": "21",
+  "passage": 2,
+  "date": "2026-11-26T00:03:12",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [
+    "spécialisation « Transition durable, combinée à Finance » -> « Transition durable »"
+  ],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "évaluer des projets énergétiques propres",
+        "citation": "l'évaluation des projets propres"
+      },
+      {
+        "texte": "analyser le risque climatique",
+        "citation": "le risque climatique"
+      },
+      {
+        "texte": "comparer les promesses environnementales avec des résultats mesurables",
+        "citation": "comparer une promesse environnementale avec des résultats mesurables"
+      },
+      {
+        "texte": "travailler avec des données financières",
+        "citation": "travailler avec des données financières"
+      },
+      {
+        "texte": "poser des questions difficiles",
+        "citation": "poser des questions difficiles"
+      },
+      {
+        "texte": "expliquer les compromis entre rendement, coût et impact",
+        "citation": "expliquer les compromis entre rendement, coût et impact"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 2
+  },
+  "cartes": [
+    {
+      "code": "21120.00",
+      "titre": "Professionnel en santé et sécurité environnementale",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"comparer une promesse environnementale avec des résultats mesurables\" : ce métier examine, évalue et contrôle les dangers pour la santé et la sécurité et élabore des stratégies pour prévenir, contrôler et éliminer les risques."
+    },
+    {
+      "code": "21202.00",
+      "titre": "Urbaniste et planificateur de l'utilisation des sols",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"comparer une promesse environnementale avec des résultats mesurables\" : ce métier élabore des plans et recommande des politiques pour l'utilisation des sols, des installations et des services connexes dans les zones urbaines et rurales."
+    },
+    {
+      "code": "11101.01",
+      "titre": "Analyste financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"travailler avec des données financières\" : ce métier rassemble et analyse de l'information financière comme les prévisions économiques, le volume d'échanges et les mouvements de capitaux, les résultats financiers des entreprises, le rendement."
+    },
+    {
+      "code": "21210.03",
+      "titre": "Actuaire",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"expliquer les compromis entre rendement, coût et impact\" : ce métier applique les principes des mathématiques, de la statistique, des probabilités et de la théorie du risque pour évaluer l'incidence financière éventuelle de circonstances futures."
+    },
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"le risque climatique\" : ce métier effectue des recherches, contrôle des données, analyse de l'information et prépare des plans et des rapports dans le but de comprendre les tendances économiques."
+    }
+  ],
+  "specialisation_formulaire": "Transition durable",
+  "domaine_specialisation": "Environnement",
+  "temps": {
+    "clarification": 0.9211255419941153,
+    "decoupage": 7.3769726250029635,
+    "recherche": 0.13282895799784455,
+    "choix_final": 4.527204083991819,
+    "total": 12.958177042004536
+  },
+  "appels": 3
+}

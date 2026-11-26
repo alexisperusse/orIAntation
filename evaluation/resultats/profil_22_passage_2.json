@@ -1,0 +1,106 @@
+{
+  "numero": "22",
+  "passage": 2,
+  "date": "2026-11-26T00:03:46",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "construire des tableaux de bord pour aider à la prise de décision",
+        "citation": "J'aime construire des tableaux de bord qui répondent à une vraie question, pas simplement afficher vingt indicateurs."
+      },
+      {
+        "texte": "automatiser des rapports et améliorer des processus",
+        "citation": "Lors de mon stage, j'ai automatisé un rapport hebdomadaire et réduit plusieurs manipulations manuelles."
+      },
+      {
+        "texte": "analyser les besoins des gestionnaires et simplifier les indicateurs",
+        "citation": "J'ai rencontré les gestionnaires pour comprendre quelles décisions ils prenaient réellement avec le rapport, puis j'ai retiré des indicateurs peu utilisés."
+      },
+      {
+        "texte": "créer des tableaux de bord pour suivre les inscriptions et la participation",
+        "citation": "J'ai aussi créé un tableau de bord pour une association étudiante afin de suivre les inscriptions et la participation aux événements."
+      },
+      {
+        "texte": "présenter des analyses à des personnes non techniques",
+        "citation": "Je suis à l'aise pour présenter une analyse à des personnes non techniques."
+      },
+      {
+        "texte": "améliorer la qualité et la définition des indicateurs",
+        "citation": "Ce qui m'intéresse est de clarifier le besoin, choisir une mesure compréhensible et aider une équipe à agir à partir du résultat."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime construire des tableaux de bord qui répondent à une vraie question » : ce métier utilise des technologies analytiques avancées pour identifier les tendances."
+    },
+    {
+      "code": "21230.00",
+      "titre": "Développeur et programmeur de systèmes informatiques",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Lors de mon stage, j'ai automatisé un rapport hebdomadaire » : ce métier écrit, modifie, intègre et met à l'essai le code informatique pour des applications logicielles."
+    },
+    {
+      "code": "21222.00",
+      "titre": "Spécialiste en informatique",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« J'ai rencontré les gestionnaires pour comprendre quelles décisions ils prenaient réellement » : ce métier analyse et évalue les besoins informatiques, conçoit et met en œuvre les systèmes informatiques."
+    },
+    {
+      "code": "21232.00",
+      "titre": "Développeur et programmeur de logiciels",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« Ce qui m'intéresse est de clarifier le besoin, choisir une mesure compréhensible » : ce métier conçoit, écrit et teste les codes des nouveaux systèmes et logiciels pour en assurer l'efficacité."
+    },
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Ce qui m'intéresse est de clarifier le besoin, choisir une mesure compréhensible » : ce métier effectue des recherches, contrôle des données, analyse de l'information et prépare des plans et des rapports."
+    }
+  ],
+  "specialisation_formulaire": "Intelligence d'affaires",
+  "domaine_specialisation": "Technologies de l'information",
+  "temps": {
+    "clarification": 0.7877250419987831,
+    "decoupage": 6.301938333010185,
+    "recherche": 0.15660458299680613,
+    "choix_final": 5.067848124992452,
+    "total": 12.314160791996983
+  },
+  "appels": 3
+}

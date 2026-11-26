@@ -1,0 +1,102 @@
+{
+  "numero": "20a",
+  "passage": 3,
+  "date": "2026-11-26T00:07:46",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "comprendre les problèmes techniques et améliorer les processus",
+        "citation": "Ce qui m'intéressait le plus, c'était pas de réparer le même bogue dix fois, mais de comprendre pourquoi le système créait le problème pis comment changer le processus pour que ça arrive pu."
+      },
+      {
+        "texte": "communiquer avec les utilisateurs et traduire leurs besoins en demandes techniques",
+        "citation": "J'aime parler avec les utilisateurs, dessiner le fonctionnement actuel, trouver les irritants et traduire ça en demandes claires pour une équipe technique."
+      },
+      {
+        "texte": "documenter des problèmes récurrents et refaire une base de connaissances",
+        "citation": "J'ai documenté des problèmes récurrents, refait une base de connaissances et participé au remplacement de l'outil de billets."
+      },
+      {
+        "texte": "cartographier des processus et analyser des besoins",
+        "citation": "Dans mon projet de fin d'études, je cartographie le processus de demandes d'accès d'une organisation fictive. Je fais les entrevues, les exigences et les tests d'acceptation."
+      },
+      {
+        "texte": "faire le pont entre le monde d'affaires et les développeurs",
+        "citation": "Je veux être le pont entre le monde d'affaires et les développeurs, pas coder huit heures par jour."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "21221.00",
+      "titre": "Spécialiste des systèmes commerciaux",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Ce qui m'intéressait le plus, c'était pas de réparer le même bogue dix fois, mais de comprendre pourquoi le système créait le problème pis comment changer le processus pour que ça arrive pu.\" : ce métier effectue des tests détaillés des systèmes, produit des rapports et développe de nouvelles architectures de systèmes."
+    },
+    {
+      "code": "21222.00",
+      "titre": "Spécialiste en informatique",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aime parler avec les utilisateurs, dessiner le fonctionnement actuel, trouver les irritants et traduire ça en demandes claires pour une équipe technique.\" : ce métier analyse et évalue les besoins informatiques, conçoit et met en œuvre les systèmes informatiques, les procédures et les lignes directrices."
+    },
+    {
+      "code": "21223.01",
+      "titre": "Analyste de bases de données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'ai documenté des problèmes récurrents, refait une base de connaissances et participé au remplacement de l'outil de billets.\" : ce métier conçoit, élabore et gère les solutions intégrées de gestion de données."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Dans mon projet de fin d'études, je cartographie le processus de demandes d'accès d'une organisation fictive. Je fais les entrevues, les exigences et les tests d'acceptation.\" : ce métier offre ses services à la direction dans des domaines tels que l'analyse de la structure, des opérations, de la gestion des méthodes ou des procédés."
+    },
+    {
+      "code": "21220.00",
+      "titre": "Spécialiste de la cybersécurité",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"Ce qui m'intéressait le plus, c'était pas de réparer le même bogue dix fois, mais de comprendre pourquoi le système créait le problème pis comment changer le processus pour que ça arrive pu.\" : ce métier élabore, planifie, recommande, met en œuvre, améliore et surveille les mesures de sécurité visant à protéger les réseaux informatiques, les dispositifs connectés et les systèmes d'information."
+    }
+  ],
+  "specialisation_formulaire": "Analyse d'affaires – technologies de l'information",
+  "domaine_specialisation": "Technologies de l'information",
+  "temps": {
+    "clarification": 0.4888647079933435,
+    "decoupage": 4.418954584005405,
+    "recherche": 0.40450295800110325,
+    "choix_final": 11.270567166007822,
+    "total": 16.58295204199385
+  },
+  "appels": 3
+}

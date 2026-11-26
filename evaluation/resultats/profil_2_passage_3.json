@@ -1,0 +1,89 @@
+{
+  "numero": "2",
+  "passage": 3,
+  "date": "2026-11-25T23:45:18",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « un peu de tout »: quel rôle t'attirerait le plus dans ce domaine, créer, organiser, conseiller ou communiquer ?",
+      "Quel cours as-tu préféré jusqu'ici, et pourquoi ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "phrases",
+    "plan_b": true,
+    "detail": "PistesInsuffisantes : Seulement 1 piste(s) valide(s) ; 0 rejetée(s).",
+    "pistes": [
+      {
+        "texte": "Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer",
+        "citation": "Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "12100.00",
+      "titre": "Adjoint de direction",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer » : ce métier coordonne les procédures administratives et les activités de relations publiques."
+    },
+    {
+      "code": "13100.00",
+      "titre": "Agent d'administration",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer » : ce métier supervise et met en œuvre des procédures administratives."
+    },
+    {
+      "code": "51113.00",
+      "titre": "Journaliste",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer » : ce métier recherche, vérifie et communique des nouvelles."
+    },
+    {
+      "code": "11100.02",
+      "titre": "Comptable",
+      "domaine": "Comptabilité",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer » : ce métier planifie, organise et administre des systèmes de comptabilité."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer » : ce métier rédige des copies électroniques, des textes de blogues et d'autres formes de contenu Web."
+    }
+  ],
+  "specialisation_formulaire": "Je ne sais pas encore",
+  "domaine_specialisation": null,
+  "temps": {
+    "clarification": 3.6204615000024205,
+    "decoupage": 2.4053445409954293,
+    "recherche": 0.1068288329988718,
+    "choix_final": 26.510291041005985,
+    "total": 32.642960541998036
+  },
+  "appels": 4
+}

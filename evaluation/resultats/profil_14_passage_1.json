@@ -1,0 +1,98 @@
+{
+  "numero": "14",
+  "passage": 1,
+  "date": "2026-11-25T23:58:33",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "créer des campagnes publicitaires et analyser leur performance",
+        "citation": "J'aime comprendre pourquoi une campagne marche et écrire du contenu. J'aime brainstormer, mais je veux aussi avoir des données pour savoir si l'idée a vraiment fonctionné."
+      },
+      {
+        "texte": "gérer les réseaux sociaux et analyser les clics",
+        "citation": "J'ai géré les réseaux sociaux d'une association étudiante pendant un trimestre. J'ai écrit les publications et suivi les clics dans un tableau."
+      },
+      {
+        "texte": "rédaction de contenu pour les réseaux sociaux",
+        "citation": "J'ai géré les réseaux sociaux d'une association étudiante pendant un trimestre. J'ai écrit les publications et suivi les clics dans un tableau."
+      },
+      {
+        "texte": "utiliser des outils numériques pour analyser des données",
+        "citation": "J'ai écrit les publications et suivi les clics dans un tableau."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime comprendre pourquoi une campagne marche et écrire du contenu » : ce métier analyse, élabore et applique des stratégies de communication et de promotion."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai écrit les publications » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    },
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai écrit les publications et suivi les clics dans un tableau » : ce métier utilise des technologies analytiques avancées pour identifier les tendances et extraire des informations."
+    },
+    {
+      "code": "51111.03",
+      "titre": "Concepteur-rédacteur publicitaire",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« J'ai écrit les publications » : ce métier rédige des textes pour la publicité ou les annonces commerciales."
+    },
+    {
+      "code": "51113.00",
+      "titre": "Journaliste",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« J'ai écrit les publications » : ce métier recherche, vérifie, commente et communique des nouvelles et des affaires publiques."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "domaine_specialisation": "Marketing et ventes",
+  "temps": {
+    "clarification": 0.6353406669950346,
+    "decoupage": 6.388814500009175,
+    "recherche": 0.11822841700632125,
+    "choix_final": 8.33136199999717,
+    "total": 15.473791957992944
+  },
+  "appels": 3
+}

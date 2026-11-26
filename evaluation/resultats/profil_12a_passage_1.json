@@ -1,0 +1,102 @@
+{
+  "numero": "12a",
+  "passage": 1,
+  "date": "2026-11-26T00:06:15",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "coordonner une équipe en restauration",
+        "citation": "J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps."
+      },
+      {
+        "texte": "organiser des horaires de travail",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "gérer des projets de rénovation",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "former et encadrer du personnel",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "négocier et vendre des services",
+        "citation": "Négociation et vente"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "60030.00",
+      "titre": "Directeur de la restauration et des services alimentaires",
+      "domaine": "Entrepreneuriat",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime coordonner une équipe, prévoir les étapes » : ce métier planifie, organise, dirige, contrôle et évalue les activités de restaurants."
+    },
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai organisé des horaires, formé du personnel » : ce métier coordonne et répartit les tâches, les travaux et les matériaux sur leur lieu de travail."
+    },
+    {
+      "code": "11103.02",
+      "titre": "Négociateur en valeurs",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Négociation et vente » : ce métier achète et vend des actions, des obligations, des biens, des devises étrangères et d'autres valeurs à la bourse."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai organisé des horaires, formé du personnel » : ce métier planifie, organise et coordonne des conférences, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "52121.00",
+      "titre": "Designer d'intérieur et décorateur d'intérieur",
+      "domaine": "Design",
+      "famille": "Création et culture",
+      "etiquette": "Piste moins évidente",
+      "explication": "« J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures » : ce métier crée et réalise des concepts d'aménagement d'intérieur esthétique, fonctionnel et sécuritaire."
+    }
+  ],
+  "specialisation_formulaire": "Gestion de projets",
+  "domaine_specialisation": "Gestion et management",
+  "temps": {
+    "clarification": 0.46113558299839497,
+    "decoupage": 3.189269166003214,
+    "recherche": 0.14192495800671168,
+    "choix_final": 4.2509837499965215,
+    "total": 8.043336417002138
+  },
+  "appels": 3
+}

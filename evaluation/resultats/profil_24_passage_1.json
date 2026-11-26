@@ -1,0 +1,106 @@
+{
+  "numero": "24",
+  "passage": 1,
+  "date": "2026-11-26T00:04:51",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "gérer un commerce de détail",
+        "citation": "J'aimerais reprendre un petit commerce ou lancer un service local."
+      },
+      {
+        "texte": "tester et ajuster rapidement des idées d'affaires",
+        "citation": "tester une idée pas trop chère et ajuster vite au lieu de passer un an sur un plan parfait."
+      },
+      {
+        "texte": "gérer les opérations d'un commerce",
+        "citation": "J'aime aussi les opérations: les horaires, les commandes, les fournisseurs, les prix."
+      },
+      {
+        "texte": "analyser la viabilité financière d'une entreprise",
+        "citation": "Je veux comprendre les chiffres assez pour savoir si l'entreprise tient debout, mais je ne veux pas devenir comptable."
+      },
+      {
+        "texte": "gérer un service de réparation et de revente d'équipement sportif",
+        "citation": "À l'école, je veux profiter des projets pour tester une idée de service de réparation et de revente d'équipement sportif usagé."
+      },
+      {
+        "texte": "gérer une boutique en ligne",
+        "citation": "J'ai aidé un proche à mettre ses produits sur une boutique en ligne, surtout pour les descriptions, les photos et le suivi des commandes."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "62010.00",
+      "titre": "Superviseur des ventes de commerce de détail",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aimerais reprendre un petit commerce\" : ce métier supervise et coordonne les activités des travailleurs de commerce de détail."
+    },
+    {
+      "code": "62101.00",
+      "titre": "Acheteur des commerces de détail et de gros",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aimerais reprendre un petit commerce\" : ce métier achète des marchandises pour la revente dans un commerce de gros ou de détail."
+    },
+    {
+      "code": "12203.02",
+      "titre": "Expert en évaluation d'entreprise",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je veux comprendre les chiffres assez pour savoir si l'entreprise tient debout\" : ce métier quantifie la valeur d’une entreprise, de ses titres ou de ses actifs incorporels."
+    },
+    {
+      "code": "50012.00",
+      "titre": "Directeur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"À l'école, je veux profiter des projets pour tester une idée de service de réparation et de revente d'équipement sportif usagé\" : ce métier planifie, organise, dirige, contrôle et évalue les activités de programmes et services de sports, de loisirs et de conditionnement physique."
+    },
+    {
+      "code": "64101.00",
+      "titre": "Représentant des ventes de commerce de gros (non-technique)",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"J'aime aussi les opérations: les horaires, les commandes, les fournisseurs, les prix\" : ce métier vend des biens et des services non techniques à des détaillants, grossistes, et établissements commerciaux, industriels ou spécialisés, et gère les opérations de vente."
+    }
+  ],
+  "specialisation_formulaire": "Entrepreneuriat",
+  "domaine_specialisation": "Entrepreneuriat",
+  "temps": {
+    "clarification": 0.39311525000084657,
+    "decoupage": 5.754005583003163,
+    "recherche": 0.12544266700570006,
+    "choix_final": 4.579586667008698,
+    "total": 10.852193124999758
+  },
+  "appels": 3
+}

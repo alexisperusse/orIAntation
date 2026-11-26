@@ -1,0 +1,102 @@
+{
+  "numero": "17",
+  "passage": 1,
+  "date": "2026-11-26T00:00:28",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "modéliser des risques financiers",
+        "citation": "Je m'intéresse aux marchés financiers"
+      },
+      {
+        "texte": "analyser les politiques publiques",
+        "citation": "Je m'intéresse aux politiques publiques"
+      },
+      {
+        "texte": "évaluer les effets économiques des décisions environnementales",
+        "citation": "J'aimerais évaluer les effets économiques de décisions environnementales"
+      },
+      {
+        "texte": "nettoyer et analyser des données avec R",
+        "citation": "J'ai utilisé R pour nettoyer des données et produire des graphiques"
+      },
+      {
+        "texte": "analyser les prix de l'énergie",
+        "citation": "assistant de recherche pour un projet sur les prix de l'énergie"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21210.03",
+      "titre": "Actuaire",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je m'intéresse aux marchés financiers\" : ce métier applique les principes des mathématiques, de la statistique, des probabilités et de la théorie du risque pour évaluer l'incidence financière éventuelle de circonstances futures."
+    },
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aimerais évaluer les effets économiques de décisions environnementales\" : ce métier effectue des recherches, contrôle des données, analyse de l'information et prépare des plans et des rapports dans le but d'évaluer les effets économiques."
+    },
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'ai utilisé R pour nettoyer des données et produire des graphiques\" : ce métier utilise des technologies analytiques avancées, notamment l'apprentissage automatique et la modélisation prédictive, pour identifier les tendances, extraire des informations de sources de données."
+    },
+    {
+      "code": "11101.02",
+      "titre": "Analyste en placements",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"assistant de recherche pour un projet sur les prix de l'énergie\" : ce métier rassemble et analyse de l'information financière comme les prévisions économiques, le volume d'échange et les mouvements de capitaux, les résultats financiers des entreprises."
+    },
+    {
+      "code": "41404.00",
+      "titre": "Recherchiste et conseiller en politiques de la santé",
+      "domaine": "Santé et services sociaux",
+      "famille": "Société",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"Je m'intéresse aux politiques publiques\" : ce métier effectue des recherches, rédige des rapports et administre les politiques et programmes de soins de santé, ce qui rejoint l'impact social qui compte pour toi."
+    }
+  ],
+  "specialisation_formulaire": "Économie appliquée, finance et mathématiques",
+  "domaine_specialisation": "Finance",
+  "temps": {
+    "clarification": 1.0441832079959568,
+    "decoupage": 4.517218332999619,
+    "recherche": 0.11708654199901503,
+    "choix_final": 7.2542182090110146,
+    "total": 12.932757332993788
+  },
+  "appels": 3
+}

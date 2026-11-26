@@ -1,0 +1,97 @@
+{
+  "numero": "5",
+  "passage": 3,
+  "date": "2026-11-25T23:48:22",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « les événements » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, communiquer, vendre ou gérer ?",
+      "Dans ta spécialisation en Marketing, qu'est-ce qui t'intéresse le plus ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "entraîner des équipes sportives",
+        "citation": "Coach adjoint de soccer"
+      },
+      {
+        "texte": "créer du contenu pour les réseaux sociaux",
+        "citation": "TikTok"
+      },
+      {
+        "texte": "organiser des événements",
+        "citation": "les événements"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "50012.00",
+      "titre": "Directeur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Coach adjoint de soccer » : ce métier planifie, organise, dirige, contrôle et évalue les activités de programmes et services exhaustifs dans le domaine des sports."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« les événements » : ce métier planifie, organise et coordonne des conférences, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "51111.03",
+      "titre": "Concepteur-rédacteur publicitaire",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« TikTok » : ce métier rédige des textes pour la publicité ou les annonces commerciales, ce qui rejoint l'innovation qui compte pour toi."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« les événements » : ce métier analyse, élabore et applique des stratégies de communication et de promotion, ce qui rejoint l'innovation qui compte pour toi."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« TikTok » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "domaine_specialisation": "Marketing et ventes",
+  "temps": {
+    "clarification": 2.3155875420052325,
+    "decoupage": 6.819557375012664,
+    "recherche": 0.09794220799813047,
+    "choix_final": 10.73504229199898,
+    "total": 19.96817295800429
+  },
+  "appels": 3
+}

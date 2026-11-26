@@ -1,0 +1,102 @@
+{
+  "numero": "15",
+  "passage": 1,
+  "date": "2026-11-25T23:59:16",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser des données pour prévoir la demande",
+        "citation": "Je veux utiliser des données pour prévoir la demande"
+      },
+      {
+        "texte": "construire et valider des modèles de prévision",
+        "citation": "J'aime construire un modèle, vérifier ses limites"
+      },
+      {
+        "texte": "expliquer des résultats d'analyse simplement",
+        "citation": "expliquer le résultat simplement"
+      },
+      {
+        "texte": "nettoyer et documenter des données clients",
+        "citation": "J'ai réalisé un projet de prévision des ventes avec Python et un tableau de bord. Mon stage consistait à nettoyer des données clients et à documenter les indicateurs."
+      },
+      {
+        "texte": "programmer des analyses de données avec Python, SQL et Power BI",
+        "citation": "J'ai réalisé un projet de prévision des ventes avec Python et un tableau de bord."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je veux utiliser des données pour prévoir la demande\" : ce métier utilise des technologies analytiques avancées pour identifier les tendances."
+    },
+    {
+      "code": "21232.00",
+      "titre": "Développeur et programmeur de logiciels",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aime construire un modèle, vérifier ses limites\" : ce métier écrit et teste les codes des nouveaux systèmes et logiciels pour en assurer l'efficacité."
+    },
+    {
+      "code": "21223.02",
+      "titre": "Administrateur de données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'ai réalisé un projet de prévision des ventes avec Python et un tableau de bord. Mon stage consistait à nettoyer des données clients et à documenter les indicateurs.\" : ce métier met au point et met en œuvre les lignes directrices de gestion de données."
+    },
+    {
+      "code": "21230.00",
+      "titre": "Développeur et programmeur de systèmes informatiques",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"J'ai réalisé un projet de prévision des ventes avec Python et un tableau de bord.\" : ce métier écrit, modifie, intègre et met à l'essai le code informatique pour des applications logicielles."
+    },
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"Je veux utiliser des données pour prévoir la demande\" : ce métier analyse de l'information et prépare des plans et des rapports dans le but de prévoir la demande."
+    }
+  ],
+  "specialisation_formulaire": "Science des données et analytique d'affaires",
+  "domaine_specialisation": "Technologies de l'information",
+  "temps": {
+    "clarification": 0.7169207920087501,
+    "decoupage": 6.838487583008828,
+    "recherche": 0.1165804170013871,
+    "choix_final": 7.628511500006425,
+    "total": 15.30054966598982
+  },
+  "appels": 3
+}

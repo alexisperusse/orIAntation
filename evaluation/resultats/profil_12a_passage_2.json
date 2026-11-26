@@ -1,0 +1,106 @@
+{
+  "numero": "12a",
+  "passage": 2,
+  "date": "2026-11-26T00:06:23",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "coordonner une équipe en restauration",
+        "citation": "J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps."
+      },
+      {
+        "texte": "organiser des horaires de travail",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "former du personnel",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "coordonner des projets de rénovation",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "négocier et vendre",
+        "citation": "Négociation et vente"
+      },
+      {
+        "texte": "gérer des projets",
+        "citation": "Gestion de projet"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "60030.00",
+      "titre": "Directeur de la restauration et des services alimentaires",
+      "domaine": "Entrepreneuriat",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aime coordonner une équipe\" : ce métier planifie, organise, dirige, contrôle et évalue les activités de restaurants."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'ai organisé des horaires\" : ce métier planifie, organise et coordonne des congrès, des réunions et des événements."
+    },
+    {
+      "code": "12010.00",
+      "titre": "Superviseur du personnel de soutien administratif",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"J'ai formé du personnel\" : ce métier surveille et coordonne le travail des employés de soutien administratif."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"Gestion de projet\" : ce métier offre des services-conseils en gestion aux entreprises, notamment en analyse de structure et d'opérations."
+    },
+    {
+      "code": "60020.00",
+      "titre": "Directeur du commerce de détail et de gros",
+      "domaine": "Entrepreneuriat",
+      "famille": "Gestion et organisation",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"J'aime coordonner une équipe\" : ce métier planifie, organise, dirige, contrôle et évalue les activités des établissements de commerce de détail et de gros."
+    }
+  ],
+  "specialisation_formulaire": "Gestion de projets",
+  "domaine_specialisation": "Gestion et management",
+  "temps": {
+    "clarification": 0.5835230840020813,
+    "decoupage": 3.872862082993379,
+    "recherche": 0.19190729199908674,
+    "choix_final": 3.826387709006667,
+    "total": 8.474700207996648
+  },
+  "appels": 3
+}

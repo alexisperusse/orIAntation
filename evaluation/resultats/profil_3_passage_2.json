@@ -1,0 +1,97 @@
+{
+  "numero": "3",
+  "passage": 2,
+  "date": "2026-11-25T23:46:19",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « critiques de films » : quel rôle t'attirerait le plus dans ce domaine, analyser, créer, ou communiquer ?",
+      "Quel cours as-tu préféré jusqu'ici, et pourquoi ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser des données financières",
+        "citation": "Finance"
+      },
+      {
+        "texte": "écrire des critiques de films",
+        "citation": "Petit balado de critiques de films"
+      },
+      {
+        "texte": "écrire des scénarios ou des histoires",
+        "citation": "écrire des histoires"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "11101.01",
+      "titre": "Analyste financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Finance » : ce métier rassemble et analyse de l'information financière."
+    },
+    {
+      "code": "51113.00",
+      "titre": "Journaliste",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Petit balado de critiques de films » : ce métier recherche, vérifie, commente et communique des nouvelles."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« écrire des histoires » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados."
+    },
+    {
+      "code": "21232.00",
+      "titre": "Développeur et programmeur de logiciels",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« écrire des histoires » : ce métier conçoit, écrit et teste les codes des nouveaux systèmes et logiciels."
+    },
+    {
+      "code": "11101.02",
+      "titre": "Analyste en placements",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Finance » : ce métier rassemble et analyse de l'information financière."
+    }
+  ],
+  "specialisation_formulaire": "Je ne sais pas encore",
+  "domaine_specialisation": null,
+  "temps": {
+    "clarification": 1.8954160410066834,
+    "decoupage": 3.602474459010409,
+    "recherche": 0.11012441699858755,
+    "choix_final": 19.190153666000697,
+    "total": 24.798210542008746
+  },
+  "appels": 4
+}

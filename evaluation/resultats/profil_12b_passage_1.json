@@ -1,0 +1,102 @@
+{
+  "numero": "12b",
+  "passage": 1,
+  "date": "2026-11-26T00:06:42",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "coordonner une équipe dans un environnement dynamique",
+        "citation": "J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps."
+      },
+      {
+        "texte": "organiser des horaires de travail et former du personnel",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "gérer des projets de rénovation en milieu opérationnel",
+        "citation": "J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures sans interrompre les opérations."
+      },
+      {
+        "texte": "négocier et vendre des services ou produits",
+        "citation": "Négociation et vente"
+      },
+      {
+        "texte": "gérer des projets et des équipes",
+        "citation": "Gestion de projet"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai organisé des horaires, formé du personnel » : ce métier prépare les horaires de travail et de production."
+    },
+    {
+      "code": "70012.01",
+      "titre": "Directeur de l'exploitation d'immeubles",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures » : ce métier planifie, organise, dirige, contrôle et évalue l'exploitation d'immeubles."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'ai organisé des horaires, formé du personnel et coordonné deux rénovations mineures » : ce métier planifie, organise et coordonne des congrès, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "10011.00",
+      "titre": "Directeur des ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Gestion de projet » : ce métier planifie, organise, dirige, contrôle et évalue les activités d'un service des ressources humaines et du personnel."
+    },
+    {
+      "code": "10030.00",
+      "titre": "Directeur d'entreprises de télécommunications",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "« J'aime coordonner une équipe, prévoir les étapes et garder le cap quand plusieurs choses arrivent en même temps. » : ce métier planifie, organise, dirige, contrôle et évalue les opérations d'un établissement, d'un service ou d'une installation de télécommunications."
+    }
+  ],
+  "specialisation_formulaire": "Gestion de projets",
+  "domaine_specialisation": "Gestion et management",
+  "temps": {
+    "clarification": 0.5244321670033969,
+    "decoupage": 2.9385127919958904,
+    "recherche": 0.1539560410019476,
+    "choix_final": 5.719019249998382,
+    "total": 9.335947208994185
+  },
+  "appels": 3
+}

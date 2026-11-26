@@ -1,0 +1,97 @@
+{
+  "numero": "1",
+  "passage": 2,
+  "date": "2026-11-25T23:44:00",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « organiser du monde » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, gérer, communiquer ou conseiller ?",
+      "Quel cours as-tu préféré jusqu'ici, et pourquoi ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "organiser des événements et des activités",
+        "citation": "J'aime organiser du monde pis faire avancer des projets."
+      },
+      {
+        "texte": "coordonner des projets et des équipes",
+        "citation": "J'aime organiser du monde pis faire avancer des projets."
+      },
+      {
+        "texte": "planifier et gérer des événements",
+        "citation": "Comité de bal au cégep."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime organiser du monde pis faire avancer des projets. » : ce métier planifie, organise et coordonne des congrès, des réunions, des expositions et d'autres événements."
+    },
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime organiser du monde pis faire avancer des projets. » : ce métier coordonne et répartit les tâches, les travaux et les matériaux sur leur lieu de travail."
+    },
+    {
+      "code": "41406.03",
+      "titre": "Superviseur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime organiser du monde pis faire avancer des projets. » : ce métier surveille et administre des activités et des programmes reliés aux sports, aux loisirs et à la condition physique."
+    },
+    {
+      "code": "10011.00",
+      "titre": "Directeur des ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime organiser du monde pis faire avancer des projets. » : ce métier planifie, organise, dirige, contrôle et évalue les activités d'un service des ressources humaines et du personnel."
+    },
+    {
+      "code": "13201.02",
+      "titre": "Coordonnateur de la logistique du transport",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Piste moins évidente",
+      "explication": "« J'aime organiser du monde pis faire avancer des projets. » : ce métier coordonne et surveille le mouvement des produits et veille à ce que les produits soient expédiés et reçus dans les délais prévus."
+    }
+  ],
+  "specialisation_formulaire": "Je ne sais pas encore",
+  "domaine_specialisation": null,
+  "temps": {
+    "clarification": 1.8009708339959616,
+    "decoupage": 3.1171805420017336,
+    "recherche": 0.09816170799604151,
+    "choix_final": 8.075395166000817,
+    "total": 13.091736458009109
+  },
+  "appels": 3
+}

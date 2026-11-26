@@ -1,0 +1,98 @@
+{
+  "numero": "8",
+  "passage": 3,
+  "date": "2026-11-25T23:52:39",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "servir la clientèle dans un commerce d'alimentation",
+        "citation": "J'ai travaillé dans une épicerie"
+      },
+      {
+        "texte": "former des employés",
+        "citation": "j'ai formé deux nouveaux employés"
+      },
+      {
+        "texte": "coordonner des projets ou des activités",
+        "citation": "je prends souvent la coordination quand personne veut le faire"
+      },
+      {
+        "texte": "travailler en équipe pour résoudre des problèmes",
+        "citation": "j'aime quand même travailler avec du monde, régler des problèmes"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "41210.00",
+      "titre": "Enseignant au collégial ou en formation professionnelle",
+      "domaine": "Éducation",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« j'ai formé deux nouveaux employés » : ce métier enseigne les matières scolaires, les arts appliqués, les matières de formation professionnelle et les techniques."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« je prends souvent la coordination quand personne veut le faire » : ce métier planifie, organise et coordonne des conférences, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« j'aime quand même travailler avec du monde, régler des problèmes » : ce métier élabore, applique et évalue les politiques, les programmes et les procédures en matière de ressources humaines et de relations de travail."
+    },
+    {
+      "code": "12100.00",
+      "titre": "Adjoint de direction",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« je prends souvent la coordination quand personne veut le faire » : ce métier coordonne les procédures administratives ainsi que les activités de relations publiques, de recherche et d'analyse."
+    },
+    {
+      "code": "13100.00",
+      "titre": "Agent d'administration",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Piste moins évidente",
+      "explication": "« j'aime quand même travailler avec du monde, régler des problèmes » : ce métier supervise et met en oeuvre des procédures administratives, établit l'ordre de priorité des tâches, fait des analyses d'opérations administratives et coordonne l'acquisition de services."
+    }
+  ],
+  "specialisation_formulaire": "Management",
+  "domaine_specialisation": "Gestion et management",
+  "temps": {
+    "clarification": 1.8308029170002555,
+    "decoupage": 12.41705729199748,
+    "recherche": 0.12215962501068134,
+    "choix_final": 13.479306084002019,
+    "total": 27.849381042004097
+  },
+  "appels": 3
+}

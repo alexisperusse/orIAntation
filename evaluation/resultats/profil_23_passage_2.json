@@ -1,0 +1,106 @@
+{
+  "numero": "23",
+  "passage": 2,
+  "date": "2026-11-26T00:04:23",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser les politiques de logement et de transport",
+        "citation": "Je suis fasciné par les politiques de logement, le transport collectif et les écarts entre les quartiers."
+      },
+      {
+        "texte": "utiliser des données pour évaluer l'efficacité des politiques urbaines",
+        "citation": "J'aimerais utiliser des données pour comprendre pourquoi certaines politiques fonctionnent dans une ville et échouent dans une autre."
+      },
+      {
+        "texte": "réaliser des recherches appliquées en urbanisme",
+        "citation": "Je me vois faire de la recherche appliquée, rédiger des notes courtes pour des décideurs et présenter des scénarios."
+      },
+      {
+        "texte": "étudier l'impact du transport collectif sur les loyers",
+        "citation": "Au cégep, j'ai réalisé un travail sur l'effet de la proximité du transport collectif sur les loyers."
+      },
+      {
+        "texte": "préparer des recommandations pour un comité sur la mobilité",
+        "citation": "Depuis mon arrivée au BAA, je participe à un comité sur la mobilité et je prends des notes pour préparer ses recommandations."
+      },
+      {
+        "texte": "répondre aux demandes des usagers et vérifier des sources",
+        "citation": "J'ai un emploi étudiant dans une bibliothèque, qui m'a appris à répondre clairement aux demandes et à vérifier mes sources."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21202.00",
+      "titre": "Urbaniste et planificateur de l'utilisation des sols",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aimerais utiliser des données pour comprendre\" : ce métier élabore des plans et recommande des politiques pour l'utilisation des sols, des installations et des services connexes."
+    },
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je suis fasciné par les politiques de logement, le transport\" : ce métier effectue des recherches, contrôle des données, analyse de l'information et prépare des plans et des rapports."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Depuis mon arrivée au BAA, je participe à un comité\" : ce métier offre ses services à la direction dans des domaines tels que l'analyse de la structure, des opérations, de la gestion des méthodes ou des procédés."
+    },
+    {
+      "code": "41403.04",
+      "titre": "Consultant en immigration et en citoyenneté",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"Depuis mon arrivée au BAA, je participe à un comité\" : ce métier effectue des recherches, informe les clients et prépare les applications d'immigration, de citoyenneté et de visas."
+    },
+    {
+      "code": "21210.02",
+      "titre": "Statisticien",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"J'aimerais utiliser des données pour comprendre\" : ce métier fait de la recherche théorique en statistiques, élabore des techniques statistiques et les applique pour résoudre des problèmes."
+    }
+  ],
+  "specialisation_formulaire": "Économie appliquée",
+  "domaine_specialisation": "Affaires internationales",
+  "temps": {
+    "clarification": 0.4538238340028329,
+    "decoupage": 5.366642499997397,
+    "recherche": 0.13790341599087697,
+    "choix_final": 5.145256957999663,
+    "total": 11.103663832996972
+  },
+  "appels": 3
+}

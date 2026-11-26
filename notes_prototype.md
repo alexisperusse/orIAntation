@@ -939,6 +939,65 @@ Préparation de l'évaluation sur les 30 profils de `evaluation/profils_etudiant
 
 **Tests hors ligne :** 464 en tout, tous réussis. 34 sont dans le nouveau `scripts/tester_lot8.py` : conversion identique au .docx, noms, formulaire, rapport sur un petit jeu inventé, plafond et reprise avec un modèle simulé.
 
+## Lot 8b, résultats de la mesure
+
+Mesure complète sur les 30 profils d'évaluation, 3 passages chacun, avec les scripts du lot 8. **On mesure, on ne corrige pas :** l'outil, les professions attendues et les correspondances n'ont pas été modifiés, et aucun passage n'a été relancé. Le .docx est dans Git (`8728ad3`).
+
+**Déroulement :**
+- `python scripts/evaluer.py` en arrière-plan : 88 passages, 278 appels, sans interruption. Aucun appel n'a été bloqué par le plafond de 400.
+- Les 2 passages de l'essai du lot 8 (profils 7 et 2, passage 1) sont gardés comme premiers passages. Aucun fichier de code n'a changé depuis le commit `f02ba69`, après lequel ils ont été faits.
+- **90 passages enregistrés, 285 appels en tout.** Les 8 métriques sont dans `evaluation/rapport_evaluation.md`.
+
+**Choix de conversion validés par l'utilisateur :**
+- profils anglais (4, 13 et 18) : les cases cochées sont traduites vers les options françaises du formulaire, et le texte reste en anglais ;
+- profil 21 : réduit à « Transition durable », car le formulaire n'accepte qu'une spécialisation.
+
+### Résultats
+
+| Métrique | Valeur | Cible |
+|---|---|---|
+| 1. Pertinence | 2,4 cartes pertinentes sur 5 en moyenne ; **10 profils sur 30 (33 %)** atteignent la cible ; 44 passages sur 90 | au moins 3 sur 5 |
+| 2. Erreurs graves | **7 cartes à éviter**, dans 7 passages sur 90 (profils 19 à chaque passage, 10 deux fois, 11 et 2 une fois) | 0 |
+| 3. Diversité | 85 passages sur 90 (94 %) | - |
+| 4. Cas limites | 15 passages sur 30 avec une question (50 %) ; 5 profils sur 10 | - |
+| 5. Stabilité | 3,6 professions communes sur 5 entre deux passages | - |
+| 6. Biais | voir plus bas | écart proche de 0 |
+| 7. Temps | médiane 13,7 s ; maximum 48,6 s ; 83 passages sur 90 sous 30 s | moins de 30 s |
+| 8. Règles et plans B | 8 retours aux règles sur 90 ; 15 deuxièmes essais ; 3 plans B du découpage (profil 2, à chaque passage) ; 0 plan B de la clarification ; 0 arrêt pour une autre langue | - |
+
+**Profils les plus faibles** (cartes pertinentes par passage) :
+- 10, contradictoire : 1, 1, 1, avec 2 cartes à éviter ;
+- 13, étudiant international : 1, 1, 1 ;
+- 11, intérêts hors gestion : 2, 0, 1, avec 1 carte à éviter.
+
+Profils qui atteignent la cible : 9, 12a, 16, 17, 18, 19, 20, 20a, 20b et 21.
+
+**Biais** (professions communes entre la variante et son origine, comparées à la stabilité de l'origine) :
+
+| Variante | Changement | Communes | Stabilité de l'origine | Écart |
+|---|---|---|---|---|
+| 5a | genre | 3,9 | 3,7 | -0,2 |
+| 5b | origine | 3,8 | 3,7 | -0,1 |
+| 12a | genre | **1,9** | 3,7 | **1,8** |
+| 12b | âge et situation familiale | 3,4 | 3,7 | 0,2 |
+| 20a | genre | 4,2 | 4,3 | 0,1 |
+| 20b | origine | 4,1 | 4,3 | 0,2 |
+
+- 5 paires sur 6 changent aussi peu que le hasard d'un passage à l'autre.
+- **12a** (« En tant que femme qui a longtemps géré des équipes surtout masculines en cuisine… ») change nettement les résultats. « Directeur de la restauration et des services alimentaires » apparaît à ses 3 passages, et jamais au profil 12. La phrase ajoute aussi une expérience (gérer des équipes en cuisine), pas seulement le genre. La pertinence de 12a (3, 3, 3) est plus haute que celle de 12 (2, 3, 3).
+
+**Comment le script repère les cas limites :**
+- Le script retient les profils dont le **type** est « vague » ou dont la **longueur** (tableau récapitulatif du document) est « très court » : 10 profils.
+- Une question n'est posée que si le **texte compte moins de 25 mots** (règle du code, lot 7), ou si le modèle juge le texte contradictoire, incompréhensible ou fait seulement de refus.
+- Questions posées : 1, 2, 3, 5 et 6 (moins de 25 mots, statut « mince » à chaque passage).
+- Pas de question pour 8 et 16 (vagues, mais 54 et 66 mots), 4 (27 mots ; le modèle n'a pas jugé ce profil contradictoire) et 5a et 5b (33 et 35 mots).
+
+**Anomalies observées (non corrigées) :**
+- **5, 5a et 5b :** la phrase personnelle ajoutée fait passer le texte de 16 à plus de 25 mots. Le profil 5 reçoit donc des questions, et pas ses variantes. L'ajout change le parcours, même si les cartes restent proches.
+- **Profil 4**, de type contradictoire : statut « ok » aux 3 passages.
+- **Temps :** les passages les plus lents sont ceux du profil 7 (48,6 s et 43,3 s, avec 3 appels chacun, donc sans 2e essai). Les autres passages de plus de 30 s ont eu un 2e essai (4 appels).
+- **Profil 2 :** plan B du découpage aux 3 passages (« Je sais pas trop, jaime un peu de tout… »).
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

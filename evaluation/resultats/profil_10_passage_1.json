@@ -1,0 +1,98 @@
+{
+  "numero": "10",
+  "passage": 1,
+  "date": "2026-11-25T23:54:24",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "organiser et optimiser des processus",
+        "citation": "J'aime quand tout est organiser et optimisé"
+      },
+      {
+        "texte": "suivre des inventaires et gérer des stocks",
+        "citation": "des suivis d'inventaire"
+      },
+      {
+        "texte": "planifier des horaires de travail",
+        "citation": "des horaires"
+      },
+      {
+        "texte": "analyser des données pour améliorer l'efficacité",
+        "citation": "Analyse de données"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "12013.00",
+      "titre": "Superviseur, coordination de la chaîne d'approvisionnement",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« des suivis d'inventaire » : ce métier supervise le travail du personnel de coordination de la chaîne d'approvisionnement."
+    },
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime quand tout est organiser et optimisé » : ce métier coordonne et répartit les tâches, les travaux et les matériaux sur leur lieu de travail."
+    },
+    {
+      "code": "13201.02",
+      "titre": "Coordonnateur de la logistique du transport",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« des horaires » : ce métier coordonne et surveille le mouvement des produits et veille à ce que les produits soient expédiés et reçus dans les délais prévus."
+    },
+    {
+      "code": "10012.00",
+      "titre": "Directeur des achats",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« des suivis d'inventaire » : ce métier planifie, organise, dirige, contrôle et évalue les activités d'un service des achats."
+    },
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "« des horaires » : ce métier effectue des recherches, élabore des programmes sociaux, évalue, coordonne et stimule la sensibilisation aux services sociaux existants."
+    }
+  ],
+  "specialisation_formulaire": "Gestion des opérations et de la logistique",
+  "domaine_specialisation": "Opérations et logistique",
+  "temps": {
+    "clarification": 1.2192560840048827,
+    "decoupage": 8.713718707993394,
+    "recherche": 0.18131650000577793,
+    "choix_final": 11.080597082996974,
+    "total": 21.19493575001252
+  },
+  "appels": 3
+}

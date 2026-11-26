@@ -1,0 +1,106 @@
+{
+  "numero": "23",
+  "passage": 3,
+  "date": "2026-11-26T00:04:40",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser les politiques de logement et de transport",
+        "citation": "Je suis fasciné par les politiques de logement, le transport collectif et les écarts entre les quartiers."
+      },
+      {
+        "texte": "utiliser des données pour évaluer l'efficacité des politiques urbaines",
+        "citation": "J'aimerais utiliser des données pour comprendre pourquoi certaines politiques fonctionnent dans une ville et échouent dans une autre."
+      },
+      {
+        "texte": "réaliser de la recherche appliquée en urbanisme",
+        "citation": "Je me vois faire de la recherche appliquée, rédiger des notes courtes pour des décideurs et présenter des scénarios."
+      },
+      {
+        "texte": "étudier l'impact du transport collectif sur les loyers",
+        "citation": "Au cégep, j'ai réalisé un travail sur l'effet de la proximité du transport collectif sur les loyers."
+      },
+      {
+        "texte": "préparer des recommandations pour un comité sur la mobilité",
+        "citation": "Depuis mon arrivée au BAA, je participe à un comité sur la mobilité et je prends des notes pour préparer ses recommandations."
+      },
+      {
+        "texte": "répondre aux demandes des usagers et vérifier des sources",
+        "citation": "J'ai un emploi étudiant dans une bibliothèque, qui m'a appris à répondre clairement aux demandes et à vérifier mes sources."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": true,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": "ValueError : Code inconnu : '41407.00'.",
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "40011.00",
+      "titre": "Gestionnaire public en politiques économiques",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "21202.00",
+      "titre": "Urbaniste et planificateur de l'utilisation des sols",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "41401.00",
+      "titre": "Économiste et analyste des politiques économiques",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Dans ta spécialisation",
+      "explication": null
+    },
+    {
+      "code": "41403.04",
+      "titre": "Consultant en immigration et en citoyenneté",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Dans ta spécialisation",
+      "explication": null
+    },
+    {
+      "code": "21210.03",
+      "titre": "Actuaire",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Piste moins évidente",
+      "explication": null
+    }
+  ],
+  "specialisation_formulaire": "Économie appliquée",
+  "domaine_specialisation": "Affaires internationales",
+  "temps": {
+    "clarification": 0.575715291997767,
+    "decoupage": 6.592725082999095,
+    "recherche": 0.1191224579961272,
+    "choix_final": 10.527763707999839,
+    "total": 17.81557541700022
+  },
+  "appels": 4
+}

@@ -1,0 +1,106 @@
+{
+  "numero": "7",
+  "passage": 3,
+  "date": "2026-11-25T23:51:17",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "analyser les performances des entreprises",
+        "citation": "J'aime comparer des entreprises et comprendre ce qui explique leurs résultats."
+      },
+      {
+        "texte": "évaluer les marchés financiers",
+        "citation": "Je suis particulièrement intéressé par l'évaluation, les marchés et les décisions d'investissement à long terme."
+      },
+      {
+        "texte": "prendre des décisions d'investissement à long terme",
+        "citation": "Je suis particulièrement intéressé par l'évaluation, les marchés et les décisions d'investissement à long terme."
+      },
+      {
+        "texte": "gérer un portefeuille d'investissement",
+        "citation": "Je fais aussi un petit portefeuille fictif pour tester mes analyses."
+      },
+      {
+        "texte": "analyser des données financières",
+        "citation": "Analyse de données"
+      },
+      {
+        "texte": "réaliser des analyses financières",
+        "citation": "J'ai participé au fonds étudiant de mon cégep et je suis maintenant membre d'un club de finance."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "11101.01",
+      "titre": "Analyste financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je suis particulièrement intéressé par l'évaluation, les marchés » : ce métier rassemble et analyse de l'information financière comme les prévisions économiques."
+    },
+    {
+      "code": "11101.02",
+      "titre": "Analyste en placements",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je suis particulièrement intéressé par l'évaluation, les marchés et les décisions d'investissement à long terme. » : ce métier rassemble et analyse de l'information financière comme les résultats financiers des entreprises."
+    },
+    {
+      "code": "11102.00",
+      "titre": "Conseiller financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je fais aussi un petit portefeuille fictif pour tester mes analyses. » : ce métier fournit des recommandations sur certaines décisions financières personnelles comme les investissements."
+    },
+    {
+      "code": "10010.00",
+      "titre": "Directeur financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« Je fais aussi un petit portefeuille fictif pour tester mes analyses. » : ce métier planifie, organise, dirige, contrôle et évalue les opérations de services financiers et de comptabilité."
+    },
+    {
+      "code": "11109.02",
+      "titre": "Investigateur financier",
+      "domaine": "Comptabilité",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Piste moins évidente",
+      "explication": "« J'ai participé au fonds étudiant de mon cégep et je suis maintenant membre d'un club de finance. » : ce métier fait des enquêtes sur les pratiques des négociateurs de marchandises et de valeur mobilières."
+    }
+  ],
+  "specialisation_formulaire": "Finance",
+  "domaine_specialisation": "Finance",
+  "temps": {
+    "clarification": 6.814542250009254,
+    "decoupage": 18.394892917000107,
+    "recherche": 0.2609000000084052,
+    "choix_final": 23.10000012499222,
+    "total": 48.57038583299436
+  },
+  "appels": 3
+}

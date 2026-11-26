@@ -1,0 +1,106 @@
+{
+  "numero": "10",
+  "passage": 2,
+  "date": "2026-11-25T23:54:53",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "organiser et optimiser des processus",
+        "citation": "J'aime quand tout est organiser et optimisé"
+      },
+      {
+        "texte": "faire des suivis d'inventaire",
+        "citation": "Je fesais des suivis d'inventaire"
+      },
+      {
+        "texte": "planifier des horaires",
+        "citation": "des horaires"
+      },
+      {
+        "texte": "analyser des données",
+        "citation": "Analyse de données"
+      },
+      {
+        "texte": "résoudre des problèmes",
+        "citation": "Résolution de problèmes"
+      },
+      {
+        "texte": "gérer le temps et les priorités",
+        "citation": "Organisation et gestion du temps"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime quand tout est organiser et optimisé » : ce métier coordonne et répartit les tâches, les travaux et les matériaux sur leur lieu de travail."
+    },
+    {
+      "code": "12013.00",
+      "titre": "Superviseur, coordination de la chaîne d'approvisionnement",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je fesais des suivis d'inventaire » : ce métier supervise le travail du personnel du groupe de base 13201 Coordonnateurs/coordonnatrices de la logistique de la."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aime quand tout est organiser et optimisé » : ce métier planifie, organise et coordonne des conférences, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres."
+    },
+    {
+      "code": "10012.00",
+      "titre": "Directeur des achats",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« Je fesais des suivis d'inventaire » : ce métier planifie, organise, dirige, contrôle et évalue les activités d'un service des achats."
+    },
+    {
+      "code": "11101.01",
+      "titre": "Analyste financier",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Analyse de données » : ce métier rassemble et analyse de l'information financière comme les prévisions économiques, le volume d'échanges et les mouvements de capitaux, les résultats financiers des entreprises, le rendement."
+    }
+  ],
+  "specialisation_formulaire": "Gestion des opérations et de la logistique",
+  "domaine_specialisation": "Opérations et logistique",
+  "temps": {
+    "clarification": 2.2373788749973755,
+    "decoupage": 9.564557207995676,
+    "recherche": 0.12501333399268333,
+    "choix_final": 17.75661670799309,
+    "total": 29.68360670900438
+  },
+  "appels": 3
+}

@@ -1,0 +1,94 @@
+{
+  "numero": "14",
+  "passage": 2,
+  "date": "2026-11-25T23:58:45",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "créer et analyser des campagnes publicitaires",
+        "citation": "J'aime comprendre pourquoi une campagne marche et écrire du contenu. J'aime brainstormer, mais je veux aussi avoir des données pour savoir si l'idée a vraiment fonctionné."
+      },
+      {
+        "texte": "gérer les réseaux sociaux et analyser les performances",
+        "citation": "J'ai géré les réseaux sociaux d'une association étudiante pendant un trimestre. J'ai écrit les publications et suivi les clics dans un tableau."
+      },
+      {
+        "texte": "rédaction de contenu et analyse de données",
+        "citation": "J'aime comprendre pourquoi une campagne marche et écrire du contenu. J'aime brainstormer, mais je veux aussi avoir des données pour savoir si l'idée a vraiment fonctionné."
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aime comprendre pourquoi une campagne marche\" : ce métier analyse, élabore et applique des stratégies de communication et de promotion."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aime écrire du contenu\" : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'ai géré les réseaux sociaux d'une association étudiante\" : ce métier offre ses services à la direction dans des domaines tels que l'analyse de la structure, des opérations."
+    },
+    {
+      "code": "41402.00",
+      "titre": "Agent de développement économique et analyste en marketing",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"J'aime comprendre pourquoi une campagne marche\" : ce métier effectue des recherches, offre du soutien statistique et analytique, cerne les tendances du marché."
+    },
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"J'aime brainstormer, mais je veux aussi avoir des données\" : ce métier utilise des technologies analytiques avancées pour identifier les tendances."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "domaine_specialisation": "Marketing et ventes",
+  "temps": {
+    "clarification": 1.0087085419945652,
+    "decoupage": 4.005419666995294,
+    "recherche": 0.11409087500942405,
+    "choix_final": 7.032045583997387,
+    "total": 12.16031775000738
+  },
+  "appels": 3
+}

@@ -1,0 +1,89 @@
+{
+  "numero": "2",
+  "passage": 2,
+  "date": "2026-11-25T23:44:46",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "mince",
+    "questions": [
+      "Tu parles de « un peu de tout »: quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, analyser, conseiller, vendre ?",
+      "Quel cours as-tu préféré jusqu'ici, et pourquoi ?"
+    ],
+    "questions_posees": true,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": "Passer"
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "phrases",
+    "plan_b": true,
+    "detail": "PistesInsuffisantes : Seulement 1 piste(s) valide(s) ; 0 rejetée(s).",
+    "pistes": [
+      {
+        "texte": "Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer",
+        "citation": "Je sais pas trop, jaime un peu de tout sauf les affaire trop compliquer"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": true,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": "ValueError : Citation de l'explication refusée pour 41321.00 (introuvable).",
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "21210.03",
+      "titre": "Actuaire",
+      "domaine": "Finance",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "51114.03",
+      "titre": "Interprète",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "51113.00",
+      "titre": "Journaliste",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "12100.00",
+      "titre": "Adjoint de direction",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Piste moins évidente",
+      "explication": null
+    }
+  ],
+  "specialisation_formulaire": "Je ne sais pas encore",
+  "domaine_specialisation": null,
+  "temps": {
+    "clarification": 2.4304219159967033,
+    "decoupage": 3.0042295000021113,
+    "recherche": 0.12499491700145882,
+    "choix_final": 23.01866112499556,
+    "total": 28.57836137499544
+  },
+  "appels": 4
+}

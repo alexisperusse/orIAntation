@@ -1,0 +1,94 @@
+{
+  "numero": "18",
+  "passage": 3,
+  "date": "2026-11-26T00:01:21",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "créer des stratégies de marque et des concepts visuels",
+        "citation": "writing, branding and visual ideas"
+      },
+      {
+        "texte": "rédaction et édition de contenu pour des publications",
+        "citation": "wrote articles for a student magazine"
+      },
+      {
+        "texte": "vérification de l'exactitude des informations et des détails",
+        "citation": "reviewing details and making sure information is accurate"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "52120.01",
+      "titre": "Designer graphique",
+      "domaine": "Design",
+      "famille": "Création et culture",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« writing, branding and visual ideas » : ce métier conçoit et produit du matériel graphique et visuel pour communiquer efficacement des renseignements."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« wrote articles for a student magazine » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    },
+    {
+      "code": "51110.00",
+      "titre": "Réviseur, rédacteur-réviseur ou chef des nouvelles",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« wrote articles for a student magazine » : ce métier revoit, évalue et révises des manuscrits, des articles, des bulletins d'information et autres matériels qui seront publiés."
+    },
+    {
+      "code": "11100.01",
+      "titre": "Vérificateur",
+      "domaine": "Comptabilité",
+      "famille": "Finance et comptabilité",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« reviewing details and making sure information is accurate » : ce métier examine et analyse les documents comptables et registres financiers de particuliers ou d'entreprises afin d'assurer l'exactitude des documents."
+    },
+    {
+      "code": "51113.00",
+      "titre": "Journaliste",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« writing, branding and visual ideas » : ce métier recherche, vérifie, commente et communique des nouvelles et des affaires publiques diffusées par les journaux, la télévision, la radio et les autres médias."
+    }
+  ],
+  "specialisation_formulaire": "Comptabilité professionnelle",
+  "domaine_specialisation": "Comptabilité",
+  "temps": {
+    "clarification": 0.7685158750100527,
+    "decoupage": 2.569290583996917,
+    "recherche": 0.08440041600260884,
+    "choix_final": 5.499920165995718,
+    "total": 8.922142249997705
+  },
+  "appels": 3
+}

@@ -1,0 +1,106 @@
+{
+  "numero": "11",
+  "passage": 1,
+  "date": "2026-11-25T23:55:35",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "clarification": {
+    "statut": "ok",
+    "questions": [],
+    "questions_posees": false,
+    "plan_b": false,
+    "secours": false,
+    "reponse_simulee": null
+  },
+  "arret": null,
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "concevoir des concepts de jeux vidéo",
+        "citation": "Je joue et je crée des petits jeux vidéo. J'aime surtout imaginer le concept"
+      },
+      {
+        "texte": "interagir avec les joueurs pour tester des jeux",
+        "citation": "parler aux joueurs"
+      },
+      {
+        "texte": "évaluer la viabilité de projets de jeux vidéo",
+        "citation": "trouver comment un projet pourrait devenir viable"
+      },
+      {
+        "texte": "organiser des calendriers de développement de jeux",
+        "citation": "Je me suis occupé du calendrier"
+      },
+      {
+        "texte": "tester des jeux avec des joueurs",
+        "citation": "des tests avec les joueurs"
+      },
+      {
+        "texte": "créer des pages de présentation pour des jeux",
+        "citation": "la page de présentation"
+      }
+    ]
+  },
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "51120.01",
+      "titre": "Producteur de films, télévision, radio et jeux vidéo",
+      "domaine": "Culture",
+      "famille": "Création et culture",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« trouver comment un projet pourrait devenir viable » : ce métier supervise les différentes étapes et les horaires de la production de spectacles, de films cinématographiques ou de jeux vidéo."
+    },
+    {
+      "code": "52120.01",
+      "titre": "Designer graphique",
+      "domaine": "Design",
+      "famille": "Création et culture",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je joue et je crée des petits jeux vidéo. J'aime surtout imaginer le concept » : ce métier conçoit et produit du matériel graphique et visuel pour communiquer efficacement des renseignements."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Je me suis occupé du calendrier » : ce métier planifie, organise et coordonne des conférences, des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "22221.00",
+      "titre": "Agent de soutien aux utilisateurs",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« parler aux joueurs » : ce métier fournit une assistance technique de première ligne aux utilisateurs d'ordinateurs éprouvant des difficultés avec le matériel informatique, les applications informatiques et les logiciels."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Piste moins évidente",
+      "explication": "« la page de présentation » : ce métier analyse, élabore et applique des stratégies de communication et de promotion et des programmes d'information, analyse les besoins en publicité, en marketing et en relations publiques."
+    }
+  ],
+  "specialisation_formulaire": "Entrepreneuriat",
+  "domaine_specialisation": "Entrepreneuriat",
+  "temps": {
+    "clarification": 0.797213042009389,
+    "decoupage": 7.759423833005712,
+    "recherche": 0.13671133399475366,
+    "choix_final": 14.118575749991578,
+    "total": 22.81197420800163
+  },
+  "appels": 3
+}
