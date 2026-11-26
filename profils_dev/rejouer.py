@@ -20,6 +20,7 @@ Utilisation, dans le dossier du projet :
     python profils_dev/rejouer.py --profil 7 --repetitions 2   -> profil 7, 2 fois (4 appels)
     python profils_dev/rejouer.py --avec-longs --plafond 26     -> les 10 profils et les 2 longs (lot 4c)
     python profils_dev/rejouer.py --preferences --plafond 25    -> 5 profils sans et avec préférences (lot 4d)
+    python profils_dev/rejouer.py --lot4e --plafond 30          -> diagnostic des refus, puis les 10 profils (lot 4e)
 
 Plafond (--plafond N) : si le plafond est trop bas pour 3 appels par profil (découpage, choix final
 et 2e essai), le script refuse de démarrer. Le plafond ne bloque donc jamais un 2e essai.
@@ -67,6 +68,7 @@ def demander_compte(messages, *args, **kwargs):
     reponse = _vrai_demander(messages, *args, **kwargs)
     if messages[0]["content"] == _CONSIGNES_CHOIX:
         COMPTEUR["reponses_choix"].append((COMPTEUR["profil"], reponse["texte"]))
+        COMPTEUR.setdefault("par_tour", {}).setdefault(COMPTEUR.get("tour"), []).append(reponse["texte"])
     return reponse
 
 
@@ -437,6 +439,180 @@ def comparer_preferences(plafond):
     print(f"Rapport : {base.with_suffix('.md').relative_to(RACINE)}")
 
 
+# ---------- Lot 4e : diagnostic des refus du choix final, puis mesure sur les 10 profils ----------
+PROFILS_DIAGNOSTIC = ("4", "5")
+REPETITIONS_DIAGNOSTIC = 3
+
+
+def raison_du_refus(texte, fiches, domaine, profil):
+    """(raison exacte, explication en faute ou None) pour une réponse du choix final, ou (None, None)
+    si elle est acceptée. Utilise la vérification de llm.py telle quelle."""
+    try:
+        llm.lire_json_choix(texte, [f["code"] for f in fiches], domaine is not None, profil)
+        return None, None
+    except ValueError as erreur:
+        raison = f"{type(erreur).__name__} : {erreur}"
+    try:
+        choix = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", texte.strip()))["choix"]
+    except Exception:
+        return raison, None
+    for c in choix if isinstance(choix, list) else []:
+        explication = str((c or {}).get("explication") or "") if isinstance(c, dict) else ""
+        if explication and not llm.verifier_citation_explication(explication, profil)[0]:
+            return raison, explication
+    return raison, None
+
+
+def classer_refus(explication, p, profil, decoupage, preferences):
+    """Classe une citation refusée : reformulée, autre case du formulaire, inventée, ou autre."""
+    if explication is None:
+        return "autre (réponse refusée pour une raison sans lien avec la citation)", None, []
+    citation = llm.citation_explication(explication)
+    if citation is None:
+        return "autre (pas de citation au début)", None, []
+    ok, raison = llm.verifier_citation_explication(explication, profil)
+    if raison.startswith("compétence non cochée"):
+        return "autre (" + raison + ")", citation, []
+    n = llm.normaliser(citation)
+    cases = {"spécialisation": p.get("specialisation"), "année": p.get("annee"),
+             "ce que tu ne veux pas": p.get("ne_veut_pas")}
+    for libelle, valeur in llm.preferences_donnees(preferences):
+        cases[f"préférences ({libelle})"] = valeur
+    for nom, valeur in cases.items():
+        v = llm.normaliser(valeur or "")
+        if v and (n in v or v in n):
+            return f"tirée d'une autre case du formulaire : {nom}", citation, []
+    for piste in decoupage["pistes"]:
+        if n and n in llm.normaliser(piste["texte"]):
+            return "légèrement reformulée (texte d'une piste du découpage, pas les mots de l'étudiant)", citation, []
+    importants = llm.mots_importants(citation)
+    phrases = llm.phrases_citables(profil)
+    manquants = min((sorted(importants - ph) for ph in phrases), key=len, default=sorted(importants))
+    if importants and len(manquants) <= len(importants) / 2:
+        return "légèrement reformulée (la plupart des mots sont dans une phrase de l'étudiant)", citation, manquants
+    return "vraiment inventée (peu de mots dans le texte de l'étudiant)", citation, manquants
+
+
+def budget_restant():
+    return COMPTEUR["plafond"] - COMPTEUR["appels"]
+
+
+def lot_4e(plafond):
+    """Partie A : profils 4 et 5, 3 fois chacun avec leurs préférences (un seul découpage par profil,
+    3 vrais choix finaux sans cache). Partie C : les 10 profils une fois, avec préférences si elles existent ;
+    pour les profils 4 et 5, la 1re répétition de la partie A sert de mesure (même découpage, même requête).
+
+    Le plafond ne bloque jamais un 2e essai : avant un découpage, il faut 3 appels libres (découpage, choix,
+    2e essai) ; avant un choix final, 2. Sinon le script s'arrête et le note dans le rapport.
+    """
+    if plafond is None:
+        sys.exit("Il faut --plafond N. Rien n'a été envoyé.")
+    COMPTEUR["plafond"] = plafond
+    llm.demander = demander_compte
+    profils = {str(p["numero"]): p for p in json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]}
+    ajoutees = json.loads(FICHIER_PREFERENCES.read_text(encoding="utf-8"))["preferences"]
+    ordre = list(PROFILS_DIAGNOSTIC) + [n for n in profils if n not in PROFILS_DIAGNOSTIC]
+    print(f"Au plus {plafond} appels. Ordre : {', '.join(ordre)}.")
+    recherche.charger_modele()
+    tours, arret = [], None
+    for numero in ordre:
+        if budget_restant() < 3:
+            arret = f"arrêt avant le profil {numero} : {budget_restant()} appel(s) libres, il en faut 3"
+            break
+        p, preferences = profils[numero], ajoutees.get(numero)
+        profil = profil_application(p)
+        COMPTEUR["profil"] = p["numero"]
+        decoupage = decouper(profil)
+        analyse = recherche.analyser_profil([x["texte"] for x in decoupage["pistes"]],
+                                            list(morceau_competences(profil)), n=20)
+        domaine = APP["SPECIALISATION_VERS_DOMAINE"].get(p["specialisation"])
+        fiches = [llm.fiche_candidate(c, APP["FAMILLES"].get(c["domaine"], "?"), APP["PREFIXE_COMPETENCES"])
+                  for c in analyse["candidates"]]
+        repetitions = REPETITIONS_DIAGNOSTIC if numero in PROFILS_DIAGNOSTIC else 1
+        for repetition in range(1, repetitions + 1):
+            if budget_restant() < 2:
+                arret = f"arrêt au profil {numero}, répétition {repetition} : {budget_restant()} appel(s) libres"
+                break
+            COMPTEUR["tour"] = (numero, repetition)
+            ch = llm.choisir_final(decoupage, p["specialisation"], domaine, p["annee"], fiches,
+                                   profil=profil, preferences=preferences)
+            bruts = COMPTEUR.get("par_tour", {}).get((numero, repetition), [])
+            refus = []
+            for texte in bruts:
+                raison, fautive = raison_du_refus(texte, fiches, domaine, profil)
+                if raison:
+                    classe, citation, manquants = classer_refus(fautive, p, profil, decoupage, preferences)
+                    refus.append({"raison": raison, "explication": fautive, "citation": citation,
+                                  "classe": classe, "manquants": manquants, "brut": texte})
+            tours.append({"numero": numero, "repetition": repetition, "profil": p, "choix": ch,
+                          "refus": refus, "par_code": {c["code"]: c for c in analyse["candidates"]},
+                          "decoupage": decoupage, "preferences": preferences})
+            print(f"  profil {numero} (rép. {repetition}) : {'RÈGLES' if ch['plan_b'] else 'modèle'} en "
+                  f"{ch['essais']} essai(s), refus : {len(refus)}")
+        if arret:
+            break
+    ecrire_rapport_4e(tours, arret)
+
+
+def ecrire_rapport_4e(tours, arret):
+    diagnostic = [t for t in tours if t["numero"] in PROFILS_DIAGNOSTIC]
+    mesure = [t for t in tours if t["repetition"] == 1]
+    refus = [r for t in diagnostic for r in t["refus"]]
+    classes = {}
+    for r in refus:
+        classes[r["classe"]] = classes.get(r["classe"], 0) + 1
+    explications = [(t, c) for t in mesure for c in t["choix"]["choix"]]
+    restants = [(t, c, verbes_pluriel(c["explication"])) for t, c in explications]
+    restants = [x for x in restants if x[2]]
+    corriges = sum(1 for _t, c in explications if c.get("explication_modele"))
+    l = ["# Rejeu du lot 4e : diagnostic des refus (profils 4 et 5, 3 fois) et mesure sur les 10 profils", "",
+         "> **Profils de développement : servent à ajuster le prototype. Ne jamais les utiliser pour l'évaluation finale.**", "",
+         f"Appels faits : {COMPTEUR['appels']} sur un plafond de {COMPTEUR['plafond']} ; bloqués : {COMPTEUR['bloques']}."
+         + (f" **{arret}.**" if arret else " Aucun arrêt : tous les profils prévus ont été passés, avec leurs 2es essais."), "",
+         "## A. Diagnostic des refus", "",
+         f"- Tours : {len(diagnostic)} ; retours aux règles : {sum(t['choix']['plan_b'] for t in diagnostic)} ; "
+         f"2es essais : {sum(bool(t['choix'].get('deuxieme_essai')) for t in diagnostic)} ; réponses refusées : {len(refus)}",
+         *[f"- {classe} : {n}" for classe, n in sorted(classes.items())], ""]
+    for t in diagnostic:
+        l += [f"### Profil {t['numero']}, répétition {t['repetition']} : "
+              f"{'règles' if t['choix']['plan_b'] else 'modèle'}, {t['choix']['essais']} essai(s)", ""]
+        for r in t["refus"]:
+            l += [f"- **Raison exacte :** {r['raison']}",
+                  f"- **Explication en faute :** {r['explication'] or '(aucune)'}",
+                  f"- **Citation en faute :** « {r['citation'] or '(aucune)'} »",
+                  f"- **Classement :** {r['classe']}"
+                  + (f" ; mots importants absents de la phrase la plus proche : {', '.join(r['manquants'])}" if r['manquants'] else ""),
+                  "", "````", r["brut"].strip(), "````", ""]
+        if not t["refus"]:
+            l += ["- aucune réponse refusée", ""]
+    l += ["## C. Mesure sur les 10 profils (une fois, avec préférences quand elles existent)", "",
+          f"- Profils passés : {len(mesure)} sur 10",
+          f"- Retours aux règles : {sum(t['choix']['plan_b'] for t in mesure)} "
+          f"{[t['numero'] for t in mesure if t['choix']['plan_b']] or ''}",
+          f"- Deuxièmes essais : {sum(bool(t['choix'].get('deuxieme_essai')) for t in mesure)} "
+          f"{[t['numero'] for t in mesure if t['choix'].get('deuxieme_essai')] or ''}",
+          f"- Explications où des verbes ont été mis au singulier : {corriges} sur {len(explications)}",
+          f"- Explications avec encore un mot en « -ent » après « ce métier » (comptage automatique, à relire) : "
+          f"{len(restants)} sur {len(explications)}",
+          *[f"  - profil {t['numero']} : « {c['explication']} » ; mots : {', '.join(m)}" for t, c, m in restants], ""]
+    for t in mesure:
+        ch = t["choix"]
+        l += [f"### Profil {t['numero']} : {t['profil']['nom']}", ""]
+        l += [f"- {c['etiquette']} : {t['par_code'][c['code']]['titre']} : {c['explication']}"
+              + (f"  \n  (modèle : {c['explication_modele']})" if c.get("explication_modele") else "")
+              for c in ch["choix"]] or ["- (règles d'affichage)"]
+        l.append("")
+    jour = datetime.date.today().isoformat()
+    base = ICI / f"rejeu_{jour}_lot4e"
+    numero = 2
+    while base.with_suffix(".md").exists():
+        base = ICI / f"rejeu_{jour}_lot4e_{numero}"
+        numero += 1
+    base.with_suffix(".md").write_text("\n".join(l), encoding="utf-8")
+    print("\n".join(l[:14]))
+    print(f"Rapport : {base.with_suffix('.md').name}")
+
+
 def principal():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--profil", type=int, help="numéro du profil (par défaut : tous)")
@@ -445,9 +621,14 @@ def principal():
     parser.add_argument("--plafond", type=int, help="nombre maximal d'appels au modèle")
     parser.add_argument("--preferences", action="store_true",
                         help="lot 4d : 5 profils de preferences_ajoutees.json, choix final sans puis avec préférences")
+    parser.add_argument("--lot4e", action="store_true",
+                        help="lot 4e : diagnostic des refus (profils 4 et 5, 3 fois), puis les 10 profils une fois")
     args = parser.parse_args()
     if args.preferences:
         comparer_preferences(args.plafond)
+        return
+    if args.lot4e:
+        lot_4e(args.plafond)
         return
 
     profils = json.loads((ICI / "profils.json").read_text(encoding="utf-8"))["profils"]
