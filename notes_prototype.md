@@ -815,6 +815,48 @@ Rapport interne des votes « Utile » / « Pas utile ». Aucun appel au modèle.
 
 **Sur le fichier actuel :** 5 votes, 0 « Pas utile », 1 vote par profession (Actuaire, Analyste en placements, Analyste financier, Directeur financier, Économiste), aucune profession à revoir, aucune rafale.
 
+## Lot 7c, 25 novembre
+
+Questions de clarification utiles pour l'orientation professionnelle. Au test dans le navigateur, « J'aime le sport et sortir avec mes amis le soir » avait reçu une question sur les sorties entre amis : elle n'aide pas à trouver un métier et invite des réponses hors sujet. Deux commits : le code (`5fbba0a`) et la mesure.
+
+### Ce qui a changé
+
+- **`llm.messages_clarification()`** envoie un « Contexte (choisi par l'étudiant à l'écran 1) » : la spécialisation envisagée et l'année d'études, lues dans le profil (clés `specialisation` et `annee`), ou « (non précisée) ». Elles entrent dans la clé du cache, mais pas dans le compte de mots.
+- **À faire, hors des fichiers permis :** `app.construire_profil()` ne met pas encore ces deux clés dans le profil. Dans l'application, l'analyse reçoit donc « (non précisée) » tant que `app.py` n'est pas retouché (deux lignes).
+- **`prompts/clarification.md`** :
+  - **But :** trouver des métiers. Jamais de question sur ce que l'étudiant fait dans ses loisirs ou ses sorties, qui peuvent seulement servir de point de départ.
+  - **Moins de 30 mots par question, citations comprises.**
+  - **Texte mince, toujours deux questions :**
+    - la 1re : « Tu parles de « cinq mots au plus » : », une vraie phrase avec un verbe sur le rôle ou la tâche qui l'attire, puis 3 ou 4 rôles choisis parmi organiser, analyser, conseiller, vendre, gérer, créer, enseigner, communiquer ;
+    - la 2e : ses études (la spécialisation nommée, sinon le cours préféré et pourquoi).
+  - **Autres statuts :** même logique, tournée vers le travail ou les études.
+  - Toujours aucune question complète en exemple, ni aucun point d'interrogation.
+
+**Tests hors ligne :** 419 en tout, tous réussis. 9 sont nouveaux dans `scripts/tester_lot7.py`.
+
+### Mesure (15 appels : 3 essais de 5 textes ; la consigne a été précisée deux fois)
+
+- **1er essai :** la 1re question n'était parfois pas une phrase (« Tu parles de « J'aime le sport » et : organiser, conseiller, vendre, gérer ? »), ou citait toute la phrase (34 mots).
+- **2e essai :** le modèle recopiait les 8 rôles et ne donnait qu'une question au profil hockey.
+- **Résultat final**, avec l'année « 2e année » :
+
+| Texte | Questions | Mot de l'étudiant | Vise | Mots |
+|---|---|---|---|---|
+| sport, spécialisation Marketing | « Tu parles de « J'aime le sport » : quel rôle ou quelle tâche t'attirerait le plus dans ce domaine : organiser, gérer, ou communiquer ? » | oui | rôle | 26 |
+| | « Quel cours as-tu préféré jusqu'ici, et pourquoi ? » | non | études, **mais la spécialisation Marketing n'est pas nommée** | 8 |
+| sport, « Je ne sais pas encore » | même 1re question | oui | rôle | 26 |
+| | « Quel cours as-tu préféré jusqu'ici, et pourquoi ? » | non | études (attendu) | 8 |
+| hockey et épicerie, Gestion des opérations | « Tu parles de « je travaille dans une épicerie » : quel rôle ou quelle tâche l'attirerait le plus dans ce domaine : organiser, gérer, conseiller ou vendre ? » | oui | rôle | 29 |
+| | « Quel cours as-tu préféré jusqu'ici, et pourquoi ? » | non | études, **spécialisation non nommée** | 8 |
+| contradictoire, Gestion des ressources humaines | question de secours : « Tu as écrit deux idées qui semblent opposées : laquelle compte le plus pour toi ? » | non | rien | 16 |
+| seulement des refus, « Je ne sais pas encore » | « Tu parles de « je ne veux pas faire de vente » : qu'est-ce que tu préférerais faire dans un emploi ? » | oui | travail | 22 |
+
+**Défauts restants et corrections proposées (non faites : hors des fichiers permis ou hors du but « seulement la spécialisation et l'année » pour `llm.py`) :**
+1. **La spécialisation n'est jamais nommée** : le modèle demande toujours le cours préféré. **Proposition :** écrire la 2e question dans le code, à partir de la spécialisation (texte fixe), au lieu de la demander au modèle.
+2. **Contradictoire :** le modèle nomme bien les deux idées, mais en longues citations (« … diriger une grande équipe de vente et de rencontrer des clients chaque jour »). Sa question dépasse 200 caractères (`LONGUEUR_MAX_QUESTION`) et elle est remplacée par la question de secours, générique. **Proposition :** couper ou raccourcir les citations dans le code, ou accepter une question plus longue.
+3. **Questions de secours :** celle du profil mince parle de « loisirs », contre la nouvelle règle. **Proposition :** la réécrire vers le travail ou les études.
+4. **`app.py` :** ajouter la spécialisation et l'année au profil (voir plus haut).
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

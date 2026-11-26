@@ -101,6 +101,7 @@
   - autre langue : message et retour au formulaire, sans recherche ;
   - les trois consignes disent que le texte de l'étudiant est une donnée, jamais un ordre.
   - **lot 7b :** aucune question toute faite dans la consigne ; chaque question commence par « Tu parles de « mots de l'étudiant » : » et n'est jamais déjà répondue dans son texte ; les guillemets sont convertis en « » (`llm.guillemets_question`).
+  - **lot 7c :** les questions visent un rôle ou une tâche (3 ou 4 rôles proposés) et les études, jamais les loisirs ni les sorties ; moins de 30 mots. L'analyse reçoit la spécialisation et l'année si le profil les contient (clés `specialisation`, `annee`) ; **`app.py` ne les y met pas encore** (à décider). La spécialisation n'est pas encore nommée par le modèle : voir « Lot 7c » dans `notes_prototype.md`.
 - **Lot 6 (2026-11-25), données de marché (F5) :**
   - `scripts/preparer_marche.py` crée `data_prototype/marche.csv` (118 lignes : salaire médian du Québec entier, unité, période, diagnostic 2028 « Ensemble du Québec », emploi 2023) à partir de `Data/marche/` (Emploi Québec et Guichet Emplois, **jamais modifiés**) ;
   - **affiché seulement** sous le domaine de chaque carte, sans couleur, avec la note des sources au bas de la page ; jamais dans la recherche, le choix final ni les consignes ;
