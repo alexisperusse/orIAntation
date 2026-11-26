@@ -638,8 +638,52 @@ def guillemets_francais(explication):
     )
 
 
+# ---------- Données de marché (lot 6) : affichées seulement, en gris comme les autres détails ----------
+# Diagnostic 2028 d'Emploi Québec -> texte affiché (minuscules du fichier variables : « Léger Déficit »).
+# « Non publié » et toute autre valeur : aucune ligne.
+DIAGNOSTICS = {
+    "déficit": "déficit de main-d'œuvre",
+    "léger déficit": "léger déficit",
+    "équilibre": "équilibre",
+    "léger surplus": "léger surplus",
+    "surplus": "surplus",
+}
+ESPACE_FINE = "\u202f"  # espace insécable fine, entre les milliers
+
+
+def _montant(texte, decimales):
+    """« 62.5 » -> « 62,50 » ; « 84000 » -> « 84 000 ». Mise en forme seulement : la valeur ne change pas."""
+    nombre = float(texte)
+    entier, _, fraction = f"{nombre:,.{decimales}f}".partition(".")
+    entier = entier.replace(",", ESPACE_FINE)
+    return f"{entier},{fraction}" if decimales else entier
+
+
+def lignes_marche(marche):
+    """Les lignes « Salaire médian » et « Perspectives d'emploi », seulement pour les données qui existent.
+
+    marche : la ligne de data_prototype/marche.csv pour cette profession, ou None. Une case vide,
+    une unité inconnue ou un diagnostic « Non publié » ne donnent aucune ligne.
+    """
+    if not marche:
+        return []
+    lignes = []
+    salaire, unite = (marche.get("salaire_median_qc") or "").strip(), (marche.get("unite_salaire") or "").strip()
+    try:
+        if salaire and unite == "horaire":
+            lignes.append(f"<p><strong>Salaire médian au Québec :</strong> {_montant(salaire, 2)}{ESPACE_INSECABLE}$ de l'heure</p>")
+        elif salaire and unite == "annuel":
+            lignes.append(f"<p><strong>Salaire médian au Québec :</strong> {_montant(salaire, 0)}{ESPACE_INSECABLE}$ par année</p>")
+    except ValueError:
+        pass  # valeur illisible : rien d'affiché, jamais de valeur inventée
+    diagnostic = DIAGNOSTICS.get((marche.get("diagnostic_2028") or "").strip().lower())
+    if diagnostic:
+        lignes.append(f"<p><strong>Perspectives d'emploi au Québec, 2024 à 2028 :</strong> {diagnostic}</p>")
+    return lignes
+
+
 def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine,
-                     url_academos=None):
+                     url_academos=None, marche=None):
     """Contenu d'une carte : pastille, titre, « Pourquoi : », description (deux phrases, puis
     « Lire la suite » si elle est plus longue), puis appellations et domaine sous un filet gris."""
     pourquoi = (
@@ -657,6 +701,7 @@ def carte_profession(etiquette_classe, etiquette_texte, titre, explication, desc
     if appellations:
         details.append(f"<p><strong>Exemples d'appellations d'emploi :</strong> {_e(' ; '.join(appellations))}</p>")
     details.append(f"<p><strong>Domaine :</strong> {_e(domaine)}</p>")
+    details += lignes_marche(marche)  # lot 6 : sous le domaine, seulement si la donnée existe
     if url_academos:  # lot 5 : lien vers Académos, dans un nouvel onglet
         details.append(
             "<p><strong>Parler à quelqu'un qui fait ce métier :</strong> "

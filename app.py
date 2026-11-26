@@ -31,6 +31,15 @@ NOMBRE_ECRANS_FORMULAIRE = 6
 
 # Liens externes (s'ouvrent dans un nouvel onglet). Académos : mentorat en ligne, sous chaque carte.
 URL_ACADEMOS = "https://academos.qc.ca"
+
+# Données de marché (lot 6) : affichées seulement. Elles ne passent ni dans la recherche, ni dans le
+# choix final : elles ne sont jamais ajoutées aux professions envoyées au modèle.
+FICHIER_MARCHE = Path(__file__).resolve().parent / "data_prototype" / "marche.csv"
+NOTE_MARCHE = (
+    "Ces chiffres décrivent la profession en général, pas ta situation. Sources : Emploi Québec, Perspectives "
+    "d'emploi par profession 2024-2028 (Données Québec, licence CC BY 4.0), et Emploi et Développement social "
+    "Canada, Guichet Emplois, salaires 2026."
+)
 # Bannière « Ta prochaine étape » : Service de gestion de carrière de HEC Montréal.
 URL_GESTION_CARRIERE = "https://www.hec.ca/etudiants/soutien-ressources/gestion-carriere/index.html"
 
@@ -647,6 +656,17 @@ def voter(code, etiquette, vote):
         pass  # disque plein ou dossier fermé : la démonstration continue, le vote n'est pas gardé
 
 
+@st.cache_data(show_spinner=False)
+def donnees_marche():
+    """data_prototype/marche.csv (créé par scripts/preparer_marche.py), par code de profession.
+    Fichier absent : aucune donnée de marché affichée, la page fonctionne comme avant."""
+    try:
+        with open(FICHIER_MARCHE, encoding="utf-8", newline="") as fichier:
+            return {ligne["code"]: ligne for ligne in csv.DictReader(fichier)}
+    except OSError:
+        return {}
+
+
 def afficher_profession(position, profession, etiquette, explication=None):
     """Une carte : étiquette, titre, « Pourquoi : », description, puis appellations et domaine.
 
@@ -658,7 +678,7 @@ def afficher_profession(position, profession, etiquette, explication=None):
         html(interface.carte_profession(
             style_pilule, texte, profession["titre"], explication, profession["enonce"],
             profession["appellations"][:NOMBRE_APPELLATIONS], profession["domaine"],
-            url_academos=URL_ACADEMOS,
+            url_academos=URL_ACADEMOS, marche=donnees_marche().get(profession["code"]),
         ))
         if profession["code"] in st.session_state.get("votes_cartes", {}):
             html(interface.merci_avis())  # à la place des boutons, pour cette carte seulement
@@ -833,6 +853,7 @@ def afficher_resultats():
             '<p class="oria-source">Descriptions et appellations : SIPeC 2022, gouvernement du Canada. '
             "Les domaines et les titres au singulier ont été ajoutés pour ce prototype.</p>"
         )
+        html(f'<p class="oria-source">{NOTE_MARCHE}</p>')  # texte fixe
 
     # Trois colonnes de même largeur, trois boutons de même taille (toute la colonne).
     colonne_gauche, colonne_centre, colonne_droite = st.columns(3)
