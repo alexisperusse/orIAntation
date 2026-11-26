@@ -1,0 +1,45 @@
+{
+  "explication": "Correspondances évidentes entre un nom du jeu d'évaluation et un titre de data_prototype/professions.csv. Les professions du jeu ne sont jamais modifiées.",
+  "correspondances": [
+    {
+      "nom": "Agent de projets d’aide et de développement internationaux",
+      "titre": "Agent de projets d'aide et de développement internationaux",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Agent d’administration",
+      "titre": "Agent d'administration",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Agent et courtier d’assurance",
+      "titre": "Agent et courtier d'assurance",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Directeur d’entreprises de télécommunications",
+      "titre": "Directeur d'entreprises de télécommunications",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Directeur d’édition, de cinéma ou d’arts de la scène",
+      "titre": "Directeur d'édition, de cinéma ou d'arts de la scène",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Expert en évaluation d’entreprise",
+      "titre": "Expert en évaluation d'entreprise",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Planificateur de congrès et d’événements",
+      "titre": "Planificateur de congrès et d'événements",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    },
+    {
+      "nom": "Urbaniste et planificateur de l’utilisation des sols",
+      "titre": "Urbaniste et planificateur de l'utilisation des sols",
+      "justification": "Même titre, caractère pour caractère, sauf l'apostrophe : courbe (’) dans le document d'évaluation, droite (') dans data_prototype/professions.csv."
+    }
+  ]
+}
