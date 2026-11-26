@@ -150,8 +150,10 @@ def tests_requetes():
                  not at.exception and sum('class="oria-carte"' in t for t in textes) == 5
                  and any("Salaire médian au Québec" in t for t in textes)
                  and '<p class="oria-source">Ces chiffres décrivent la profession en général, pas ta situation. '
+                 "Les salaires peuvent être horaires ou annuels selon la profession. "
                  "Sources : Emploi Québec, Perspectives d'emploi par profession 2024-2028 (Données Québec, licence "
-                 "CC BY 4.0), et Emploi et Développement social Canada, Guichet Emplois, salaires 2026.</p>" in textes)
+                 "CC BY 4.0), et Emploi et Développement social Canada, Guichet Emplois, édition 2026, "
+                 "périodes de référence de 2021 à 2025.</p>" in textes)
         tout = " ".join(envoyes)
         marche = lire(MARCHE)
         motifs = ["Salaire médian", "salaire_median", "Perspectives d'emploi", "diagnostic", "Diagnostic",

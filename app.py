@@ -36,9 +36,10 @@ URL_ACADEMOS = "https://academos.qc.ca"
 # choix final : elles ne sont jamais ajoutées aux professions envoyées au modèle.
 FICHIER_MARCHE = Path(__file__).resolve().parent / "data_prototype" / "marche.csv"
 NOTE_MARCHE = (
-    "Ces chiffres décrivent la profession en général, pas ta situation. Sources : Emploi Québec, Perspectives "
-    "d'emploi par profession 2024-2028 (Données Québec, licence CC BY 4.0), et Emploi et Développement social "
-    "Canada, Guichet Emplois, salaires 2026."
+    "Ces chiffres décrivent la profession en général, pas ta situation. Les salaires peuvent être horaires ou "
+    "annuels selon la profession. Sources : Emploi Québec, Perspectives d'emploi par profession 2024-2028 "
+    "(Données Québec, licence CC BY 4.0), et Emploi et Développement social Canada, Guichet Emplois, édition 2026, "
+    "périodes de référence de 2021 à 2025."
 )
 # Bannière « Ta prochaine étape » : Service de gestion de carrière de HEC Montréal.
 URL_GESTION_CARRIERE = "https://www.hec.ca/etudiants/soutien-ressources/gestion-carriere/index.html"

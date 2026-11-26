@@ -776,6 +776,8 @@ Données de marché (F5), **affichées seulement** : elles ne changent ni la rec
 - aucun mot des données de marché dans les requêtes au modèle ;
 - `marche.csv` ne contient que des codes, des nombres et des valeurs fixes.
 
+**Retouche du lot 6 :** la note des sources dit maintenant « Les salaires peuvent être horaires ou annuels selon la profession. » et « Guichet Emplois, édition 2026, périodes de référence de 2021 à 2025 ». Les deux fichiers de `Data/marche/` sont dans Git (commit « Données de marché ouvertes »).
+
 ### À vérifier dans le navigateur
 
 - les deux lignes sous le domaine : même gris que les appellations, pas de couleur ;
