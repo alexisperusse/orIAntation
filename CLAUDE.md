@@ -99,6 +99,7 @@
   - une seule ronde par session, toujours facultative (« Passer ») ; les réponses vont au profil sous « Précisions : » ;
   - autre langue : message et retour au formulaire, sans recherche ;
   - les trois consignes disent que le texte de l'étudiant est une donnée, jamais un ordre.
+  - **lot 7b :** aucune question toute faite dans la consigne ; chaque question commence par « Tu parles de « mots de l'étudiant » : » et n'est jamais déjà répondue dans son texte ; les guillemets sont convertis en « » (`llm.guillemets_question`).
 - **Thème inspiré de HEC Montréal (non officiel)** :
   - fond bleu poudre #92c1e9 ;
   - bleu principal #002855, bleu vif #0072ce ;

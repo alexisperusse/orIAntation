@@ -684,6 +684,40 @@ Six textes inventés, une fois chacun :
 - un texte en espagnol : le message et le bouton de retour ;
 - la boîte d'analyse pendant l'appel de clarification, puis la boîte habituelle.
 
+## Lot 7b, 25 novembre
+
+Correction de la formulation des questions de clarification, qui recopiaient les exemples de la consigne. Deux commits : le code (`b3c54cb`) et la mesure.
+
+### Ce qui a changé
+
+- **`prompts/clarification.md` :**
+  - **Tous les exemples de questions sont retirés.** La consigne ne contient plus aucun point d'interrogation, et plus de gabarit entre crochets.
+  - **Forme demandée :** « Tu parles de », les mots de l'étudiant entre « » (cinq au plus), un deux-points, puis la question.
+  - **Jamais de question dont la réponse est déjà dans son texte.**
+  - **Selon le statut :** pour un texte mince, la question approfondit ce qui est écrit ; pour un texte contradictoire, elle nomme les deux idées ; pour un texte incompréhensible, elle demande de reformuler un passage précis ; pour seulement des refus, elle demande ce qu'il aime.
+- **`llm.guillemets_question()` :** le modèle met des guillemets droits. Les mots cités sont remis entre « » avec des espaces insécables, comme pour le « Pourquoi : » (lot 4d).
+- Les questions de secours fixes de `llm.py` (`QUESTIONS_DE_SECOURS`), utilisées seulement si le modèle ne donne aucune question valable, ne reprennent pas les mots de l'étudiant. Elles n'ont pas été changées.
+
+**Premier essai de la consigne :** le modèle recopiait les crochets du gabarit (« Tu parles de [sport] »), et citait les 25 groupes de lettres du texte incompréhensible. La consigne a été corrigée avant la mesure ci-dessous. Ces 5 appels comptent dans le total.
+
+**Tests hors ligne :** 368 en tout, tous réussis. 10 sont nouveaux dans `scripts/tester_lot7.py` : aucun exemple de question, aucun gabarit entre crochets, une règle par statut, guillemets français.
+
+### Mesure (10 appels en tout : 5 pour le premier essai, 5 pour la consigne corrigée)
+
+Texte de l'étudiant, puis questions obtenues (guillemets tels que le modèle les donne, ensuite convertis en « ») :
+
+| Texte | Statut | Questions | Mot de l'étudiant repris |
+|---|---|---|---|
+| mince : « J'aime le sport, la musique et sortir avec mes amis le soir. » | mince | « Tu parles de "J'aime le sport" : qu'est-ce que tu aimes faire dans le sport ? » / « Tu parles de "sortir avec mes amis le soir" : qu'est-ce que tu aimes faire quand tu sors ? » | oui (sport ; sortir, amis, soir) |
+| contradictoire : travailler seul, sans parler aux gens / diriger une équipe de vente, rencontrer des clients | contradictoire | « Tu parles de "travailler seul, sans jamais parler aux gens" et "diriger une grande équipe de vente et de rencontrer des clients chaque jour" : laquelle de ces deux idées compte le plus pour toi ? » | oui, les deux idées, mais **trop long** (plus de 5 mots cités, environ 30 mots) |
+| incompréhensible : 25 groupes de lettres au hasard | incomprehensible | « Tu parles de "jkdf sdfkj" : peux-tu reformuler ? » | oui (un passage court) |
+| seulement des refus : pas de vente, pas les chiffres, pas le soir ni la fin de semaine | seulement_rejets | « Tu parles de "ne veux pas faire de vente" et "n'aime pas les chiffres" : qu'est-ce que tu aimes faire ou apprendre ? » | oui (ses refus) |
+| mince 2 : « Je joue au hockey et je travaille dans une épicerie la fin de semaine. » | mince | « Tu parles de "je joue au hockey" : qu'est-ce que tu aimes dans ce sport ? » / « Tu parles de "je travaille dans une épicerie" : qu'est-ce que tu y fais ? » | oui (hockey ; épicerie) |
+
+- **Les 7 questions reprennent un mot ou une idée de l'étudiant**, et aucune ne recopie un ancien exemple.
+- **Questions déjà répondues dans le texte :** aucune.
+- **Défaut restant :** la question du texte contradictoire cite deux longs passages (plus de 5 mots), et dépasse 25 mots.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
