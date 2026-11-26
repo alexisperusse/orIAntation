@@ -612,6 +612,31 @@ Correction de la cause des refus trouvée au lot 4e. Deux commits : le code (`b2
 - Au profil 6, le début de l'explication refusée n'a pas été gardé dans le rapport. Le script le garde désormais.
 - Verbes mis au singulier : 3 explications sur 55. Il en reste 0 au pluriel : le seul mot signalé, « établissements qui **vendent** », est juste, parce que son sujet est « établissements ».
 
+## Lot 5, 25 novembre
+
+Mentors (F9), rétroaction (F10) et lien vers le Service de gestion de carrière. Aucun appel au modèle. Un commit par partie.
+
+### Ce qui a changé
+
+- **A, Académos** (`11b43d7`). Sous le domaine de chaque carte : « Parler à quelqu'un qui fait ce métier : cherche « [titre] » sur Académos », avec un lien vers `URL_ACADEMOS` (constante en haut de `app.py`), dans un nouvel onglet (`target="_blank"`, `rel="noopener noreferrer"`). Le titre est échappé.
+- **B, rétroaction** (`683772a`).
+  - Deux petits boutons « Utile » et « Pas utile » en bas de chaque carte. Après un clic, « Merci pour ton avis » les remplace, pour cette carte seulement.
+  - Chaque vote ajoute une ligne à `evaluation/retroaction.csv` : `date_heure, code_profession, etiquette, vote` (le vote s'écrit `utile` ou `pas_utile`). Rien d'autre : aucun texte de l'étudiant, aucune piste, aucune explication, même pas le titre. Le fichier est dans `.gitignore`. L'en-tête est écrit à la création du fichier.
+  - **Un seul vote par carte** : la session retient le code de la profession votée avant d'écrire, et un verrou partagé évite deux écritures en même temps. « Recommencer à zéro » vide la mémoire de la session, donc l'étudiant suivant peut voter à nouveau, mais le fichier garde les lignes.
+  - **Résultats gardés dans la session** (`memo_resultats`) : un clic sur un bouton de vote refait la page sans refaire l'analyse. Avant, chaque clic aurait pu refaire un appel au modèle quand le choix final était en plan B, et changer les cartes sous la souris de l'étudiant.
+  - **Consentement :** « Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. Seuls tes votes « Utile » ou « Pas utile », anonymes, sont gardés pour évaluer le prototype. »
+  - Si le fichier ne peut pas être écrit (dossier fermé, disque plein), la démonstration continue et le vote n'est pas gardé. Rien ne l'indique à l'étudiant.
+- **C, bannière** (`722bfff`). La bannière « Ta prochaine étape » est un lien vers `URL_GESTION_CARRIERE` (constante en haut de `app.py`), dans un nouvel onglet, avec « Voir les services » en petit sous le texte. Le texte « s'ouvre dans un nouvel onglet » est lu par les lecteurs d'écran seulement.
+
+**Tests hors ligne :** 328 en tout, tous réussis. 26 sont dans le nouveau `scripts/tester_lot5.py`, qui écrit les votes dans un dossier temporaire (variable `ORIATATION_RETROACTION`) et ne touche jamais au vrai fichier.
+
+### À vérifier dans le navigateur
+
+- les liens Académos et de la bannière **s'ouvrent dans un nouvel onglet** (si Streamlit retirait `target="_blank"`, ils s'ouvriraient dans le même onglet et feraient perdre la session) ;
+- les boutons « Utile » et « Pas utile » : petits, sobres, côte à côte ; après un clic, « Merci pour ton avis » à leur place, sur cette carte seulement ;
+- le fichier `evaluation/retroaction.csv` se remplit, une ligne par vote ;
+- la bannière : texte blanc, « Voir les services » souligné, bordure de focus au clavier.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

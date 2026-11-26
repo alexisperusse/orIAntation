@@ -40,7 +40,7 @@ FICHIER_RETROACTION = Path(
     os.environ.get("ORIATATION_RETROACTION", Path(__file__).resolve().parent / "evaluation" / "retroaction.csv")
 )
 ENTETE_RETROACTION = ["date_heure", "code_profession", "etiquette", "vote"]
-VOTES = {"utile": "Utile", "pas_utile": "Pas utile"}  # valeur écrite dans le fichier : texte du bouton
+VOTES = {"utile": "Utile", "pas_utile": "Pas utile"}  # valeur écrite dans le fichier -> texte du bouton
 
 TITRES_ECRANS = {
     1: "Ton parcours",
