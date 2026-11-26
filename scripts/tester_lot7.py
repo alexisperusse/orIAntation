@@ -226,16 +226,17 @@ def tests_7b():
                  "Qu'est-ce que tu aimes faire ou apprendre ?"]
     verifier("les anciens exemples de questions ont disparu", not any(q in texte for q in anciennes))
     verifier("chaque question reprend un mot de l'étudiant et ne demande rien de déjà écrit",
-             "reprend un mot ou une idée que l'étudiant a écrits" in texte
-             and "Ne pose jamais une question dont la réponse est déjà dans son texte" in texte)
+             texte.count("« Tu parles de »") >= 1 and texte.count("Tu parles de") >= 3
+             and "Ne pose jamais une question dont la réponse est déjà dans son texte" in texte)  # lot 7c
     import re
 
     verifier("aucun gabarit entre crochets à recopier (« [mot de l'étudiant] »)",
              not re.search(r"\[[^\]]*\w[^\]]*\]", texte))  # « [] » du format JSON permis
-    verifier("les mots de l'étudiant entre « », cinq au plus", "entre guillemets français" in texte and "cinq mots au plus" in texte)
+    verifier("les mots de l'étudiant entre « », cinq au plus", "entre guillemets français" in texte and "cinq mots au plus" in texte
+             and "vraie phrase interrogative, avec un verbe" in texte)
     verifier("une règle par statut (mince, contradictoire, incompréhensible, seulement des refus)",
-             all(m in texte for m in ("approfondit ce qui est déjà écrit", "nomme les deux idées qui s'opposent",
-                                      "lui demande de le reformuler", "lui demande ce qu'il aime faire ou apprendre")))
+             all(m in texte for m in ("quel rôle ou quelle tâche l'attire", "nomme les deux idées qui s'opposent",
+                                      "lui demande de le reformuler", "lui plairait au travail ou dans ses études")))
 
 
 def tests_guillemets():
@@ -254,11 +255,38 @@ def tests_guillemets():
              == f"Tu parles de «{nb}vente{nb}» : et toi ?")
 
 
+def tests_7c():
+    print("\nLot 7c. Questions tournées vers le travail et les études")
+    texte = (RACINE / "prompts" / "clarification.md").read_text(encoding="utf-8")
+    verifier("profil mince : 1re question sur un rôle ou une tâche, avec 3 ou 4 rôles concrets",
+             "trois ou quatre rôles concrets du monde du travail" in texte
+             and all(r in texte for r in ("organiser", "analyser", "conseiller", "vendre", "gérer", "créer")))
+    verifier("profil mince : 2e question sur les études (spécialisation nommée, sinon cours préféré)",
+             "nomme cette spécialisation" in texte and "quel cours il a préféré jusqu'ici, et pourquoi" in texte)
+    verifier("jamais de question sur ce qu'il fait dans ses loisirs ou ses sorties",
+             "une question ne demande jamais ce que l'étudiant fait dans ses loisirs ou ses sorties" in texte)
+    verifier("moins de 30 mots par question", "moins de 30 mots" in texte and "25 mots au plus" not in texte)
+    verifier("toujours aucune question complète en exemple (aucun point d'interrogation)", "?" not in texte)
+    envoye = llm.messages_clarification({"interets": "J'aime le sport.", "specialisation": "Marketing",
+                                         "annee": "2e année"})[1]["content"]
+    verifier("la spécialisation et l'année sont envoyées comme contexte",
+             "- Spécialisation envisagée : Marketing" in envoye and "- Année d'études : 2e année" in envoye)
+    sans = llm.messages_clarification({"interets": "J'aime le sport."})[1]["content"]
+    verifier("sans spécialisation ni année dans le profil : « (non précisée) »",
+             "- Spécialisation envisagée : (non précisée)" in sans and "- Année d'études : (non précisée)" in sans)
+    verifier("la spécialisation change la clé du cache",
+             llm.texte_envoye_clarification({"interets": "a", "specialisation": "Marketing"})
+             != llm.texte_envoye_clarification({"interets": "a", "specialisation": "Finance"}))
+    verifier("le texte de l'étudiant reste séparé du contexte (compte de mots inchangé)",
+             llm.mots_de_l_etudiant({"interets": "J'aime le sport.", "specialisation": "Marketing", "annee": "2e année"}) == 3)
+
+
 if __name__ == "__main__":
     tests_a()
     tests_b()
     tests_c()
     tests_7b()
     tests_guillemets()
+    tests_7c()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)

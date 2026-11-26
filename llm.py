@@ -487,6 +487,12 @@ def messages_clarification(profil: dict) -> list[dict]:
         f"- Autre compétence : {t['autre_competence'] or '(rien)'}",
         f"- Ce que l'étudiant ne veut pas : {t['a_eviter'] or '(rien)'}",
         "",
+        # Lot 7c : contexte des études (écran 1), pour orienter les questions vers le travail et les études.
+        # Lu dans le profil s'il y est (clés « specialisation » et « annee ») ; sinon « non précisée ».
+        "Contexte (choisi par l'étudiant à l'écran 1) :",
+        f"- Spécialisation envisagée : {(profil.get('specialisation') or '').strip() or '(non précisée)'}",
+        f"- Année d'études : {(profil.get('annee') or '').strip() or '(non précisée)'}",
+        "",
         f"Nombre de mots écrits : {mots}"
         + (" : le profil est MINCE (moins de 25 mots). Pose des questions pour en savoir plus."
            if mots < MIN_MOTS_CLARIFICATION else " : la longueur suffit."),

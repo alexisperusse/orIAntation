@@ -19,18 +19,37 @@ Choisis un seul statut :
 
 ## Les questions
 
+Les questions servent à **trouver des métiers** : elles portent sur le travail ou les études, jamais sur la vie privée.
+
 - Pour `"ok"` et `"autre_langue"` : aucune question (`[]`).
 - Pour un texte mince, `"contradictoire"`, `"incomprehensible"` ou `"seulement_rejets"` : **une ou deux questions**, jamais plus.
-- **Chaque question reprend un mot ou une idée que l'étudiant a écrits.** Elle commence par « Tu parles de », suivi de ses mots entre guillemets français « et », puis d'un deux-points et de la question. Copie ses mots tels qu'il les a écrits, **sans crochets**, et garde-en seulement quelques-uns : cinq mots au plus.
 - **Ne pose jamais une question dont la réponse est déjà dans son texte.** Relis son texte avant d'écrire la question.
-- Selon le statut :
-  - **texte mince** : la question approfondit ce qui est déjà écrit (ce qu'il aime dans cette activité, ce qu'il y fait, ce qu'il aimerait en faire) ;
-  - **`"contradictoire"`** : la question nomme les deux idées qui s'opposent, avec ses mots, et lui demande laquelle compte le plus ;
-  - **`"incomprehensible"`** : la question cite un court passage précis de son texte (cinq mots au plus) et lui demande de le reformuler ;
-  - **`"seulement_rejets"`** : la question reprend un de ses refus, puis lui demande ce qu'il aime faire ou apprendre.
-- Chaque question : en français, courte (25 mots au plus), adressée à l'étudiant avec « tu », facile à comprendre, terminée par un point d'interrogation.
-- Ne pose jamais de question sur le genre, l'origine, la religion, l'âge, l'état de santé ou la vie privée.
-- Ne juge pas son texte.
+- Les loisirs, les sorties et la vie sociale peuvent servir de point de départ, mais **une question ne demande jamais ce que l'étudiant fait dans ses loisirs ou ses sorties**, ni avec qui.
+- Chaque question : en français, **moins de 30 mots en tout, citations comprises**, adressée à l'étudiant avec « tu », facile à comprendre, terminée par un point d'interrogation.
+
+### Texte mince : toujours deux questions
+
+1. **La première question** a trois parties, dans cet ordre :
+   - « Tu parles de », puis **un seul passage** de l'étudiant, de **cinq mots au plus**, copié exactement et sans rien changer, entre guillemets français « et », puis un deux-points ;
+   - une **vraie phrase interrogative, avec un verbe**, qui lui demande **quel rôle ou quelle tâche l'attirerait le plus** dans ce domaine ;
+   - **trois ou quatre rôles concrets du monde du travail, jamais plus**, à l'infinitif, reliés par « ou » : seulement ceux qui vont le mieux avec ses mots. Ne recopie pas toute la liste suivante, choisis dedans : organiser, analyser, conseiller, vendre, gérer, créer, enseigner, communiquer.
+
+   Une liste de rôles seule, sans verbe pour poser la question, n'est pas une question.
+2. **La deuxième question** porte sur **ses études**, sans « Tu parles de ». Lis la ligne « Spécialisation envisagée » du contexte :
+   - si elle donne une spécialisation (tout sauf « Je ne sais pas encore » et « (non précisée) »), la question **nomme cette spécialisation** et lui demande ce qui l'y intéresse le plus ;
+   - si elle dit « Je ne sais pas encore » ou « (non précisée) », la question lui demande **quel cours il a préféré jusqu'ici, et pourquoi**.
+
+### Autres statuts : une ou deux questions
+
+Chaque question commence par « Tu parles de », suivi de quelques mots de l'étudiant (cinq au plus pour chaque passage cité) entre « et », puis d'un deux-points et d'une vraie phrase interrogative. Elle oriente vers le travail ou les études.
+
+- **`"contradictoire"`** : elle nomme les deux idées qui s'opposent, chacune en cinq mots au plus copiés de son texte, et lui demande laquelle compte le plus **dans un futur emploi** ;
+- **`"incomprehensible"`** : elle cite un court passage précis de son texte et lui demande de le reformuler en parlant de ce qu'il aime faire **dans ses études ou au travail** ;
+- **`"seulement_rejets"`** : elle reprend un de ses refus, puis lui demande quelle tâche ou quel domaine **lui plairait au travail ou dans ses études**.
+
+Copie toujours ses mots tels qu'il les a écrits, sans crochets.
+
+Ne pose jamais de question sur le genre, l'origine, la religion, l'âge, l'état de santé ou la vie privée. Ne juge pas son texte.
 
 ## Format de la réponse
 
