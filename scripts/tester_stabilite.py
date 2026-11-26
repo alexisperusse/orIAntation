@@ -157,12 +157,14 @@ def tests_cache():
     original = llm.demander
 
     consignes_choix = (RACINE / "prompts/choix_final.md").read_text(encoding="utf-8")
+    consignes_clarification = (RACINE / "prompts/clarification.md").read_text(encoding="utf-8")
 
     def faux_demander(reponse):
         def demander(messages, *_a, **_k):
             # Depuis le lot 3, chaque page fait aussi un appel pour le choix final :
             # on compte ici seulement les appels du découpage.
-            if messages[0]["content"] != consignes_choix:
+            # Lot 7 : l'appel de clarification n'est pas compté non plus.
+            if messages[0]["content"] not in (consignes_choix, consignes_clarification):
                 appels.append(1)
             return {"texte": reponse, "fournisseur": "DeepInfra", "fin": "stop", "jetons_total": 0, "secondes": 0.0}
         return demander

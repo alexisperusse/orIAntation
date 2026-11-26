@@ -131,6 +131,7 @@ def tests_page():
 
     print("\nB. Page de résultats (faux modèle, sans réseau)")
     consignes_choix = (RACINE / "prompts/choix_final.md").read_text(encoding="utf-8")
+    consignes_clarification = (RACINE / "prompts/clarification.md").read_text(encoding="utf-8")
     decoupage = json.dumps({"pistes": [
         {"texte": "organiser des événements", "citation": "J'aime organiser des événements", "source": "intérêts"},
         {"texte": "bénévolat dans un festival", "citation": "Bénévole au festival de musique", "source": "expériences"},
@@ -139,6 +140,10 @@ def tests_page():
 
     def faux(choix_valide=True, decoupage_en_panne=False):
         def demander(messages, *_a, **_k):
+            if messages[0]["content"] == consignes_clarification:
+                # Lot 7 : réponse inutilisable -> aucune question, parcours d'avant (profil de 9 mots, sinon
+                # « mince »). Pas compté.
+                return {"texte": "{}", "fournisseur": "Faux", "fin": "stop", "jetons_total": 0, "secondes": 0}
             if messages[0]["content"] == consignes_choix:
                 appels["choix"] += 1
                 if not choix_valide:

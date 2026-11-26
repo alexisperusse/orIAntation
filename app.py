@@ -242,6 +242,7 @@ def afficher_consentement():
             "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
             "tu ne veux pas, tes préférences de travail, ta spécialisation et ton année sont envoyés à un modèle de langage "
             "(Mistral Small 3.2, par OpenRouter). "
+            "Si l'outil te pose des questions de précision, tes réponses sont envoyées aussi. "
             "On demande un fournisseur qui ne collecte pas ces données. "
             "N'écris pas ton nom ni d'informations personnelles.\n"
             "- Les professions proposées sont des pistes à explorer, pas des verdicts."
@@ -396,6 +397,9 @@ def construire_profil():
         "experiences": (etat.get("rep_experiences") or "").strip(),
         "competences": competences,
         "a_eviter": (etat.get("rep_a_eviter") or "").strip(),
+        # Lot 7 : « autre compétence » à part, pour l'analyse de clarification (llm.textes_clarification).
+        # N'est pas lu par le découpage (llm.message_profil), qui la reçoit déjà dans « competences ».
+        "autre_competence": autre,
     }
 
 
@@ -407,12 +411,13 @@ def decouper(profil):
     Si l'étudiant n'a rien écrit dans ses intérêts ni ses expériences, le modèle
     n'est pas appelé : seules les compétences cochées serviront.
     """
-    cle = (profil["interets"], profil["experiences"], tuple(profil["competences"]), profil["a_eviter"])
+    cle = (profil["interets"], profil["experiences"], tuple(profil["competences"]), profil["a_eviter"],
+           profil.get("precisions") or "")
     memoire = st.session_state.get("memo_decoupage")
     if memoire and memoire[0] == cle:
         return memoire[1]
 
-    if not profil["interets"] and not profil["experiences"]:
+    if not profil["interets"] and not profil["experiences"] and not profil.get("precisions"):
         resultat = {"pistes": [], "rejetees": [], "a_eviter": [], "methode": "aucune", "message": None}
     else:
         resultat = decoupage_en_cache(profil)
@@ -708,6 +713,81 @@ def analyser_profil_avec_avancement(profil, morceaux_fusion):
     return decoupage, analyse, resultats, message
 
 
+# ---------- Lot 7 : questions de clarification (une seule ronde, toujours facultative) ----------
+TITRE_CLARIFICATION = "Quelques précisions"
+INTRO_CLARIFICATION = "Pour mieux te proposer des pistes, réponds à ces questions si tu veux. Tu peux aussi passer."
+
+
+def _sans_markdown(texte):
+    """Une question du modèle sert d'étiquette de champ (lue comme du Markdown par Streamlit) :
+    on neutralise les caractères de mise en forme."""
+    return "".join("\\" + c if c in "\\`*_{}[]<>()#+-.!|~" else c for c in texte)
+
+
+def continuer_clarification():
+    etat = st.session_state["clarification"]
+    reponses = [(st.session_state.get(f"clar_reponse_{i}") or "").strip() for i in range(len(etat["questions"]))]
+    etat["precisions"] = "\n".join(r for r in reponses if r)  # une réponse par ligne (= une phrase au moins)
+    etat["fait"] = True
+
+
+def passer_clarification():
+    etat = st.session_state["clarification"]
+    etat["precisions"], etat["fait"] = "", True
+
+
+def afficher_questions(etat):
+    with st.container(key="carte_clarification"):
+        st.subheader(TITRE_CLARIFICATION, anchor=False)
+        st.write(INTRO_CLARIFICATION)
+        for i, question in enumerate(etat["questions"]):
+            st.text_area(_sans_markdown(question), key=f"clar_reponse_{i}", height=110, max_chars=LIMITE_CARACTERES)
+        with st.container(horizontal=True, horizontal_alignment="distribute", key="navigation_clarification"):
+            st.button("Passer", on_click=passer_clarification, key="bouton_passer")
+            st.button("Continuer", on_click=continuer_clarification, type="primary", key="bouton_continuer")
+
+
+def afficher_autre_langue():
+    with st.container(key="carte_autre_langue"):
+        html(interface.alerte(llm.MESSAGE_AUTRE_LANGUE))  # texte fixe
+        st.button("Retourner à « Tes intérêts »", on_click=aller_a, args=(2,), type="primary",
+                  key="bouton_autre_langue")
+
+
+def etape_clarification(profil):
+    """Avant la recherche. Renvoie True si le parcours normal continue (avec les précisions ajoutées au
+    profil, s'il y en a), False si l'écran montre les questions ou le message de langue.
+
+    - Statut « ok », ou appel raté : rien ne change (aucune question).
+    - « autre_langue » : message et retour au formulaire, sans recherche.
+    - Questions : une seule ronde par session (« clarification_posee ») ; « Continuer » ou « Passer ».
+    """
+    if llm.mots_de_l_etudiant(profil) == 0:
+        return True  # rien d'écrit (seulement des cases cochées) : parcours d'avant
+    cle = llm.texte_envoye_clarification(profil)
+    etat = st.session_state.get("clarification")
+    if not etat or etat["cle"] != cle:
+        zone = st.empty()  # pendant l'appel : la boîte d'analyse, 1re étape en cours
+        zone.markdown(interface.boite_analyse(ETAPES_ANALYSE, ["en_cours", "a_venir", "a_venir"]),
+                      unsafe_allow_html=True)
+        resultat = clarification_en_cache(profil)
+        zone.empty()
+        questions = [] if st.session_state.get("clarification_posee") else resultat["questions"]
+        etat = {"cle": cle, "statut": resultat["statut"], "questions": questions, "fait": not questions,
+                "precisions": ""}
+        st.session_state["clarification"] = etat
+    if etat["statut"] == "autre_langue":
+        afficher_autre_langue()
+        return False
+    if not etat["fait"]:
+        st.session_state["clarification_posee"] = True  # jamais de seconde série
+        afficher_questions(etat)
+        return False
+    if etat["precisions"]:
+        profil["precisions"] = etat["precisions"]
+    return True
+
+
 def afficher_resultats():
     html(interface.en_tete_compact())
     st.title("Tes pistes de carrière", anchor=False)
@@ -717,6 +797,8 @@ def afficher_resultats():
     # Profil vide, ou texte trop court pour donner une seule piste (par exemple « ok »).
     analyse = None
     if profil["interets"] or profil["experiences"] or morceaux_fusion:
+        if not etape_clarification(profil):
+            return  # questions ou message de langue : la recherche n'est pas lancée
         # Résultats gardés dans la session (lot 5) : un clic sur « Utile » ou « Pas utile » refait la page
         # sans refaire l'analyse, et les 5 cartes ne changent pas sous la souris de l'étudiant.
         cle = json.dumps([profil, st.session_state.get("rep_specialisation"), st.session_state.get("rep_annee"),
