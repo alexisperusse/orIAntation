@@ -455,6 +455,14 @@ def resultat_en_cache(texte_envoye, calcul):
     return resultat
 
 
+def clarification_en_cache(profil):
+    """Lot 7 : analyse du texte avant le découpage (llm.analyser_clarification), même cache en mémoire.
+    Un échec (plan_b) n'est pas gardé : on réessaie la fois suivante."""
+    return resultat_en_cache(
+        "clarification:" + llm.texte_envoye_clarification(profil), lambda: llm.analyser_clarification(profil)
+    )
+
+
 def decoupage_en_cache(profil):
     return resultat_en_cache(
         "decoupage:" + llm.texte_envoye(profil), lambda: llm.decouper_profil(profil)
