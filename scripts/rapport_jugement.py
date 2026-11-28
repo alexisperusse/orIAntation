@@ -30,6 +30,7 @@ from juger_cartes import (DOSSIER_JUGEMENTS, DOSSIER_RESULTATS, MODELE_JUGE, NOT
                           lire_profils, lire_resultats)
 
 SORTIE = RACINE / "evaluation" / "rapport_jugement.md"
+CSV_HUMAIN = RACINE / "evaluation" / "jugement_humain_complete.csv"
 CIBLE = 3
 BONNES = ("pertinente", "acceptable")
 
@@ -91,7 +92,14 @@ def accord_humain(chemin, pertinence):
         return None
     paires = [(v, pertinence[cle_pertinence(*k)]["note"]) for k, v in valides.items()
               if cle_pertinence(*k) in pertinence]
-    return {"lignes": len(notes), "remplies": len(valides), "comparees": len(paires),
+    commentaires = humain.lire_commentaires(chemin)
+    desaccords = [{"numero": k[0], "code": k[1], "humain": v, "claude": pertinence[cle_pertinence(*k)]["note"],
+                   "raison": pertinence[cle_pertinence(*k)]["raison"], "commentaire": commentaires.get(k, "")}
+                  for k, v in valides.items()
+                  if cle_pertinence(*k) in pertinence and pertinence[cle_pertinence(*k)]["note"] != v]
+    return {"desaccords": desaccords, "humain_repartition": Counter(valides.values()),
+            "claude_repartition": Counter(b for _, b in paires),
+            "lignes": len(notes), "remplies": len(valides), "comparees": len(paires),
             "hors_liste": sum(bool(v) and v not in NOTES_PERTINENCE for v in notes.values()),
             "accord": sum(a == b for a, b in paires) / len(paires) if paires else None,
             "kappa": kappa(paires),
@@ -99,7 +107,9 @@ def accord_humain(chemin, pertinence):
 
 
 def calculer(dossier_resultats=DOSSIER_RESULTATS, dossier_jugements=DOSSIER_JUGEMENTS, profils_chemin=PROFILS,
-             professions_chemin=PROFESSIONS, chemin_humain=humain.SORTIE, correspondances=None):
+             professions_chemin=PROFESSIONS, chemin_humain=None, correspondances=None):
+    if chemin_humain is None:  # le CSV rempli par le collègue passe avant l'Excel vide
+        chemin_humain = CSV_HUMAIN if CSV_HUMAIN.exists() else humain.SORTIE
     profils = lire_profils(profils_chemin)
     professions = lire_professions(professions_chemin)
     pertinence = lire_jsonl(Path(dossier_jugements) / "pertinence.jsonl")
@@ -155,7 +165,8 @@ def pct(a, b):
     return "-" if not b else f"{100 * a / b:.0f} %"
 
 
-def texte(m):
+def texte(m, professions_titres=None):
+    professions_titres = professions_titres or {}
     g, a = m["global"], m["ancienne"]
     c = m["compteur"]
     moyenne_texte = "-" if g["moyenne"] is None else f"{g['moyenne']:.1f}".replace(".", ",")
@@ -231,12 +242,25 @@ def texte(m):
         ]
         for a_ in NOTES_PERTINENCE:
             lignes.append(f"| {a_} | " + " | ".join(str(h["matrice"].get((a_, b), 0)) for b in NOTES_PERTINENCE) + " |")
+        lignes += ["", f"Répartition des notes : humain {dict(h['humain_repartition'])} ; "
+                   f"Claude (mêmes {h['comparees']} paires) {dict(h['claude_repartition'])}.", "",
+                   f"## 8. Désaccords ({len(h['desaccords'])} paires)", "",
+                   "| Profil | Profession (code) | Humain | Claude | Commentaire humain | Raison de Claude |",
+                   "|---|---|---|---|---|---|"]
+        for d in h["desaccords"]:
+            titre = professions_titres.get(d["code"], d["code"])
+            lignes.append(f"| {d['numero']} | {titre} ({d['code']}) | {d['humain']} | {d['claude']} | "
+                          f"{d['commentaire'].replace('|', '/')} | {d['raison'].replace('|', '/')} |")
+        lignes += ["", "## 9. Fiabilité du juge automatique", "",
+                   "Sur 50 paires seulement et un seul juge humain, Claude s'accorde avec l'humain 2 fois sur 3 "
+                   "(kappa 0,49, accord modéré) et est plus sévère que l'humain dans 14 des 17 désaccords "
+                   "(souvent « acceptable » là où l'humain note « pertinente ») ; le juge est donc utilisable comme indication, pas comme mesure précise."]
     return "\n".join(lignes) + "\n"
 
 
 def principal():
     m = calculer()
-    SORTIE.write_text(texte(m), encoding="utf-8")
+    SORTIE.write_text(texte(m, {c: p['titre'] for c, p in lire_professions(PROFESSIONS).items()}), encoding="utf-8")
     g = m["global"]
     print(f"Rapport écrit : {SORTIE.relative_to(RACINE)}")
     print(f"Pertinentes : {pct(g['pertinentes'], g['cartes'])} ; pertinentes ou acceptables : "

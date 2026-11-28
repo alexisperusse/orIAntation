@@ -1203,3 +1203,12 @@ Texte de consentement mis à jour (`app.TEXTE_CONSENTEMENT`), en tutoyant. Rien 
 - **Évaluation de l'utilisateur : 3 ou 4 pistes pertinentes sur 5.**
 - Ce qui manquait : **Spécialiste des ventes techniques de commerce de gros** (62100.00) et **Spécialiste des systèmes commerciaux** (21221.00). Ces deux professions sont déjà dans la liste. Le problème vient donc de la recherche, qui ne fait pas le lien entre la vente et la technologie (voir le point 1 ci-dessus), et non des données.
 - **Énoncé à reformuler** : celui du Superviseur des ventes de commerce de détail (62010.00) contient des codes du gouvernement entre parenthèses, par exemple « (64.100) Vendeurs/vendeuses et décorateurs-étalagistes… » et « (65.102) Garnisseurs/garnisseuses de tablettes… ». Ces codes ne sont pas parlants pour un étudiant (voir le point 4 ci-dessus).
+
+## Lot 8f, 27 novembre
+
+- Le collègue a rempli les 50 paires dans `evaluation/jugement_humain_complete.csv` (cp1252, jamais modifié). `preparer_jugement_humain.lire_lignes` lit l'Excel ou un CSV (UTF-8, sinon cp1252) ; `rapport_jugement.py` prend le CSV s'il existe, sinon l'Excel. Test : `scripts/tester_lot8f.py`.
+- Accord brut humain / Claude : 66 % (33 sur 50). Kappa de Cohen : 0,49 (accord modéré).
+- Répartition (pertinente / acceptable / non pertinente) : humain 19 / 19 / 12 ; Claude 10 / 25 / 15.
+- 17 désaccords, listés dans `evaluation/rapport_jugement.md` (sections 8 et 9). Claude est plus sévère que l'humain dans 14 cas (9 fois « acceptable » au lieu de « pertinente », 4 fois « non pertinente » au lieu de « acceptable », 1 fois « non pertinente » au lieu de « pertinente ») et plus indulgent dans 3 cas.
+- Limite : un seul humain, 50 paires. Le juge automatique est une indication, pas une mesure précise ; le 82 % « pertinentes ou acceptables » du lot 8e n'a pas été recalculé avec les notes humaines.
+- Aucun changement à `recherche.py`, à la grille ni aux jugements automatiques.

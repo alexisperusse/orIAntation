@@ -16,6 +16,8 @@ Utilisation, dans le dossier du projet :
 """
 
 import argparse
+import csv
+import io
 import random
 import sys
 from pathlib import Path
@@ -79,15 +81,38 @@ def preparer(dossier_jugements=DOSSIER_JUGEMENTS, sortie=SORTIE, profils_chemin=
     return dernier - 1
 
 
+def lire_lignes(chemin):
+    """Lignes du fichier humain : Excel (onglet « Jugement ») ou CSV (cp1252 de Windows, sinon UTF-8). Lecture seule."""
+    chemin = Path(chemin)
+    if chemin.suffix.lower() != ".csv":
+        return xlsx_simple.lire(chemin, ONGLET)
+    brut = chemin.read_bytes()
+    try:
+        texte = brut.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        texte = brut.decode("cp1252")
+    return list(csv.reader(io.StringIO(texte, newline="")))
+
+
 def lire_notes(chemin=SORTIE):
     """{(numéro, code): note} du fichier humain ; note "" si la case est vide, telle quelle sinon."""
     notes = {}
-    for ligne in xlsx_simple.lire(chemin, ONGLET)[1:]:
+    for ligne in lire_lignes(chemin)[1:]:
         ligne = ligne + [""] * (len(COLONNES) - len(ligne))
         numero, code = ligne[COL_PROFIL - 1].strip(), ligne[COL_CODE - 1].strip()
         if numero and code:
             notes[(numero, code)] = " ".join(ligne[COL_NOTE - 1].lower().split())
     return notes
+
+
+def lire_commentaires(chemin=SORTIE):
+    """{(numéro, code): commentaire} du fichier humain (lecture seule)."""
+    sortie = {}
+    for ligne in lire_lignes(chemin)[1:]:
+        ligne = ligne + [""] * (len(COLONNES) - len(ligne))
+        if ligne[COL_PROFIL - 1].strip() and ligne[COL_CODE - 1].strip():
+            sortie[(ligne[COL_PROFIL - 1].strip(), ligne[COL_CODE - 1].strip())] = " ".join(ligne[COL_COMMENTAIRE - 1].split())
+    return sortie
 
 
 def principal():
