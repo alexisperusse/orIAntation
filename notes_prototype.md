@@ -1149,6 +1149,19 @@ Texte de consentement mis à jour (`app.TEXTE_CONSENTEMENT`), en tutoyant. Rien 
 - **Non confirmé et donc non écrit :** que le fournisseur ne conserve vraiment rien (le code envoie seulement la demande) ; que le PDF est fabriqué « sur l'appareil » (il est fabriqué par le serveur de l'application, et Streamlit garde les octets en mémoire du serveur le temps du téléchargement). Le texte dit « en mémoire ».
 - Tests : 7 vérifications ajoutées à `scripts/tester_lot10.py` (clavardage, PDF, etc.) ; textes attendus mis à jour dans `tester_lot4c.py` et `tester_lot5.py`.
 
+## Lot 10c, 27 novembre
+
+Le clavardage reste visible pendant la lecture des résultats. **Non modifiés :** `recherche.py`, la grille d'évaluation, `chat.py` et `prompts/clavardage.md` (10 questions au plus, refus hors sujet, message fixe pour les ruses, aucune écriture, cinq pistes inchangées). Le modèle reçoit toujours seulement le résumé du profil et les cinq cartes.
+
+- **Approche retenue : la bulle flottante (option 1).** Un bouton Streamlit ordinaire (`bouton_bulle`, dans `st.container(key="bulle_clavardage")`) ouvre et ferme le panneau (`carte_clavardage`). Du CSS les fixe en bas à droite (`position: fixed`), sans bibliothèque nouvelle. Pourquoi : c'est un vrai bouton (Entrée et Espace marchent sans code), l'état ouvert ou fermé est dans la session (`clav_ouvert`), et rien ne dépend d'un composant extérieur.
+- **Rien n'est caché :** quand le panneau est ouvert (écran de 1 100 px et plus), les résultats se décalent vers la gauche (`stMainBlockContainer:has(.st-key-carte_clavardage)`, marge droite de 27rem ; panneau de 24rem). La page garde 6rem de marge en bas pour que la bulle ne couvre pas la fin. **Sous 1 100 px**, la bulle et le panneau retombent dans la page, sous le bouton PDF, comme au lot 10. Exige un navigateur qui connaît `:has` (Chrome 105, Safari 15.4, Firefox 121 et plus).
+- **Fermé au départ.** Texte de la bulle : « Poser une question » (icône SVG blanche, dessinée dans le CSS), puis « Fermer le clavardage ». Le titre du panneau reste « Poser une question sur tes pistes ».
+- **Focus :** à l'ouverture et après chaque réponse, un petit script fixe (`interface.script_focus_clavardage`, `st.html(..., unsafe_allow_javascript=True)`, dans un conteneur caché) met le curseur dans le champ et déroule le fil jusqu'en bas ; à la fermeture, il remet le curseur sur la bulle. Aucun script après un vote ou le bouton PDF.
+- **Ce qui survit :** l'historique (`clavardage`) et le compteur (`clav_appels`) restent en session quand on ferme et rouvre la bulle, après un vote, après le bouton PDF et après « Modifier mes réponses » (mêmes réponses). **« Recommencer à zéro » vide encore tout**, historique compris : c'est la règle du lot 4 (le visiteur suivant ne voit rien de la personne d'avant). Non changé, à décider par l'utilisateur.
+- **Tests :** `scripts/tester_lot10c.py` (33 tests) fait tourner la vraie page dans `streamlit.testing.v1.AppTest`, sans navigateur, avec des résultats en mémoire, un modèle simulé et le fichier des votes bloqué : bulle fermée, ouverture, question, Utile, relance du bouton PDF, fermeture et réouverture, limite, « Recommencer », aucun fichier écrit ; il vérifie aussi que `chat.py`, la consigne, `recherche.py` et la grille sont identiques au commit `28d5179`.
+- **Non vérifié par Claude :** le rendu dans le navigateur (règle 6 : aucune capture ni navigateur piloté). À vérifier par l'utilisateur : voir la liste dans le rapport du lot 10c ci-dessous.
+- **Vérifications à faire dans le navigateur :** (1) bulle fermée en bas à droite, aucune carte couverte ; (2) bulle ouverte : panneau au-dessus de la bulle, cartes décalées à gauche, curseur dans le champ ; (3) après une question : réponse visible en bas du fil, curseur dans le champ ; (4) après Utile : panneau ouvert, historique là, la page ne saute pas ; (5) après le bouton PDF : idem ; (6) fenêtre étroite (moins de 1 100 px) : bouton et panneau sous le bouton PDF ; (7) au clavier : Tab jusqu'à la bulle, Entrée ou Espace ouvre et ferme.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
@@ -1166,6 +1179,7 @@ Texte de consentement mis à jour (`app.TEXTE_CONSENTEMENT`), en tutoyant. Rien 
   - le repérage des manipulations et des décisions se fait par mots clés : une ruse reformulée passe au modèle (qui a tenu son rôle dans l'essai), et une question ordinaire peut, rarement, recevoir une réponse fixe ;
   - la vérification des chiffres compare des nombres, pas leur sens : un chiffre d'une carte attribué à une autre carte passe ;
   - la limite de 10 questions repart à zéro avec « Recommencer à zéro » (nouvelle session) ;
+  - lot 10c : la bulle flottante demande un navigateur récent (`:has`) ; sur un vieux navigateur, le panneau ouvert peut couvrir le bord droit des cartes ; le placement du curseur se fait par un petit script qui dépend des noms internes de Streamlit (`st-key-…`) ;
   - en plan B du découpage, les « idées retenues » sont les phrases de l'étudiant (coupées à 15 mots) ;
   - le modèle ne rappelle pas toujours que les chiffres décrivent la profession en général ;
   - seulement 6 appels réels mesurés : à vérifier sur plus de questions, jamais sur les 30 profils d'évaluation.

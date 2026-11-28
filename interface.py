@@ -420,6 +420,33 @@ header[data-testid="stHeader"] { background: transparent; }
 .stApp .oria-clav-reste { color: #4b5563; font-size: 0.85rem; margin: 0.3rem 0 0 !important; }
 .stApp .st-key-carte_clavardage [data-testid="stForm"] { border: 0; padding: 0; }
 
+/* ---------- Bulle et panneau du clavardage (lot 10c) ----------
+   Écran étroit (moins de 1100 px) : bulle et panneau restent sous le bouton PDF, dans la page.
+   Écran d'ordinateur : bulle fixée en bas à droite ; panneau ouvert au-dessus d'elle. Quand le
+   panneau est ouvert, les résultats se décalent vers la gauche (:has) : il ne cache aucune carte. */
+.stApp .st-key-clav_script { display: none; }
+.stApp .st-key-bulle_clavardage button { box-shadow: 0 6px 18px rgba(0, 40, 85, 0.28); }
+.stApp .st-key-bulle_clavardage button p::before {
+    content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.5em;
+    vertical-align: -0.2em; background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v12H9l-5 4z'/%3E%3C/svg%3E");
+}
+@media (min-width: 1100px) {
+    .stApp .st-key-bulle_clavardage {
+        position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1000; width: auto;
+    }
+    .stApp .st-key-carte_clavardage {
+        position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 1000;
+        width: 24rem; max-height: calc(100vh - 10rem); overflow-y: auto;
+        padding: 1.5rem 1.5rem 1.25rem; margin: 0;
+        box-shadow: 0 2px 4px rgba(0, 40, 85, 0.10), 0 16px 40px rgba(0, 40, 85, 0.25);
+    }
+    [data-testid="stMainBlockContainer"]:has(.st-key-bulle_clavardage) { padding-bottom: 6rem; }
+    [data-testid="stMainBlockContainer"]:has(.st-key-carte_clavardage) {
+        margin-right: 27rem; margin-left: max(1rem, calc((100vw - 27rem - 880px) / 2));
+    }
+}
+
 /* ---------- Écrans étroits (téléphone) ---------- */
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding-left: 0.9rem; padding-right: 0.9rem; }
@@ -801,6 +828,21 @@ def fil_clavardage(echanges, en_attente=None):
     if not elements:
         return ""
     return f'<ul class="oria-clav-fil" aria-live="polite">{"".join(elements)}</ul>'
+
+
+def script_focus_clavardage(cible, numero):
+    """Lot 10c : petit script fixe (aucune donnée de l'étudiant). cible = "champ" : curseur dans le champ
+    de question et fil déroulé jusqu'en bas ; cible = "bulle" : curseur remis sur la bulle. Le numéro
+    rend chaque script différent du précédent, pour que le navigateur le relance."""
+    if cible == "champ":
+        corps = ("var p=document.querySelector('.st-key-carte_clavardage');"
+                 "var c=p&&p.querySelector('input[type=\"text\"]');"
+                 "if(!c){return false;}p.scrollTop=p.scrollHeight;c.focus();return true;")
+    else:
+        corps = ("var c=document.querySelector('.st-key-bulle_clavardage button');"
+                 "if(!c){return false;}c.focus();return true;")
+    return (f"<script>/* focus {int(numero)} */(function(){{var n=0;function f(){{{corps}}}"
+            "(function essai(){if(!f()&&++n<40){setTimeout(essai,50);}})();})();</script>")
 
 
 def questions_restantes(nombre):

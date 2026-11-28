@@ -847,19 +847,51 @@ def envoyer_question():
         st.session_state["clav_en_attente"] = question
 
 
+def basculer_clavardage():
+    """Clic (ou Entrée, Espace) sur la bulle : ouvre ou ferme le panneau (lot 10c).
+    Seul l'état d'ouverture change : l'historique et le compteur de questions restent dans la session."""
+    ouvert = not st.session_state.get("clav_ouvert", False)
+    st.session_state["clav_ouvert"] = ouvert
+    st.session_state["clav_focus"] = "champ" if ouvert else "bulle"
+
+
+def placer_focus(cible):
+    """Lot 10c : met le curseur dans le champ de question (à l'ouverture, après une réponse) ou le remet
+    sur la bulle (à la fermeture). Script fixe, sans aucune donnée de l'étudiant ; le numéro change à
+    chaque fois pour que le navigateur le relance."""
+    numero = st.session_state.get("clav_focus_n", 0) + 1
+    st.session_state["clav_focus_n"] = numero
+    with st.container(key="clav_script"):
+        st.html(interface.script_focus_clavardage(cible, numero), unsafe_allow_javascript=True)
+
+
 def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
-    """Lot 10 : zone de clavardage sous les résultats et le bouton PDF.
+    """Lot 10 et 10c : bulle « Poser une question sur tes pistes » qui ouvre et ferme un panneau.
+
+    Sur un écran d'ordinateur, la bulle et le panneau restent fixés en bas à droite (interface.style),
+    et les résultats se décalent vers la gauche quand le panneau est ouvert : rien n'est caché. Sur un
+    écran étroit, ils retombent sous le bouton PDF. Le panneau est fermé au départ.
 
     Le modèle reçoit seulement le résumé du profil et les 5 cartes affichées (chat.py). Le clavardage
     LIT les résultats sans jamais les modifier : rien n'est écrit dans memo_resultats, dans les caches,
-    dans les votes ni sur le disque. L'historique reste dans la session ; il repart à zéro si les
-    résultats changent, mais la limite de chat.MAX_ECHANGES vaut pour toute la session (clav_appels).
+    dans les votes ni sur le disque. L'historique reste dans la session (ouvert ou fermé) ; il repart à
+    zéro si les résultats changent, mais la limite de chat.MAX_ECHANGES vaut pour toute la session
+    (clav_appels).
     """
     etat = st.session_state.get("clavardage")
     if not etat or etat["cle"] != cle_resultats:
         etat = {"cle": cle_resultats, "echanges": []}
         st.session_state["clavardage"] = etat
     appels = st.session_state.get("clav_appels", 0)
+    ouvert = st.session_state.get("clav_ouvert", False)
+    focus = st.session_state.pop("clav_focus", None)
+    with st.container(key="bulle_clavardage"):
+        st.button("Fermer le clavardage" if ouvert else "Poser une question", key="bouton_bulle",
+                  on_click=basculer_clavardage, type="primary")
+    if not ouvert:
+        if focus == "bulle":
+            placer_focus("bulle")
+        return
     attente = st.session_state.pop("clav_en_attente", None)
     with st.container(key="carte_clavardage"):
         html(interface.entete_clavardage(chat.MESSAGE_ACCUEIL))
@@ -879,12 +911,16 @@ def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
             zone.markdown(interface.fil_clavardage(etat["echanges"]), unsafe_allow_html=True)
         if appels >= chat.MAX_ECHANGES:
             html(interface.alerte(chat.MESSAGE_LIMITE))  # texte fixe
+            if focus or attente:
+                placer_focus("bulle")
             return
         with st.form("form_clavardage", clear_on_submit=True, border=False):
             st.text_input("Ta question", key="clav_question", max_chars=chat.MAX_CARACTERES_QUESTION,
                           placeholder="Par exemple : que fait ce métier au quotidien ?")
             st.form_submit_button("Envoyer", type="primary", on_click=envoyer_question)
         html(interface.questions_restantes(chat.MAX_ECHANGES - appels))
+        if focus or attente:
+            placer_focus("champ")  # à l'ouverture et après chaque réponse : curseur dans le champ, fil en bas
 
 
 def afficher_resultats():
