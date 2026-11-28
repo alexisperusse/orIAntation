@@ -409,6 +409,17 @@ header[data-testid="stHeader"] { background: transparent; }
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
+/* ---------- Clavardage (lot 10) : même carte blanche, bulles à angles droits ---------- */
+.stApp .oria-clav-titre { color: #002855; font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 0 0 0.4rem !important; }
+.stApp .oria-clav-intro { color: #4b5563; font-size: 0.95rem; margin: 0 0 1rem !important; }
+.stApp .oria-clav-fil { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.stApp .oria-clav-fil li { margin: 0; padding: 0.7rem 0.95rem; max-width: 88%; line-height: 1.5; font-size: 0.98rem; }
+.stApp .oria-clav-etudiant { align-self: flex-end; background: #002855; color: #ffffff; }
+.stApp .oria-clav-assistant { align-self: flex-start; background: #e8f1fa; color: #002855; border-left: 4px solid #0072ce; }
+.stApp .oria-clav-qui { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.15rem; opacity: 0.85; }
+.stApp .oria-clav-reste { color: #4b5563; font-size: 0.85rem; margin: 0.3rem 0 0 !important; }
+.stApp .st-key-carte_clavardage [data-testid="stForm"] { border: 0; padding: 0; }
+
 /* ---------- Écrans étroits (téléphone) ---------- */
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding-left: 0.9rem; padding-right: 0.9rem; }
@@ -767,3 +778,32 @@ def merci_avis():
 
 def pilule(etiquette_classe, texte):
     return f'<span class="oria-pilule oria-pilule-{etiquette_classe}">{texte}</span>'
+
+
+# ---------- Clavardage après les résultats (lot 10) ----------
+def entete_clavardage(intro):
+    """Titre et phrase d'accueil de la zone de clavardage (textes fixes)."""
+    return (f'<p class="oria-clav-titre" role="heading" aria-level="2">Poser une question sur tes pistes</p>'
+            f'<p class="oria-clav-intro">{_e(intro)}</p>')
+
+
+def fil_clavardage(echanges, en_attente=None):
+    """Les échanges de la session (questions et réponses toujours échappées). en_attente : une question
+    envoyée dont la réponse n'est pas encore arrivée (affichée avec « Réponse en préparation… »)."""
+    elements = []
+    for echange in echanges:
+        elements.append(f'<li class="oria-clav-etudiant"><span class="oria-clav-qui">Toi</span>{_e(echange["question"])}</li>')
+        elements.append(f'<li class="oria-clav-assistant"><span class="oria-clav-qui">orIAtation</span>{_e(echange["reponse"])}</li>')
+    if en_attente:
+        elements.append(f'<li class="oria-clav-etudiant"><span class="oria-clav-qui">Toi</span>{_e(en_attente)}</li>')
+        elements.append('<li class="oria-clav-assistant" role="status"><span class="oria-clav-qui">orIAtation</span>'
+                        "Réponse en préparation…</li>")
+    if not elements:
+        return ""
+    return f'<ul class="oria-clav-fil" aria-live="polite">{"".join(elements)}</ul>'
+
+
+def questions_restantes(nombre):
+    """« Il te reste n questions » sous le champ (texte fixe)."""
+    mot = "question" if nombre == 1 else "questions"
+    return f'<p class="oria-clav-reste">Il te reste {int(nombre)} {mot} pour cette séance.</p>'

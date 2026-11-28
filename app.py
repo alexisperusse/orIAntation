@@ -21,6 +21,7 @@ from pathlib import Path
 
 import streamlit as st
 
+import chat
 import export_pdf
 import interface
 import llm
@@ -831,6 +832,54 @@ def bouton_pdf(resultats, decoupage, profil):
                        mime="application/pdf", key="bouton_pdf")
 
 
+def envoyer_question():
+    """Clic sur « Envoyer » : la question attend sa réponse (préparée à l'exécution suivante, avec
+    « Réponse en préparation… » à l'écran). Rien n'est écrit ailleurs que dans la session."""
+    question = (st.session_state.get("clav_question") or "").strip()
+    if question:
+        st.session_state["clav_en_attente"] = question
+
+
+def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
+    """Lot 10 : zone de clavardage sous les résultats et le bouton PDF.
+
+    Le modèle reçoit seulement le résumé du profil et les 5 cartes affichées (chat.py). Le clavardage
+    LIT les résultats sans jamais les modifier : rien n'est écrit dans memo_resultats, dans les caches,
+    dans les votes ni sur le disque. L'historique reste dans la session ; il repart à zéro si les
+    résultats changent, mais la limite de chat.MAX_ECHANGES vaut pour toute la session (clav_appels).
+    """
+    etat = st.session_state.get("clavardage")
+    if not etat or etat["cle"] != cle_resultats:
+        etat = {"cle": cle_resultats, "echanges": []}
+        st.session_state["clavardage"] = etat
+    appels = st.session_state.get("clav_appels", 0)
+    attente = st.session_state.pop("clav_en_attente", None)
+    with st.container(key="carte_clavardage"):
+        html(interface.entete_clavardage(chat.MESSAGE_ACCUEIL))
+        zone = st.empty()
+        zone.markdown(interface.fil_clavardage(etat["echanges"], attente), unsafe_allow_html=True)
+        if attente:
+            resume = chat.resume_profil(st.session_state.get("rep_annee"), st.session_state.get("rep_specialisation"),
+                                        decoupage["pistes"], profil["competences"])
+            reponse = chat.repondre(attente, resume, chat.fiches_cartes(resultats, donnees_marche()),
+                                    etat["echanges"], appels_session=appels)
+            etat["echanges"].append({"question": " ".join(attente.split())[:chat.MAX_CARACTERES_QUESTION],
+                                     "reponse": reponse["texte"], "statut": reponse["statut"],
+                                     "appel": reponse["appel"]})
+            if reponse["appel"]:
+                appels += 1
+                st.session_state["clav_appels"] = appels
+            zone.markdown(interface.fil_clavardage(etat["echanges"]), unsafe_allow_html=True)
+        if appels >= chat.MAX_ECHANGES:
+            html(interface.alerte(chat.MESSAGE_LIMITE))  # texte fixe
+            return
+        with st.form("form_clavardage", clear_on_submit=True, border=False):
+            st.text_input("Ta question", key="clav_question", max_chars=chat.MAX_CARACTERES_QUESTION,
+                          placeholder="Par exemple : que fait ce métier au quotidien ?")
+            st.form_submit_button("Envoyer", type="primary", on_click=envoyer_question)
+        html(interface.questions_restantes(chat.MAX_ECHANGES - appels))
+
+
 def afficher_resultats():
     html(interface.en_tete_compact())
     st.title("Tes pistes de carrière", anchor=False)
@@ -878,6 +927,7 @@ def afficher_resultats():
         )
         html(f'<p class="oria-source">{NOTE_MARCHE}</p>')  # texte fixe
         bouton_pdf(resultats, decoupage, profil)
+        afficher_clavardage(cle, resultats, decoupage, profil)
 
     # Trois colonnes de même largeur, trois boutons de même taille (toute la colonne).
     colonne_gauche, colonne_centre, colonne_droite = st.columns(3)
