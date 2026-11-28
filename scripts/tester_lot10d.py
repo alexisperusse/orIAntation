@@ -53,8 +53,8 @@ def tests_parcours():
         verifier("la page des résultats s'affiche sans erreur", not at.exception, at.exception)
         memo = at.session_state["memo_resultats"]
         verifier("panneau ouvert à l'arrivée sur les résultats", panneau_ouvert(at))
-        verifier("titre « Approfondis tes pistes avec l'assistant IA »",
-                 "Approfondis tes pistes avec l'assistant IA" in page_texte(at))
+        verifier("titre du panneau affiché (« Pose tes questions à l'assistant IA » depuis le lot 10e)",
+                 interface.entete_clavardage() in page_texte(at))
         verifier("bouton « Fermer l'assistant » quand le panneau est ouvert",
                  boutons(at, "bouton_bulle", "Fermer l'assistant"))
         verifier("notice présente sous le champ et le bouton Envoyer", interface.notice_assistant() in page_texte(at))
@@ -126,8 +126,8 @@ def tests_style():
     verifier("champ : place réservée à droite pour le compteur « 0/500 »",
              re.search(r"st-key-carte_clavardage input\[type=\"text\"\] \{ padding-right: 4\.5rem", INTERFACE))
     verifier("texte d'exemple raccourci", 'placeholder="Ex. : que fait ce métier ?"' in APP)
-    verifier("notice en petit texte discret (gris, 0.78rem)",
-             ".oria-clav-notice { color: #4b5563; font-size: 0.78rem" in INTERFACE)
+    verifier("notice en petit texte discret (gris, 0.85rem depuis le lot 10e)",
+             ".oria-clav-notice { color: #4b5563; font-size: 0.85rem" in INTERFACE)  # lot 10e
     verifier("notice échappée et fixe", interface.notice_assistant() == f'<p class="oria-clav-notice">{NOTICE.replace(chr(39), "&#x27;")}</p>')
 
 

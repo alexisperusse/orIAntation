@@ -129,7 +129,7 @@ def tests_parcours():
         # Lot 10d : le panneau est ouvert à l'arrivée (avant : fermé au départ).
         verifier("panneau ouvert à l'arrivée, titre clair (lot 10d)",
                  len(bulle) == 1 and bulle[0].label == "Fermer l'assistant" and panneau_ouvert(at)
-                 and "Approfondis tes pistes avec l'assistant IA" in page_texte(at))
+                 and interface.entete_clavardage() in page_texte(at))  # titre du lot 10e
         verifier("arrivée : aucun script de focus (le curseur n'est pas volé)", not scripts_focus(at))
         verifier("la bulle est un vrai bouton Streamlit (Entrée et Espace au clavier)",
                  bulle and bulle[0].proto.type == "primary")
@@ -215,10 +215,10 @@ def tests_interface():
     verifier("bulle et panneau fixés en bas à droite seulement sur un écran large",
              re.search(r"@media \(min-width: 1100px\) \{\s*\.stApp \.st-key-bulle_clavardage \{\s*position: fixed", INTERFACE))
     verifier("panneau ouvert : les résultats se décalent à gauche (aucune carte cachée)",
-             ':has(.st-key-carte_clavardage) {\n        margin-right: 27rem' in INTERFACE and "width: 24rem" in INTERFACE)
+             ':has(.st-key-carte_clavardage) {\n        margin-right: 27.5rem' in INTERFACE and "width: 24.5rem" in INTERFACE)  # lot 10e
     verifier("icône de la bulle en SVG, aux couleurs de l'application", "data:image/svg+xml" in INTERFACE
              and "%23ffffff" in INTERFACE)
-    textes = "Discuter avec l'assistant IA Fermer l'assistant Approfondis tes pistes avec l'assistant IA"
+    textes = "Discuter avec l'assistant IA Fermer l'assistant Pose tes questions à l'assistant IA"
     verifier("aucun emoji dans les textes de la bulle", not any(ord(c) > 0x2BFF for c in textes))
 
 

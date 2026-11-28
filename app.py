@@ -847,6 +847,12 @@ def envoyer_question():
         st.session_state["clav_en_attente"] = question
 
 
+def envoyer_suggestion(question):
+    """Lot 10e : clic sur une question suggérée. Elle suit le même chemin qu'une question écrite
+    (clav_en_attente, puis chat.repondre) : elle compte donc dans les 10 questions."""
+    st.session_state["clav_en_attente"] = question
+
+
 def basculer_clavardage():
     """Clic (ou Entrée, Espace) sur la bulle : ouvre ou ferme le panneau (lot 10c).
     Seul l'état d'ouverture change : l'historique et le compteur de questions restent dans la session."""
@@ -895,9 +901,10 @@ def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
         return
     attente = st.session_state.pop("clav_en_attente", None)
     with st.container(key="carte_clavardage"):
-        html(interface.entete_clavardage(chat.MESSAGE_ACCUEIL))
+        html(interface.entete_clavardage())
         zone = st.empty()
-        zone.markdown(interface.fil_clavardage(etat["echanges"], attente), unsafe_allow_html=True)
+        # Lot 10e : la bulle de bienvenue est seulement affichée (jamais dans etat["echanges"]).
+        zone.markdown(interface.fil_clavardage(etat["echanges"], attente, bienvenue=True), unsafe_allow_html=True)
         if attente:
             resume = chat.resume_profil(st.session_state.get("rep_annee"), st.session_state.get("rep_specialisation"),
                                         decoupage["pistes"], profil["competences"])
@@ -909,13 +916,19 @@ def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
             if reponse["appel"]:
                 appels += 1
                 st.session_state["clav_appels"] = appels
-            zone.markdown(interface.fil_clavardage(etat["echanges"]), unsafe_allow_html=True)
+            zone.markdown(interface.fil_clavardage(etat["echanges"], bienvenue=True), unsafe_allow_html=True)
         if appels >= chat.MAX_ECHANGES:
             html(interface.alerte(chat.MESSAGE_LIMITE))  # texte fixe
             html(interface.notice_assistant())
             if focus or attente:
                 placer_focus("bulle")
             return
+        if not etat["echanges"]:  # lot 10e : questions suggérées, jusqu'à la 1re question
+            titre_1 = resultats[0][0]["titre"] if resultats else ""
+            with st.container(key="clav_suggestions"):
+                for i, (libelle, gabarit) in enumerate(interface.QUESTIONS_SUGGEREES, 1):
+                    st.button(libelle, key=f"clav_suggestion_{i}", on_click=envoyer_suggestion,
+                              args=(gabarit.format(titre=titre_1),))
         with st.form("form_clavardage", clear_on_submit=True, border=False):
             st.text_input("Ta question", key="clav_question", max_chars=chat.MAX_CARACTERES_QUESTION,
                           placeholder="Ex. : que fait ce métier ?")

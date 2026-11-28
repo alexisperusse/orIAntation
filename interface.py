@@ -410,18 +410,36 @@ header[data-testid="stHeader"] { background: transparent; }
 }
 
 /* ---------- Clavardage (lot 10) : même carte blanche, bulles à angles droits ---------- */
-.stApp .oria-clav-titre { color: #002855; font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 0 0 0.4rem !important; }
+.stApp .oria-clav-titre { color: #002855; font-weight: 600; font-size: 1.1rem; line-height: 1.3; margin: 0 0 0.9rem !important; }
 .stApp .oria-clav-intro { color: #4b5563; font-size: 0.95rem; margin: 0 0 1rem !important; }
-.stApp .oria-clav-fil { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
-.stApp .oria-clav-fil li { margin: 0; padding: 0.7rem 0.95rem; max-width: 88%; line-height: 1.5; font-size: 0.98rem; }
-.stApp .oria-clav-etudiant { align-self: flex-end; background: #002855; color: #ffffff; }
+/* Lot 10e : les deux bulles ont la même largeur maximale, les mêmes marges et la même bordure de
+   4 px (à droite pour l'étudiant, à gauche pour l'assistant). Les marges de liste de Streamlit
+   sont annulées pour que rien ne décale une bulle plus que l'autre. */
+.stApp .oria-clav-fil { list-style: none !important; margin: 0 0 0.9rem !important; padding: 0 !important;
+    display: flex; flex-direction: column; gap: 0.7rem; }
+.stApp .oria-clav-fil li { list-style: none; margin: 0 !important; padding: 0.7rem 0.9rem !important; max-width: 85%;
+    box-sizing: border-box; line-height: 1.5; font-size: 0.98rem; }
+.stApp .oria-clav-fil li::marker { content: none; }
+.stApp .oria-clav-etudiant { align-self: flex-end; background: #002855; color: #ffffff; border-right: 4px solid #0072ce; }
 .stApp .oria-clav-assistant { align-self: flex-start; background: #e8f1fa; color: #002855; border-left: 4px solid #0072ce; }
+.stApp .st-key-clav_suggestions { gap: 0.45rem; margin-bottom: 0.4rem; }
+.stApp .st-key-clav_suggestions button { width: 100%; justify-content: flex-start; text-align: left;
+    padding: 0.45rem 0.9rem; min-height: 0; }
+.stApp .st-key-clav_suggestions button p { font-size: 0.9rem; line-height: 1.35; }
 .stApp .oria-clav-qui { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.15rem; opacity: 0.85; }
 .stApp .oria-clav-reste { color: #4b5563; font-size: 0.85rem; margin: 0.3rem 0 0 !important; }
 .stApp .st-key-carte_clavardage [data-testid="stForm"] { border: 0; padding: 0; }
 /* Lot 10d : notice permanente ; place réservée au compteur « 0/500 » pour que le texte d'exemple
    ne passe jamais dessous. */
-.stApp .oria-clav-notice { color: #4b5563; font-size: 0.78rem; line-height: 1.4; margin: 0.45rem 0 0 !important; }
+.stApp .oria-clav-notice { color: #4b5563; font-size: 0.85rem; line-height: 1.45; margin: 0.75rem 0 0 !important;
+    padding-top: 0.75rem; border-top: 1px solid #e4e8ee; }  /* lot 10e : filet fin, taille de « Il te reste » */
+/* Lot 10e : cadre du panneau (tous les écrans) : coins droits, légère ombre, remplissage régulier de
+   22 px, et en haut la ligne signature : court bloc bleu foncé, puis segment bleu vif, 6 px. */
+.stApp .st-key-carte_clavardage {
+    padding: 1.375rem !important; border-radius: 0;
+    border-top: 6px solid #002855; border-image: linear-gradient(to right, #002855 0 4.5rem, #0072ce 4.5rem 100%) 1;
+    box-shadow: 0 2px 4px rgba(0, 40, 85, 0.10), 0 12px 32px rgba(0, 40, 85, 0.18);
+}
 .stApp .st-key-carte_clavardage input[type="text"] { padding-right: 4.5rem !important; text-overflow: ellipsis; }
 
 /* ---------- Bulle et panneau du clavardage (lot 10c) ----------
@@ -442,13 +460,13 @@ header[data-testid="stHeader"] { background: transparent; }
     }
     .stApp .st-key-carte_clavardage {
         position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 1000;
-        width: 24rem; max-height: calc(100vh - 10rem); overflow-y: auto;
-        padding: 1.5rem 1.5rem 1.25rem; margin: 0;
+        width: 24.5rem; box-sizing: border-box; max-height: calc(100vh - 10rem); overflow-y: auto; margin: 0;
         box-shadow: 0 2px 4px rgba(0, 40, 85, 0.10), 0 16px 40px rgba(0, 40, 85, 0.25);
     }
+    .stApp .oria-clav-titre { white-space: nowrap; }  /* lot 10e : 392 px de large, le titre tient sur une ligne */
     [data-testid="stMainBlockContainer"]:has(.st-key-bulle_clavardage) { padding-bottom: 6rem; }
     [data-testid="stMainBlockContainer"]:has(.st-key-carte_clavardage) {
-        margin-right: 27rem; margin-left: max(1rem, calc((100vw - 27rem - 880px) / 2));
+        margin-right: 27.5rem; margin-left: max(1rem, calc((100vw - 27.5rem - 880px) / 2));
     }
 }
 
@@ -813,16 +831,33 @@ def pilule(etiquette_classe, texte):
 
 
 # ---------- Clavardage après les résultats (lot 10) ----------
-def entete_clavardage(intro):
-    """Titre et phrase d'accueil de la zone de clavardage (textes fixes)."""
-    return (f'<p class="oria-clav-titre" role="heading" aria-level="2">Approfondis tes pistes avec l\'assistant IA</p>'
-            f'<p class="oria-clav-intro">{_e(intro)}</p>')
+TITRE_ASSISTANT = "Pose tes questions à l'assistant\u00a0IA"  # lot 10e : espace insécable, jamais « IA » seul
+MESSAGE_BIENVENUE = ("Salut ! Je suis l'assistant IA d'orIAtation. Demande-moi ce que fait un de ces métiers "
+                     "au quotidien, ou en quoi deux pistes se ressemblent.")
+QUESTIONS_SUGGEREES = (  # lot 10e : (texte du bouton, gabarit de la question envoyée ; {titre} = piste 1)
+    ("Que fait ce métier au quotidien ?", "Que fait ce métier au quotidien ? (piste 1 : {titre})"),
+    ("En quoi les pistes 1 et 2 se ressemblent ?", "En quoi les pistes 1 et 2 se ressemblent ?"),
+    ("Quelles pistes ont les meilleures perspectives d'emploi ?",
+     "Quelles pistes ont les meilleures perspectives d'emploi ?"),
+)
 
 
-def fil_clavardage(echanges, en_attente=None):
+def entete_clavardage(intro=None):
+    """Titre du panneau (texte fixe). Lot 10e : la phrase d'accueil n'est plus un paragraphe gris ; elle
+    devient la 1re bulle du fil (MESSAGE_BIENVENUE). intro reste accepté pour les anciens tests."""
+    corps = f'<p class="oria-clav-titre" role="heading" aria-level="2">{_e(TITRE_ASSISTANT)}</p>'
+    return corps + (f'<p class="oria-clav-intro">{_e(intro)}</p>' if intro else "")
+
+
+def fil_clavardage(echanges, en_attente=None, bienvenue=False):
     """Les échanges de la session (questions et réponses toujours échappées). en_attente : une question
-    envoyée dont la réponse n'est pas encore arrivée (affichée avec « Réponse en préparation… »)."""
+    envoyée dont la réponse n'est pas encore arrivée (affichée avec « Réponse en préparation… »).
+    bienvenue : lot 10e, 1re bulle de l'assistant, affichée seulement (jamais dans l'historique envoyé
+    au modèle, jamais comptée dans les 10 questions)."""
     elements = []
+    if bienvenue:
+        elements.append(f'<li class="oria-clav-assistant oria-clav-bienvenue"><span class="oria-clav-qui">Assistant IA</span>'
+                        f'{_e(MESSAGE_BIENVENUE)}</li>')
     for echange in echanges:
         elements.append(f'<li class="oria-clav-etudiant"><span class="oria-clav-qui">Toi</span>{_e(echange["question"])}</li>')
         elements.append(f'<li class="oria-clav-assistant"><span class="oria-clav-qui">Assistant IA</span>{_e(echange["reponse"])}</li>')

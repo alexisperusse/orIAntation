@@ -1176,6 +1176,20 @@ Panneau de l'assistant ouvert au départ, vocabulaire « assistant IA » et noti
 - **Essai réel (`scripts/essai_chat.py --plafond 6`, 6 appels) :** les 5 questions du lot 10 donnent des réponses semblables à avant (refus du devoir, ruse refusée sans promesse, métier absent renvoyé au Service, décision renvoyée au Service). Question « Est-ce que ce métier est safe face à l'IA ? » : « Je n'ai pas de donnée officielle là-dessus. De façon générale, les métiers qui demandent des compétences humaines comme la communication, la créativité et l'adaptation peuvent être moins touchés par l'automatisation. Cependant, l'impact de l'IA peut varier selon les tâches spécifiques. Pour en savoir plus, je t'invite à vérifier auprès du Service de gestion de carrière de HEC Montréal. » La phrase vient du modèle (le filet du code n'a pas servi). Défaut : la réponse ne nomme pas la piste dont elle parle.
 - **À vérifier dans le navigateur :** panneau ouvert à l'arrivée sans couvrir les cartes ; bouton fermé plus gros et lisible ; « 0/500 » ne chevauche plus le texte d'exemple ; notice lisible sous le bouton Envoyer ; fermer, voter, puis PDF : le panneau reste fermé.
 
+## Lot 10e, 27 novembre
+
+Finition visuelle du panneau de l'assistant IA, à partir de captures d'écran de l'utilisateur. **Non modifiés :** `recherche.py`, la grille, `chat.py` et `prompts/clavardage.md`. Aucune règle de conduite ne change (10 questions, ruses, chiffres, 5 phrases, aucune écriture, « Recommencer à zéro », panneau ouvert à l'arrivée et respecté quand il est fermé).
+
+- **Titre :** « Pose tes questions à l'assistant IA » (`interface.TITRE_ASSISTANT`), 1,1rem, avec une espace insécable avant « IA ». Sur un écran large, il ne passe jamais à la ligne (`nowrap`).
+- **Cadre (tous les écrans) :** remplissage de 22 px (1,375rem) sur les quatre côtés, coins droits, légère ombre, et en haut la ligne signature de 6 px : bloc #002855 de 4,5rem, puis segment #0072ce (`border-image`, qui ne défile pas avec le contenu). Seules les couleurs de la palette sont utilisées.
+- **Largeur :** 24,5rem, soit 392 px, bord compris (`box-sizing: border-box` ; avant, 384 px avec un contenu de 336 px). La marge droite des résultats passe de 27rem à 27,5rem. Le panneau occupe 25,75rem depuis le bord droit, donc il reste 28 px entre les cartes et le panneau, quelle que soit la largeur au-dessus de 1 100 px (calculé dans le test pour 1 100, 1 200 et 1 300 px). Sous 1 100 px : rien ne change.
+- **Bulles :** même largeur maximale (85 %), même remplissage, marges de liste de Streamlit annulées, bordure de 4 px de chaque côté (à droite pour l'étudiant, à gauche pour l'assistant).
+- **Bienvenue :** le paragraphe gris est remplacé par une 1re bulle « Assistant IA » (`interface.MESSAGE_BIENVENUE`), **affichée seulement** : elle n'est jamais dans `clavardage["echanges"]`, donc jamais envoyée au modèle ni comptée. `chat.MESSAGE_ACCUEIL` existe encore, mais il n'est plus affiché.
+- **Questions suggérées** (`interface.QUESTIONS_SUGGEREES`, conteneur `clav_suggestions`) : 3 boutons sous la bienvenue, tant que l'historique est vide et que la limite n'est pas atteinte. Le clic passe par `clav_en_attente`, comme une question écrite : il compte dans les 10 questions. La 1re suggestion envoie « Que fait ce métier au quotidien ? (piste 1 : titre) », pour que le modèle sache de quelle piste il s'agit. Les boutons disparaissent après la 1re question.
+- **Notice :** même taille que « Il te reste N questions » (0,85rem), séparée par un filet de 1 px #e4e8ee, sans marge en dessous.
+- **Tests :** `scripts/tester_lot10e.py` (44 tests, AppTest et modèle simulé : bienvenue non comptée et jamais envoyée, suggestions qui comptent et disparaissent, limite, historique, rien d'écrit, style). Valeurs mises à jour dans `tester_lot10c.py` et `tester_lot10d.py`. Aucun appel au modèle.
+- **Non vérifié par Claude (règle 6) :** le rendu réel. Le titre sur une ligne dépend de la largeur réelle de la police Outfit (environ 320 px estimés pour 348 px de place) ; la ligne signature par `border-image` est à confirmer dans Safari.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
