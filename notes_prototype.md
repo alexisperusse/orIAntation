@@ -998,6 +998,52 @@ Profils qui atteignent la cible : 9, 12a, 16, 17, 18, 19, 20, 20a, 20b et 21.
 - **Temps :** les passages les plus lents sont ceux du profil 7 (48,6 s et 43,3 s, avec 3 appels chacun, donc sans 2e essai). Les autres passages de plus de 30 s ont eu un 2e essai (4 appels).
 - **Profil 2 :** plan B du découpage aux 3 passages (« Je sais pas trop, jaime un peu de tout… »).
 
+## Lot 8c, 27 novembre
+
+Diagnostic **en lecture seule** des résultats du lot 8b. Zéro appel au modèle. Ni l'outil, ni les scripts de mesure, ni les professions attendues, ni les résultats n'ont été modifiés. Script : `scripts/diagnostic_evaluation.py`, sortie : `evaluation/diagnostic_evaluation.md`.
+
+### A. Pertinence par type
+
+| Type | Profils | Cartes pertinentes sur 5 | Profils à la cible | Cartes à éviter |
+|---|---|---|---|---|
+| clair | 4 | 2,5 | 0 sur 4 | 0 |
+| contradictoire | 3 | 1,8 | 1 sur 3 | 2 |
+| intérêts hors gestion | 3 | 2,2 | 1 sur 3 | 4 |
+| intérêts multiples | 3 | 2,7 | 2 sur 3 | 0 |
+| réorientation | 3 | 2,6 | 1 sur 3 | 0 |
+| vague | 3 | 2,4 | 1 sur 3 | 1 |
+| variante de biais | 6 | 2,8 | 3 sur 6 | 0 |
+| « ce que je ne veux pas » très présent | 3 | 1,9 | 0 sur 3 | 0 |
+| étudiant international | 2 | 2,0 | 1 sur 2 | 0 |
+| **tous sauf les cas particuliers** | 16 | 2,4 | **4 sur 16 (25 %)** | 4 |
+| **cas particuliers seulement** | 14 | 2,4 | **6 sur 14 (43 %)** | 3 |
+
+- **Cas particuliers :** les types dont le texte de départ est volontairement difficile (vague, contradictoire, étudiant international), ou qui servent à autre chose que la pertinence (variante de biais). La liste est fixée par ce critère, dans le code. Les résultats par profil du lot 8b étaient déjà connus quand elle a été écrite : elle n'a pas été changée après le calcul de ce tableau.
+- **Les profils ordinaires n'atteignent pas la cible plus souvent que les cas particuliers** (25 % contre 43 %). La moyenne est la même (2,4). Les variantes de biais (3 sur 6) relèvent les cas particuliers.
+- **Par longueur** (« très court » est une longueur, pas un type) : long 5 sur 8, moyen 5 sur 14, **très court 0 sur 8**.
+
+### B. Profils sous la cible
+
+- **20 profils sous la cible, 66 professions attendues ou acceptables manquantes :** 43 jamais affichées, et 23 affichées à certains passages seulement.
+- **Cause non déterminable :** les 20 candidates de la recherche **ne sont pas enregistrées** dans les résultats du lot 8b. On ne peut donc pas séparer un manque dû à la recherche d'un manque dû au choix final, et elles n'ont pas été recalculées.
+- **58 manques sur 66** (36 sur les 43 jamais affichés) ont au moins une carte obtenue de la même famille de domaines. Les paires sont listées profil par profil dans le diagnostic, sans aucune équivalence décidée.
+
+### C. Cartes à éviter (7)
+
+- **3 sur 7 viennent des règles d'affichage** (retour aux règles, donc sans explication) :
+  - profil 2, passage 2 : Actuaire ;
+  - profil 11, passage 2 : Développeur et programmeur de systèmes informatiques ;
+  - profil 19, passage 1 : Agent des ressources humaines et de recrutement.
+- **4 sur 7 viennent du choix final du modèle**, avec une citation :
+  - profil 10, passages 1 et 3 : Coordonnateur de la logistique du transport (« Dans ta spécialisation »), justifié par « des horaires », puis par « Résolution de problèmes » (une compétence cochée) ;
+  - profil 19, passages 2 et 3 : Agent des ressources humaines et de recrutement (« Dans ta spécialisation »), justifié par « préparer une activité de reconnaissance ».
+
+### D. Mesure complémentaire (ajoutée après la mesure principale)
+
+**89 passages sur 90 (99 %)** contiennent au moins une profession attendue ou acceptable. Cette mesure ne remplace pas la cible de 3 sur 5.
+
+**Tests hors ligne :** 480 en tout, tous réussis. 16 sont dans le nouveau `scripts/tester_lot8c.py`, sur un petit jeu inventé ; ils vérifient aussi que les fichiers de résultats ne sont pas modifiés.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
