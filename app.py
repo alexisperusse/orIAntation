@@ -21,6 +21,7 @@ from pathlib import Path
 
 import streamlit as st
 
+import export_pdf
 import interface
 import llm
 import recherche
@@ -813,6 +814,23 @@ def etape_clarification(profil):
     return True
 
 
+def bouton_pdf(resultats, decoupage, profil):
+    """Bouton « Télécharger mes résultats en PDF » (lot 9). Reprend seulement ce qui est affiché :
+    le PDF est produit en mémoire, sans appel au modèle et sans fichier écrit sur le disque."""
+    aujourdhui = datetime.date.today()
+    try:
+        pdf = export_pdf.produire_pdf(
+            resultats, st.session_state.get("rep_annee"), st.session_state.get("rep_specialisation"),
+            decoupage["pistes"], donnees_marche(), NOTE_MARCHE, URL_ACADEMOS, URL_GESTION_CARRIERE,
+            competences=profil["competences"], date=aujourdhui,
+        )
+    except Exception:  # l'export ne doit jamais faire tomber la page des résultats
+        st.caption("Le PDF n'a pas pu être préparé pour l'instant.")
+        return
+    st.download_button("Télécharger mes résultats en PDF", data=pdf, file_name=export_pdf.nom_fichier(aujourdhui),
+                       mime="application/pdf", key="bouton_pdf")
+
+
 def afficher_resultats():
     html(interface.en_tete_compact())
     st.title("Tes pistes de carrière", anchor=False)
@@ -859,6 +877,7 @@ def afficher_resultats():
             "Les domaines et les titres au singulier ont été ajoutés pour ce prototype.</p>"
         )
         html(f'<p class="oria-source">{NOTE_MARCHE}</p>')  # texte fixe
+        bouton_pdf(resultats, decoupage, profil)
 
     # Trois colonnes de même largeur, trois boutons de même taille (toute la colonne).
     colonne_gauche, colonne_centre, colonne_droite = st.columns(3)

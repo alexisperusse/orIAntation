@@ -1101,6 +1101,22 @@ Nouvelle mesure de **pertinence jugée**, adaptée au but de l'outil (exploratio
 - **Incident de vérification :** pendant le jugement, `tester_stabilite.py` a échoué une fois (« aucun fichier créé ni modifié »). Ce test regarde tous les fichiers du projet, et le juge écrivait dans `evaluation/jugements/` en même temps. Les commits C et D ont été faits malgré cet échec, car le script de vérification ne bloquait pas. Il a été corrigé, et tous les tests passent depuis, une fois le jugement terminé.
 - **Pour finir la mesure :** remplir la colonne « Note » de `evaluation/jugement_humain.xlsx` sans regarder les notes de Claude, puis relancer `python scripts/rapport_jugement.py`.
 
+## Lot 9, 27 novembre
+
+Export PDF d'une page des résultats. **Règle d'or respectée : le découpage, la recherche, le choix final et les consignes ne sont pas modifiés.** Aucun appel au modèle pour produire le PDF.
+
+- **Bibliothèque : reportlab 5.1.2** (ajoutée à `requirements.txt`). Installée avec l'accord de l'utilisateur (connexion externe à PyPI, rien du projet n'est envoyé).
+- **Nouveau module `export_pdf.py`** : `produire_pdf()` retourne les octets d'une page lettre (en mémoire, aucun fichier écrit) ; `nom_fichier()` donne `orIAtation_resultats_AAAA-MM-JJ.pdf`.
+- **Contenu :** en-tête (titre, date en français, « Projet de cours, non officiel »), profil résumé (année, spécialisation, 3 pistes déjà affichées au plus, raccourcies à 70 caractères ; sans piste, les compétences cochées), les 5 pistes dans l'ordre affiché (étiquette en pastille, titre, « Pourquoi » avec la citation, salaire médian et perspectives 2024 à 2028 s'ils existent, lien Académos cliquable), lien vers le service de carrière de HEC, avertissement, et la même note des sources qu'à l'écran.
+- **Polices :** Arvo Bold (libre, intégrée) pour les titres, Helvetica pour le texte. Outfit n'est pas utilisée : le fichier libre est une police variable et reportlab n'en lit que la graisse « Thin ».
+- **Une seule page :** si le contenu dépasse, seules les explications sont raccourcies (par paliers de 10 %, au dernier mot entier, avec « … », jamais sous 40 caractères). Les chiffres, les sources, l'avertissement et les liens ne sont jamais raccourcis.
+- **Caractères :** les caractères que Helvetica ne sait pas dessiner (emoji, symboles) sont retirés pour éviter les carrés ; les accents, « », œ et l'espace insécable sont gardés.
+- **`interface.py` :** `paires_marche()` est la source unique des données de marché ; `lignes_marche()` (écran) en est tiré, avec le même HTML qu'avant (tests du lot 6 inchangés et réussis).
+- **`app.py` :** `bouton_pdf()` ajoute le `st.download_button` « Télécharger mes résultats en PDF » sous la note des sources. Si l'export échoue, la page affiche un court message et continue.
+- **Tests :** `scripts/tester_lot9.py` : 42 tests hors ligne (une page, format lettre, titres, liens, sources, avertissement, accents, absence de données de marché, textes très longs, règle d'or). `python scripts/tester_lot9.py --exemple` recrée `evaluation/exemple_export.pdf`.
+- **Vérification visuelle :** la page de l'exemple a été convertie en image (`sips`, sans navigateur) : rien ne déborde, accents corrects, tout tient sur une page avec de la place en bas. Les explications de l'exemple n'ont pas eu besoin d'être raccourcies.
+- **Reste à faire par l'utilisateur :** essayer le bouton dans le navigateur avec un vrai profil.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

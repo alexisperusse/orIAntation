@@ -659,27 +659,33 @@ def _montant(texte, decimales):
     return f"{entier},{fraction}" if decimales else entier
 
 
-def lignes_marche(marche):
-    """Les lignes « Salaire médian » et « Perspectives d'emploi », seulement pour les données qui existent.
+def paires_marche(marche):
+    """Les données de marché sous forme de paires (libellé, valeur), seulement celles qui existent.
 
+    Utilisée par l'écran (lignes_marche) et par le PDF (export_pdf) : mêmes textes aux deux endroits.
     marche : la ligne de data_prototype/marche.csv pour cette profession, ou None. Une case vide,
-    une unité inconnue ou un diagnostic « Non publié » ne donnent aucune ligne.
+    une unité inconnue ou un diagnostic « Non publié » ne donnent aucune paire.
     """
     if not marche:
         return []
-    lignes = []
+    paires = []
     salaire, unite = (marche.get("salaire_median_qc") or "").strip(), (marche.get("unite_salaire") or "").strip()
     try:
         if salaire and unite == "horaire":
-            lignes.append(f"<p><strong>Salaire médian au Québec :</strong> {_montant(salaire, 2)}{ESPACE_INSECABLE}$ de l'heure</p>")
+            paires.append(("Salaire médian au Québec", f"{_montant(salaire, 2)}{ESPACE_INSECABLE}$ de l'heure"))
         elif salaire and unite == "annuel":
-            lignes.append(f"<p><strong>Salaire médian au Québec :</strong> {_montant(salaire, 0)}{ESPACE_INSECABLE}$ par année</p>")
+            paires.append(("Salaire médian au Québec", f"{_montant(salaire, 0)}{ESPACE_INSECABLE}$ par année"))
     except ValueError:
         pass  # valeur illisible : rien d'affiché, jamais de valeur inventée
     diagnostic = DIAGNOSTICS.get((marche.get("diagnostic_2028") or "").strip().lower())
     if diagnostic:
-        lignes.append(f"<p><strong>Perspectives d'emploi au Québec, 2024 à 2028 :</strong> {diagnostic}</p>")
-    return lignes
+        paires.append(("Perspectives d'emploi au Québec, 2024 à 2028", diagnostic))
+    return paires
+
+
+def lignes_marche(marche):
+    """Les lignes « Salaire médian » et « Perspectives d'emploi » de l'écran (HTML)."""
+    return [f"<p><strong>{libelle} :</strong> {valeur}</p>" for libelle, valeur in paires_marche(marche)]
 
 
 def carte_profession(etiquette_classe, etiquette_texte, titre, explication, description, appellations, domaine,
