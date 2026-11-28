@@ -297,11 +297,11 @@ def tests_consentement():
     at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=60)
     at.run()
     t = " ".join(m.value for m in at.markdown)
-    verifier("consentement : mentionne le clavardage et ce qui lui est envoyé",
-             "clavardage" in t and "tes questions, un résumé de ton profil et tes cinq pistes" in t)
+    verifier("consentement : mentionne l'assistant IA et ce qui lui est envoyé (lot 10d)",
+             "Si tu utilises l'assistant IA" in t and "tes questions, un résumé de ton profil et tes cinq pistes" in t)
     verifier("consentement : mentionne le PDF fabriqué en mémoire, sans copie gardée",
              "PDF" in t and "fabriqué en mémoire" in t and "sans copie gardée" in t)
-    verifier("consentement : clavardage gardé en mémoire de session", "Le clavardage reste en mémoire pendant ta session" in t)
+    verifier("consentement : échanges avec l'assistant gardés en mémoire de session", "Tes échanges avec l'assistant IA restent en mémoire pendant ta session" in t)
     verifier("consentement : fournisseur, demande de ne pas conserver (rien d'affirmé de plus)",
              "Nous demandons au fournisseur du modèle de ne pas conserver" in t and "garanti" not in t)
     verifier("consentement : votes pour améliorer, n'influencent jamais le modèle",

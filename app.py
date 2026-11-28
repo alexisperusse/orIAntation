@@ -247,10 +247,10 @@ TEXTE_CONSENTEMENT = (
     "tu ne veux pas, tes préférences de travail, ta spécialisation et ton année sont envoyés à un modèle de langage "
     "(Mistral Small 3.2, par OpenRouter). "
     "Si l'outil te pose des questions de précision, tes réponses sont envoyées aussi. "
-    "Si tu utilises le clavardage, le modèle reçoit aussi tes questions, un résumé de ton profil et tes cinq pistes. "
+    "Si tu utilises l'assistant IA, le modèle reçoit aussi tes questions, un résumé de ton profil et tes cinq pistes. "
     "N'écris pas ton nom ni d'informations personnelles.\n"
     "- Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. "
-    "Le clavardage reste en mémoire pendant ta session. "
+    "Tes échanges avec l'assistant IA restent en mémoire pendant ta session. "
     "Le PDF est fabriqué en mémoire, puis téléchargé, sans copie gardée. "
     "Pour aller plus vite, les résultats restent en mémoire jusqu'à l'arrêt de l'application.\n"
     "- Nous demandons au fournisseur du modèle de ne pas conserver ces données (réglage actuel du projet).\n"
@@ -850,7 +850,7 @@ def envoyer_question():
 def basculer_clavardage():
     """Clic (ou Entrée, Espace) sur la bulle : ouvre ou ferme le panneau (lot 10c).
     Seul l'état d'ouverture change : l'historique et le compteur de questions restent dans la session."""
-    ouvert = not st.session_state.get("clav_ouvert", False)
+    ouvert = not st.session_state.get("clav_ouvert", True)
     st.session_state["clav_ouvert"] = ouvert
     st.session_state["clav_focus"] = "champ" if ouvert else "bulle"
 
@@ -870,7 +870,8 @@ def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
 
     Sur un écran d'ordinateur, la bulle et le panneau restent fixés en bas à droite (interface.style),
     et les résultats se décalent vers la gauche quand le panneau est ouvert : rien n'est caché. Sur un
-    écran étroit, ils retombent sous le bouton PDF. Le panneau est fermé au départ.
+    écran étroit, ils retombent sous le bouton PDF. Lot 10d : le panneau est OUVERT au départ ; s'il est
+    fermé, il reste fermé pendant la session (clav_ouvert) jusqu'à ce que l'étudiant le rouvre.
 
     Le modèle reçoit seulement le résumé du profil et les 5 cartes affichées (chat.py). Le clavardage
     LIT les résultats sans jamais les modifier : rien n'est écrit dans memo_resultats, dans les caches,
@@ -883,10 +884,10 @@ def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
         etat = {"cle": cle_resultats, "echanges": []}
         st.session_state["clavardage"] = etat
     appels = st.session_state.get("clav_appels", 0)
-    ouvert = st.session_state.get("clav_ouvert", False)
+    ouvert = st.session_state.get("clav_ouvert", True)  # lot 10d : ouvert au départ
     focus = st.session_state.pop("clav_focus", None)
     with st.container(key="bulle_clavardage"):
-        st.button("Fermer le clavardage" if ouvert else "Poser une question", key="bouton_bulle",
+        st.button("Fermer l'assistant" if ouvert else "Discuter avec l'assistant IA", key="bouton_bulle",
                   on_click=basculer_clavardage, type="primary")
     if not ouvert:
         if focus == "bulle":
@@ -911,14 +912,16 @@ def afficher_clavardage(cle_resultats, resultats, decoupage, profil):
             zone.markdown(interface.fil_clavardage(etat["echanges"]), unsafe_allow_html=True)
         if appels >= chat.MAX_ECHANGES:
             html(interface.alerte(chat.MESSAGE_LIMITE))  # texte fixe
+            html(interface.notice_assistant())
             if focus or attente:
                 placer_focus("bulle")
             return
         with st.form("form_clavardage", clear_on_submit=True, border=False):
             st.text_input("Ta question", key="clav_question", max_chars=chat.MAX_CARACTERES_QUESTION,
-                          placeholder="Par exemple : que fait ce métier au quotidien ?")
+                          placeholder="Ex. : que fait ce métier ?")
             st.form_submit_button("Envoyer", type="primary", on_click=envoyer_question)
         html(interface.questions_restantes(chat.MAX_ECHANGES - appels))
+        html(interface.notice_assistant())  # lot 10d : notice permanente sous le champ et le bouton
         if focus or attente:
             placer_focus("champ")  # à l'ouverture et après chaque réponse : curseur dans le champ, fil en bas
 

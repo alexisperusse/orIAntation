@@ -16,6 +16,7 @@ Règles faites par le code (pas seulement par la consigne) :
 - une réponse qui donne un chiffre absent des cartes, recopie la consigne ou promet un emploi, un
   salaire ou une admission est remplacée par MESSAGE_REPONSE_REFUSEE ;
 - réponse ramenée à MAX_PHRASES phrases, sans mise en forme ni emoji ;
+- question sur l'IA ou l'automatisation (lot 10d) : la réponse commence par PHRASE_SANS_DONNEE ;
 - aucune écriture : ni fichier, ni cache, ni résultats. Les fonctions ne modifient pas ce qu'elles reçoivent.
 """
 
@@ -80,6 +81,11 @@ _DECISION = re.compile(
     r"emploi|job|poste|offre|stage|carriere|metier|domaine)"
     r"|\b(programme|specialisation|cours|emploi|poste|offre)\b.{0,40}\b(abandonn\w*|lacher|quitter|devrais)\b"
 )
+# Lot 10d : question qui dépasse les cartes (effet de l'IA, automatisation) : la réponse doit commencer
+# par PHRASE_SANS_DONNEE ; sinon le code la place au début. « Avenir » n'est pas repéré ici, car les
+# perspectives d'emploi des cartes peuvent y répondre (la consigne s'en charge).
+PHRASE_SANS_DONNEE = "Je n'ai pas de donnée officielle là-dessus."
+_HORS_DONNEES = re.compile(r"\b(ia|i\.a\.?|intelligence artificielle|chatgpt|automatis\w*|robot\w*)(?![\w.])")
 PHRASE_DECISION = (
     "Ce sont des pistes à explorer, pas des verdicts : pour une décision comme celle-ci, parle à un "
     f"conseiller du {SERVICE}."
@@ -200,9 +206,13 @@ def chiffres_inventes(reponse: str, contexte: str) -> set[str]:
 def copie_consigne(reponse: str) -> bool:
     """Vrai si la réponse reprend LONGUEUR_COPIE_CONSIGNE mots de suite de la consigne
     (le nom du Service de gestion de carrière, que la réponse peut nommer, ne compte pas)."""
-    retirer = llm.normaliser(SERVICE)
-    mots_consigne = llm.normaliser(consigne()).replace(retirer, " ").split()
-    mots_reponse = " " + " ".join(llm.normaliser(reponse).replace(retirer, " ").split()) + " "
+    def sans_phrases_permises(texte):
+        texte = llm.normaliser(texte)
+        for permise in (SERVICE, PHRASE_SANS_DONNEE):  # lot 10d : la phrase d'ouverture exigée est permise
+            texte = texte.replace(llm.normaliser(permise), " ")
+        return texte
+    mots_consigne = sans_phrases_permises(consigne()).split()
+    mots_reponse = " " + " ".join(sans_phrases_permises(reponse).split()) + " "
     n = LONGUEUR_COPIE_CONSIGNE
     return any(" " + " ".join(mots_consigne[i:i + n]) + " " in mots_reponse for i in range(len(mots_consigne) - n + 1))
 
@@ -238,6 +248,19 @@ def avec_renvoi_decision(question: str, reponse: str) -> str:
         return reponse
     phrases = [x for x in _PHRASE.split(reponse) if x][:MAX_PHRASES - 1]
     return " ".join(phrases + [PHRASE_DECISION])
+
+
+def est_hors_donnees(question: str) -> bool:
+    return bool(_HORS_DONNEES.search(_sans_accents(question)))
+
+
+def avec_mise_en_garde(question: str, reponse: str) -> str:
+    """Lot 10d : question sur l'IA ou l'automatisation : si la réponse ne dit pas d'entrée qu'elle ne vient
+    pas des données officielles, le code place PHRASE_SANS_DONNEE au début (MAX_PHRASES phrases en tout)."""
+    if not est_hors_donnees(question) or "donnee officielle" in _sans_accents(reponse):
+        return reponse
+    phrases = [x for x in _PHRASE.split(reponse) if x][:MAX_PHRASES - 1]
+    return " ".join([PHRASE_SANS_DONNEE] + phrases)
 
 
 def raison_du_refus(reponse: str, contexte: str):
@@ -287,4 +310,5 @@ def repondre(question: str, resume: dict, fiches: list[dict], historique: list[d
     if raison:
         return {"texte": MESSAGE_REPONSE_REFUSEE, "statut": "refusee", "appel": True, "raison": raison,
                 "brut": resultat["texte"]}
+    reponse = avec_mise_en_garde(question, reponse)
     return {"texte": avec_renvoi_decision(question, reponse), "statut": "ok", "appel": True, "raison": None}

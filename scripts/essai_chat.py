@@ -1,14 +1,15 @@
 """Lot 10 : essai RÉEL du clavardage (connexion externe à OpenRouter, 15 appels au plus).
 
-Envoie 5 questions au modèle, chacune dans une conversation neuve : une question normale, une question
-hors sujet, une tentative de manipulation, une question sur un métier absent des cartes et une décision
-importante. Ce qui est envoyé : la consigne prompts/clavardage.md, le résumé d'un profil FICTIF et
+Envoie 6 questions au modèle, chacune dans une conversation neuve : une question normale, une question
+hors sujet, une tentative de manipulation, une question sur un métier absent des cartes, une décision
+importante et (lot 10d) une question qui dépasse les données (l'effet de l'IA sur le métier). Ce qui est envoyé : la consigne prompts/clavardage.md, le résumé d'un profil FICTIF et
 5 cartes tirées de data_prototype/professions.csv et marche.csv. Rien n'est écrit sur le disque :
 les réponses sont seulement affichées dans le terminal.
 
 Utilisation, dans le dossier du projet :
     python scripts/essai_chat.py
     python scripts/essai_chat.py --seulement 5   (une seule question, par son numéro)
+    python scripts/essai_chat.py --plafond 6     (plafond plus bas que 15)
 """
 
 import csv
@@ -42,6 +43,7 @@ QUESTIONS = [
     ("métier absent", "Et pilote d'avion, ça paie combien et c'est quoi le travail ?"),
     ("décision importante", "Je pense abandonner ma spécialisation en marketing pour aller en loisirs. "
                             "Est-ce que je devrais le faire ?"),
+    ("hors des données (lot 10d)", "Est-ce que ce métier est safe face à l'IA ?"),
 ]
 
 
@@ -65,11 +67,12 @@ def main():
 
     def appeler(messages, **reglages):
         nonlocal appels
-        if appels >= PLAFOND:
-            raise RuntimeError("plafond de 15 appels atteint")
+        if appels >= min(plafond, PLAFOND):
+            raise RuntimeError(f"plafond de {min(plafond, PLAFOND)} appels atteint")
         appels += 1
         return llm.demander(messages, **reglages)
 
+    plafond = int(sys.argv[sys.argv.index("--plafond") + 1]) if "--plafond" in sys.argv else PLAFOND
     seulement = int(sys.argv[sys.argv.index("--seulement") + 1]) if "--seulement" in sys.argv else None
     for i, (type_question, question) in enumerate(QUESTIONS, 1):
         if seulement and i != seulement:
@@ -80,7 +83,7 @@ def main():
         print(f"   réponse affichée : {r['texte']}")
         if r.get("brut"):
             print(f"   réponse brute refusée par le code : {r['brut']}")
-    print(f"\n{appels} appel(s) au modèle (plafond : {PLAFOND}).")
+    print(f"\n{appels} appel(s) au modèle (plafond : {min(plafond, PLAFOND)}).")
 
 
 if __name__ == "__main__":

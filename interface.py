@@ -419,13 +419,18 @@ header[data-testid="stHeader"] { background: transparent; }
 .stApp .oria-clav-qui { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.15rem; opacity: 0.85; }
 .stApp .oria-clav-reste { color: #4b5563; font-size: 0.85rem; margin: 0.3rem 0 0 !important; }
 .stApp .st-key-carte_clavardage [data-testid="stForm"] { border: 0; padding: 0; }
+/* Lot 10d : notice permanente ; place réservée au compteur « 0/500 » pour que le texte d'exemple
+   ne passe jamais dessous. */
+.stApp .oria-clav-notice { color: #4b5563; font-size: 0.78rem; line-height: 1.4; margin: 0.45rem 0 0 !important; }
+.stApp .st-key-carte_clavardage input[type="text"] { padding-right: 4.5rem !important; text-overflow: ellipsis; }
 
 /* ---------- Bulle et panneau du clavardage (lot 10c) ----------
    Écran étroit (moins de 1100 px) : bulle et panneau restent sous le bouton PDF, dans la page.
    Écran d'ordinateur : bulle fixée en bas à droite ; panneau ouvert au-dessus d'elle. Quand le
    panneau est ouvert, les résultats se décalent vers la gauche (:has) : il ne cache aucune carte. */
 .stApp .st-key-clav_script { display: none; }
-.stApp .st-key-bulle_clavardage button { box-shadow: 0 6px 18px rgba(0, 40, 85, 0.28); }
+.stApp .st-key-bulle_clavardage button { box-shadow: 0 6px 18px rgba(0, 40, 85, 0.28); padding: 0.8rem 1.5rem; min-height: 3.25rem; }
+.stApp .st-key-bulle_clavardage button p { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }  /* 17 px (lot 10d) */
 .stApp .st-key-bulle_clavardage button p::before {
     content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.5em;
     vertical-align: -0.2em; background: no-repeat center / contain
@@ -810,7 +815,7 @@ def pilule(etiquette_classe, texte):
 # ---------- Clavardage après les résultats (lot 10) ----------
 def entete_clavardage(intro):
     """Titre et phrase d'accueil de la zone de clavardage (textes fixes)."""
-    return (f'<p class="oria-clav-titre" role="heading" aria-level="2">Poser une question sur tes pistes</p>'
+    return (f'<p class="oria-clav-titre" role="heading" aria-level="2">Approfondis tes pistes avec l\'assistant IA</p>'
             f'<p class="oria-clav-intro">{_e(intro)}</p>')
 
 
@@ -820,10 +825,10 @@ def fil_clavardage(echanges, en_attente=None):
     elements = []
     for echange in echanges:
         elements.append(f'<li class="oria-clav-etudiant"><span class="oria-clav-qui">Toi</span>{_e(echange["question"])}</li>')
-        elements.append(f'<li class="oria-clav-assistant"><span class="oria-clav-qui">orIAtation</span>{_e(echange["reponse"])}</li>')
+        elements.append(f'<li class="oria-clav-assistant"><span class="oria-clav-qui">Assistant IA</span>{_e(echange["reponse"])}</li>')
     if en_attente:
         elements.append(f'<li class="oria-clav-etudiant"><span class="oria-clav-qui">Toi</span>{_e(en_attente)}</li>')
-        elements.append('<li class="oria-clav-assistant" role="status"><span class="oria-clav-qui">orIAtation</span>'
+        elements.append('<li class="oria-clav-assistant" role="status"><span class="oria-clav-qui">Assistant IA</span>'
                         "Réponse en préparation…</li>")
     if not elements:
         return ""
@@ -843,6 +848,15 @@ def script_focus_clavardage(cible, numero):
                  "if(!c){return false;}c.focus();return true;")
     return (f"<script>/* focus {int(numero)} */(function(){{var n=0;function f(){{{corps}}}"
             "(function essai(){if(!f()&&++n<40){setTimeout(essai,50);}})();})();</script>")
+
+
+NOTICE_ASSISTANT = ("L'assistant IA peut se tromper. Vérifie l'information importante avec le "
+                    "Service de gestion de carrière de HEC Montréal.")
+
+
+def notice_assistant():
+    """Lot 10d : notice permanente, en petit texte discret, sous le champ et le bouton Envoyer."""
+    return f'<p class="oria-clav-notice">{_e(NOTICE_ASSISTANT)}</p>'
 
 
 def questions_restantes(nombre):
