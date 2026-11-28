@@ -13,6 +13,13 @@ Les jugements vont dans evaluation/jugements/ (un fichier JSONL par sorte de jug
 compteur d'appels). À la relance, les jugements déjà enregistrés ne sont jamais refaits. Le script
 s'arrête net avant l'appel qui dépasserait le plafond (700 appels en tout, toutes relances comprises).
 
+Compte des appels (décision de l'utilisateur du 2026-11-27, après une veille de l'ordinateur pendant
+laquelle 107 appels ont échoué sans réponse) : le plafond compte les appels qui ont reçu une réponse du
+modèle, lisible ou non. Une erreur sans réponse (connexion coupée, service absent) n'est pas comptée
+dans le plafond, mais toutes les tentatives sont enregistrées (« tentatives »). Un appel interrompu
+avant sa fin reste compté. Après 3 erreurs de suite, le script s'arrête net : une panne ne fait pas
+de tentatives sans fin. Après une erreur, une pause (20 s, puis 40 s) précède l'essai suivant.
+
 Utilisation, dans le dossier du projet :
     python scripts/juger_cartes.py            # juge tout ce qui manque
     python scripts/juger_cartes.py --montrer  # affiche une consigne de chaque sorte, sans appel
@@ -41,6 +48,8 @@ MODELE_JUGE = "anthropic/claude-sonnet-4.6"
 TEMPERATURE = 0
 MAX_TOKENS = 300
 PLAFOND = 700
+ERREURS_DE_SUITE_MAX = 3
+PAUSE_APRES_ERREUR = 20  # secondes, multipliées par le nombre d'erreurs de suite (limite de débit, code 429)
 PREFERENCE_FOURNISSEUR = {
     "provider": {
         "data_collection": "deny",  # aucun fournisseur qui collecte les données
@@ -224,8 +233,12 @@ def lire_jsonl(chemin):
 def lire_compteur(dossier):
     chemin = Path(dossier) / "appels.json"
     if not chemin.exists():
-        return {"appels": 0, "illisibles": 0, "erreurs": 0}
-    return json.loads(chemin.read_text(encoding="utf-8"))
+        return {"appels": 0, "tentatives": 0, "illisibles": 0, "erreurs": 0}
+    compteur = json.loads(chemin.read_text(encoding="utf-8"))
+    if "tentatives" not in compteur:  # ancien compteur : les erreurs y étaient comptées comme des appels
+        compteur["tentatives"] = compteur["appels"]
+        compteur["appels"] = compteur["appels"] - compteur["erreurs"]
+    return compteur
 
 
 def ecrire_compteur(dossier, compteur):
@@ -240,7 +253,7 @@ def ajouter(chemin, ligne):
 
 def juger(dossier_resultats=DOSSIER_RESULTATS, dossier_jugements=DOSSIER_JUGEMENTS, profils_chemin=PROFILS,
           professions_chemin=PROFESSIONS, grille=GRILLE, plafond=PLAFOND, appeler=appeler_openrouter,
-          afficher=print):
+          afficher=print, attendre=time.sleep):
     """Juge tout ce qui manque. Renvoie un résumé (utilisé aussi par les tests)."""
     dossier = Path(dossier_jugements)
     dossier.mkdir(parents=True, exist_ok=True)
@@ -254,7 +267,9 @@ def juger(dossier_resultats=DOSSIER_RESULTATS, dossier_jugements=DOSSIER_JUGEMEN
         ("fidelite", fidelite, NOTES_FIDELITE,
          lambda t: messages_fidelite(profils[t["numero"]], t["explication"], grille)),
     )
-    resume = {"appels_avant": compteur["appels"], "arret_plafond": False, "sans_explication": sans_explication}
+    resume = {"appels_avant": compteur["appels"], "arret_plafond": False, "arret_erreurs": False,
+              "sans_explication": sans_explication}
+    erreurs_de_suite = 0
     for sorte, a_juger, notes, faire_messages in sortes:
         chemin = dossier / f"{sorte}.jsonl"
         deja = lire_jsonl(chemin)
@@ -266,14 +281,24 @@ def juger(dossier_resultats=DOSSIER_RESULTATS, dossier_jugements=DOSSIER_JUGEMEN
                 resume["arret_plafond"] = True
                 break
             compteur["appels"] += 1
-            ecrire_compteur(dossier, compteur)  # compté avant l'appel : un appel raté compte aussi
+            compteur["tentatives"] += 1
+            ecrire_compteur(dossier, compteur)  # compté avant l'appel : un appel interrompu reste compté
             try:
                 reponse = appeler(faire_messages(tache))
             except Exception as erreur:  # noqa: BLE001 : on note l'erreur et on passe à la suite
+                compteur["appels"] -= 1  # aucune réponse du modèle : pas compté dans le plafond
                 compteur["erreurs"] += 1
                 ecrire_compteur(dossier, compteur)
-                afficher(f"  {cle} : erreur ({type(erreur).__name__}).")
+                code = getattr(erreur, "status_code", None)
+                afficher(f"  {cle} : erreur ({type(erreur).__name__}{f', code {code}' if code else ''}).")
+                erreurs_de_suite += 1
+                if erreurs_de_suite >= ERREURS_DE_SUITE_MAX:
+                    afficher(f"{ERREURS_DE_SUITE_MAX} erreurs de suite : arrêt net (vérifie la connexion, puis relance).")
+                    resume["arret_erreurs"] = True
+                    break
+                attendre(PAUSE_APRES_ERREUR * erreurs_de_suite)
                 continue
+            erreurs_de_suite = 0
             lu = lire_reponse(reponse.get("texte"), notes)
             if lu is None:
                 compteur["illisibles"] += 1
@@ -284,9 +309,10 @@ def juger(dossier_resultats=DOSSIER_RESULTATS, dossier_jugements=DOSSIER_JUGEMEN
                              "note": lu[0], "raison": lu[1], "modele_demande": MODELE_JUGE,
                              "modele": reponse.get("modele"), "fournisseur": reponse.get("fournisseur"),
                              "date": datetime.now().isoformat(timespec="seconds")})
-        if resume["arret_plafond"]:
+        if resume["arret_plafond"] or resume["arret_erreurs"]:
             break
     resume["appels"] = compteur["appels"]
+    resume["tentatives"] = compteur["tentatives"]
     resume["illisibles"] = compteur["illisibles"]
     resume["erreurs"] = compteur["erreurs"]
     resume["pertinence"] = len(lire_jsonl(dossier / "pertinence.jsonl"))
@@ -312,9 +338,10 @@ def principal():
             print(f"--- {m['role']} ---\n{m['content']}\n")
         return
     debut = time.perf_counter()
-    resume = juger(plafond=args.plafond)
-    print(f"\nModèle juge : {MODELE_JUGE}. Appels en tout : {resume['appels']} "
-          f"(illisibles : {resume['illisibles']}, erreurs : {resume['erreurs']}).")
+    resume = juger(plafond=args.plafond, afficher=lambda message: print(message, flush=True))
+    print(f"\nModèle juge : {MODELE_JUGE}. Appels comptés dans le plafond : {resume['appels']} sur {args.plafond} "
+          f"(tentatives : {resume['tentatives']}, erreurs sans réponse : {resume['erreurs']}, "
+          f"illisibles : {resume['illisibles']}).")
     print(f"Pertinence : {resume['pertinence']} sur {resume['pertinence_total']}. "
           f"Fidélité : {resume['fidelite']} sur {resume['fidelite_total']} "
           f"({resume['sans_explication']} cartes sans explication). {time.perf_counter() - debut:.0f} s.")

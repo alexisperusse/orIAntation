@@ -161,9 +161,14 @@ def texte(m):
     moyenne_texte = "-" if g["moyenne"] is None else f"{g['moyenne']:.1f}".replace(".", ",")
     lignes = [
         "# Rapport de la pertinence jugée (lot 8e)", "",
-        f"Juge : Claude (`{MODELE_JUGE}`, température 0, sans collecte de données). Appels enregistrés : "
-        f"{c['appels']} (illisibles : {c['illisibles']}, erreurs : {c['erreurs']}). Grille : "
+        f"Juge : Claude (`{MODELE_JUGE}`, température 0, sans collecte de données). Appels comptés dans le "
+        f"plafond de 700 (réponses du modèle) : {c['appels']} ; tentatives : {c.get('tentatives', c['appels'])} ; "
+        f"erreurs sans réponse : {c['erreurs']} ; réponses illisibles : {c['illisibles']}. Grille : "
         "`evaluation/grille_jugement.md`, fixée avant tout jugement.", "",
+        "**Compte des appels :** des appels ont échoué sans réponse du modèle (veille de l'ordinateur pendant le "
+        "premier lancement, puis limite de débit, code 429). Sur décision de l'utilisateur, ces erreurs ne sont pas "
+        "comptées dans le plafond ; elles restent comptées dans les tentatives. Chaque jugement manquant a été "
+        "redemandé à une relance, sans refaire les jugements déjà enregistrés.", "",
         "**Écart à la grille :** la grille demandait le Sonnet le plus récent offert sur OpenRouter. Celui-ci "
         "(`anthropic/claude-sonnet-5.5`) n'accepte pas la température ; l'utilisateur a choisi le Sonnet le plus "
         "récent qui l'accepte.", "",

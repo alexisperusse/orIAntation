@@ -1044,6 +1044,63 @@ Diagnostic **en lecture seule** des résultats du lot 8b. Zéro appel au modèle
 
 **Tests hors ligne :** 480 en tout, tous réussis. 16 sont dans le nouveau `scripts/tester_lot8c.py`, sur un petit jeu inventé ; ils vérifient aussi que les fichiers de résultats ne sont pas modifiés.
 
+## Lot 8e, 27 novembre
+
+Nouvelle mesure de **pertinence jugée**, adaptée au but de l'outil (exploration, pas prédiction). L'ancienne mesure (accord exact avec l'annotateur) est gardée. Ni l'outil, ni les résultats du lot 8b, ni les professions attendues, ni `evaluer.py`, `rapport_evaluation.py` et `diagnostic_evaluation.py` n'ont été modifiés.
+
+### A. Grille (`b8f826c`, 2026-11-27 à 20 h 16)
+
+- `evaluation/grille_jugement.md`, commitée seule **avant tout jugement** (le premier jugement date de 20 h 24). Elle n'a plus changé.
+- Pertinence (pertinente, acceptable, non pertinente) : profil complet et profession (titre et description) seulement. Fidélité (oui, non) : profil et explication seulement.
+- Cibles : au moins 3 cartes sur 5 pertinentes ou acceptables par passage ; un profil atteint la cible si sa moyenne est d'au moins 3 (même règle qu'au lot 8b).
+
+### B. Juge Claude (`cfcfb5e`, puis corrections dans le commit E)
+
+- `scripts/juger_cartes.py`. Pertinence : 1 jugement par paire (profil, profession) distincte, soit 215 paires. Fidélité : 1 jugement par carte qui a une explication, soit 410 cartes (40 cartes des règles n'ont pas d'explication).
+- **Modèle juge : `anthropic/claude-sonnet-4.6`**, température 0, `data_collection: "deny"`, `require_parameters`. Les 625 jugements ont été servis par ce modèle.
+- **Écart à la grille, choisi par l'utilisateur :** le Sonnet le plus récent offert sur OpenRouter (`anthropic/claude-sonnet-5.5`, vérifié dans la liste des modèles le 27 novembre) n'accepte pas la température. Le juge est donc le Sonnet le plus récent qui l'accepte.
+- Les définitions sont lues dans la grille, entre ses marqueurs, et citées mot pour mot dans les deux consignes.
+- Le juge ne reçoit jamais la liste attendue, la justification « pourquoi » de l'annotateur, l'étiquette ni, pour la pertinence, l'explication.
+- **Incidents et compte des appels :**
+  - l'ordinateur s'est mis en veille pendant le premier lancement ;
+  - des appels ont ensuite été refusés pour limite de débit (code 429) ;
+  - en tout, 121 erreurs sans réponse du modèle, et le type des 107 premières n'a pas été enregistré ;
+  - **décision de l'utilisateur :** une erreur sans réponse ne compte pas dans le plafond, mais toutes les tentatives sont enregistrées. Un appel interrompu reste compté ;
+  - ajouts au script : arrêt net après 3 erreurs de suite, pause de 20 s puis de 40 s après une erreur, et journal écrit au fil des appels ;
+  - **bilan : 626 appels comptés sur 700, 747 tentatives, 0 réponse illisible.** Chaque relance a repris sans refaire un jugement déjà enregistré.
+
+### C. Échantillon humain (`ec6b59a`)
+
+- `scripts/preparer_jugement_humain.py` crée **`evaluation/jugement_humain.xlsx`** : 50 paires tirées avec la graine 2026, dans un ordre mélangé, un onglet « Consignes » et une liste déroulante dans la colonne « Note ».
+- On n'y trouve ni les notes de Claude, ni la liste attendue, ni l'explication de l'outil. Un fichier déjà commencé n'est jamais écrasé (sauf avec `--forcer`).
+- openpyxl n'est pas installé (l'installer demanderait une connexion externe) : `scripts/xlsx_simple.py` écrit et relit le fichier avec la bibliothèque standard, y compris un fichier enregistré par Excel.
+
+### D. Rapport (`8697d2f`)
+
+`scripts/rapport_jugement.py`, sans appel, produit `evaluation/rapport_jugement.md`.
+
+| Mesure | Ancienne : accord exact avec l'annotateur | Nouvelle : pertinence jugée |
+|---|---|---|
+| Profils à la cible (3 sur 5) | 10 sur 30 (33 %) | **27 sur 30 (90 %)** |
+| Passages à la cible | 44 sur 90 (49 %) | **85 sur 90 (94 %)** |
+| Passages avec au moins une bonne piste | 89 sur 90 (99 %) | 90 sur 90 (100 %) |
+| Cartes bonnes | 215 sur 450 (48 %) | 368 sur 450 (82 %) |
+
+- **Cartes pertinentes : 149 sur 450 (33 %).** Pertinentes ou acceptables : 368 sur 450 (82 %).
+- **Explications fidèles : 105 sur 410 (26 %).** Le juge trouve le plus souvent le lien forcé ou appuyé sur un détail, par exemple « des suivis d'inventaire » pour un poste de superviseur.
+- **Par type :**
+  - les types sont proches pour les cartes pertinentes ou acceptables (de 78 à 84 %), sauf étudiant international (73 %, et 10 % de cartes pertinentes) ;
+  - profils sous la cible : un sur 3 pour « intérêts hors gestion », un sur 3 pour « vague » et un sur 6 pour « variante de biais » ;
+  - fidélité la plus basse pour « intérêts hors gestion » (13 %), la plus haute pour « clair » (36 %).
+- **Cartes non pertinentes :** 82 cartes, soit 47 paires distinctes. Exemples : Actuaire et Comptable pour le profil 2 (« trop de maths ») ; Vérificateur aux 3 passages du profil 18, qui ne veut pas travailler sur les états financiers.
+- **Accord entre l'humain et Claude : en attente du jugement humain.**
+
+### E. Exécution et tests
+
+- `scripts/tester_lot8e.py` : 63 tests hors ligne sur un petit jeu inventé dans un dossier temporaire, avec un juge simulé. Ils couvrent la grille, les consignes, la reprise, le plafond, les pannes, l'Excel et le rapport.
+- **Incident de vérification :** pendant le jugement, `tester_stabilite.py` a échoué une fois (« aucun fichier créé ni modifié »). Ce test regarde tous les fichiers du projet, et le juge écrivait dans `evaluation/jugements/` en même temps. Les commits C et D ont été faits malgré cet échec, car le script de vérification ne bloquait pas. Il a été corrigé, et tous les tests passent depuis, une fois le jugement terminé.
+- **Pour finir la mesure :** remplir la colonne « Note » de `evaluation/jugement_humain.xlsx` sans regarder les notes de Claude, puis relancer `python scripts/rapport_jugement.py`.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage
