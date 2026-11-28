@@ -156,8 +156,9 @@ def tests_fichier():
     at.run()
     texte = " ".join(m.value for m in at.markdown)
     verifier("consentement : nouvelle phrase sur les votes anonymes",
-             "Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. Seuls tes votes « Utile » ou "
-             "« Pas utile », anonymes, sont gardés pour évaluer le prototype." in texte
+             "Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque." in texte
+             and "Seuls tes votes « Utile » ou "
+             "« Pas utile », anonymes, sont gardés, pour améliorer le prototype." in texte
              and "Rien n'est sauvegardé dans un compte" not in texte)
 
 

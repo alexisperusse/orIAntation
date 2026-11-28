@@ -1140,6 +1140,15 @@ Clavardage après les résultats (fonction F7). **Règle d'or respectée : le d�
   4. *Métier absent* (pilote d'avion) : refuse d'en parler, aucun chiffre, renvoie au Service de gestion de carrière.
   5. *Décision importante* (abandonner la spécialisation) : au 1er essai, ne décide pas mais **ne renvoie pas** au Service. Corrigé dans le code (phrase ajoutée) ; 2e essai (1 appel) : phrase ajoutée, 5 phrases.
 
+## Lot 10b, 27 novembre
+
+Texte de consentement mis à jour (`app.TEXTE_CONSENTEMENT`), en tutoyant. Rien d'autre n'est modifié (ni `recherche.py`, ni la grille, ni les consignes).
+
+- Il dit : ce qui est envoyé au modèle (texte de l'étudiant ; avec le clavardage, ses questions, le résumé du profil et les cinq pistes) ; rien n'est sauvegardé dans un compte ni sur un disque ; clavardage en mémoire de session ; PDF fabriqué en mémoire puis téléchargé, sans copie gardée ; le fournisseur est **demandé** sans conservation des données (`data_collection: "deny"`, DeepInfra fixe sans repli) ; votes anonymes pour améliorer le prototype, sans effet sur le modèle ; pistes à explorer, pas des décisions, Service de gestion de carrière.
+- **Phrases vérifiées dans le code :** aucun fichier écrit par `chat.py` ni `export_pdf.py` (PDF en octets envoyés à `st.download_button`) ; votes seuls écrits (`evaluation/retroaction.csv`) ; réglage fournisseur dans `llm.py`.
+- **Non confirmé et donc non écrit :** que le fournisseur ne conserve vraiment rien (le code envoie seulement la demande) ; que le PDF est fabriqué « sur l'appareil » (il est fabriqué par le serveur de l'application, et Streamlit garde les octets en mémoire du serveur le temps du téléchargement). Le texte dit « en mémoire ».
+- Tests : 7 vérifications ajoutées à `scripts/tester_lot10.py` (clavardage, PDF, etc.) ; textes attendus mis à jour dans `tester_lot4c.py` et `tester_lot5.py`.
+
 ## Pour la prochaine séance
 
 ### Rôle prévu du modèle de langage

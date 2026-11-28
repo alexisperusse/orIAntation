@@ -121,6 +121,7 @@
   - 10 questions envoyées au modèle par session (`clav_appels`), puis renvoi au Service de gestion de carrière ;
   - **le clavardage ne modifie jamais les résultats** : il lit `memo_resultats`, n'écrit rien (ni disque, ni cache, ni votes) ; historique en session seulement ;
   - limites connues : section « Limites connues » de `notes_prototype.md`.
+- **Lot 10b (2026-11-27), consentement :** le texte vit dans `app.TEXTE_CONSENTEMENT`. Il nomme le clavardage (ce qui est envoyé) et le PDF (fabriqué en mémoire, sans copie gardée), dit que le fournisseur est **demandé** sans conservation (rien d'affirmé de plus) et que les votes n'influencent jamais le modèle. Tout changement de comportement (nouvel envoi, fichier écrit) doit mettre ce texte à jour ; `tester_lot10.py` le vérifie.
 - **Lot 6 (2026-11-25), données de marché (F5) :**
   - `scripts/preparer_marche.py` crée `data_prototype/marche.csv` (118 lignes : salaire médian du Québec entier, unité, période, diagnostic 2028 « Ensemble du Québec », emploi 2023) à partir de `Data/marche/` (Emploi Québec et Guichet Emplois, **jamais modifiés**) ;
   - **affiché seulement** sous le domaine de chaque carte, sans couleur, avec la note des sources au bas de la page ; jamais dans la recherche, le choix final ni les consignes ;

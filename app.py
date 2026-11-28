@@ -241,24 +241,31 @@ def boutons_navigation(numero, suivant_permis=True):
         )
 
 
+TEXTE_CONSENTEMENT = (
+    "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
+    "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
+    "tu ne veux pas, tes préférences de travail, ta spécialisation et ton année sont envoyés à un modèle de langage "
+    "(Mistral Small 3.2, par OpenRouter). "
+    "Si l'outil te pose des questions de précision, tes réponses sont envoyées aussi. "
+    "Si tu utilises le clavardage, le modèle reçoit aussi tes questions, un résumé de ton profil et tes cinq pistes. "
+    "N'écris pas ton nom ni d'informations personnelles.\n"
+    "- Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. "
+    "Le clavardage reste en mémoire pendant ta session. "
+    "Le PDF est fabriqué en mémoire, puis téléchargé, sans copie gardée. "
+    "Pour aller plus vite, les résultats restent en mémoire jusqu'à l'arrêt de l'application.\n"
+    "- Nous demandons au fournisseur du modèle de ne pas conserver ces données (réglage actuel du projet).\n"
+    "- Seuls tes votes « Utile » ou « Pas utile », anonymes, sont gardés, pour améliorer le prototype. "
+    "Ils n'influencent jamais le modèle.\n"
+    "- Les professions proposées sont des pistes à explorer, pas des décisions. "
+    "Pour en parler, le Service de gestion de carrière reste la bonne personne."
+)
+
+
 def afficher_consentement():
     html(interface.banniere_accueil(ACCROCHE))
     with st.container(key="carte_consentement"):
         st.subheader("Avant de commencer", anchor=False)
-        st.markdown(
-            "- Ce prototype a été créé dans le cadre d'un cours à HEC Montréal.\n"
-            "- Rien de ce que tu écris n'est sauvegardé dans un compte ni sur un disque. "
-            "Seuls tes votes « Utile » ou « Pas utile », anonymes, sont gardés pour évaluer le prototype. "
-            "Pour aller plus vite, "
-            "les résultats restent en mémoire jusqu'à l'arrêt de l'application.\n"
-            "- Pour trouver tes pistes, tes intérêts, tes expériences, tes compétences, ce que "
-            "tu ne veux pas, tes préférences de travail, ta spécialisation et ton année sont envoyés à un modèle de langage "
-            "(Mistral Small 3.2, par OpenRouter). "
-            "Si l'outil te pose des questions de précision, tes réponses sont envoyées aussi. "
-            "On demande un fournisseur qui ne collecte pas ces données. "
-            "N'écris pas ton nom ni d'informations personnelles.\n"
-            "- Les professions proposées sont des pistes à explorer, pas des verdicts."
-        )
+        st.markdown(TEXTE_CONSENTEMENT)
         accepte = st.checkbox("J'ai lu ces informations et j'accepte de continuer.", key="consentement")
         st.button("Commencer", on_click=aller_a, args=(1,), disabled=not accepte, type="primary")
 

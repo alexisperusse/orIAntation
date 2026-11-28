@@ -290,6 +290,29 @@ def tests_decision():
     verifier("rien d'ajouté si la réponse nomme déjà le Service", r["texte"] == deja)
 
 
+def tests_consentement():
+    print("\nConsentement (lot 10b)")
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(RACINE / "app.py"), default_timeout=60)
+    at.run()
+    t = " ".join(m.value for m in at.markdown)
+    verifier("consentement : mentionne le clavardage et ce qui lui est envoyé",
+             "clavardage" in t and "tes questions, un résumé de ton profil et tes cinq pistes" in t)
+    verifier("consentement : mentionne le PDF fabriqué en mémoire, sans copie gardée",
+             "PDF" in t and "fabriqué en mémoire" in t and "sans copie gardée" in t)
+    verifier("consentement : clavardage gardé en mémoire de session", "Le clavardage reste en mémoire pendant ta session" in t)
+    verifier("consentement : fournisseur, demande de ne pas conserver (rien d'affirmé de plus)",
+             "Nous demandons au fournisseur du modèle de ne pas conserver" in t and "garanti" not in t)
+    verifier("consentement : votes pour améliorer, n'influencent jamais le modèle",
+             "pour améliorer le prototype" in t and "n'influencent jamais le modèle" in t)
+    verifier("consentement : pistes pas décisions, Service de gestion de carrière",
+             "pas des décisions" in t and "Service de gestion de carrière" in t)
+    src = (RACINE / "llm.py").read_text(encoding="utf-8")
+    verifier("code : data_collection deny et fournisseur fixe sans repli",
+             '"data_collection": "deny"' in src and '"allow_fallbacks": False' in src)
+
+
 def tests_interface():
     print("\nH. Interface")
     fil = interface.fil_clavardage([{"question": "<script>alert(1)</script>", "reponse": "<b>gras</b>"}])
@@ -319,5 +342,6 @@ if __name__ == "__main__":
     tests_manipulation()
     tests_decision()
     tests_interface()
+    tests_consentement()
     print(f"\n{sum(RESULTATS_TESTS)} test(s) réussi(s) sur {len(RESULTATS_TESTS)}.")
     sys.exit(0 if all(RESULTATS_TESTS) else 1)
