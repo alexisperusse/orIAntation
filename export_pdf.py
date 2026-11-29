@@ -93,14 +93,9 @@ def _dans_winansi(c):
 
 
 def raccourcir(texte, maximum):
-    """Coupe à la limite, au dernier mot entier, avec des points de suspension. Sans effet si assez court."""
-    texte = " ".join(str(texte or "").split())
-    if maximum is None or len(texte) <= maximum:
-        return texte
-    coupe = texte[: max(maximum - 1, 1)]
-    if " " in coupe:
-        coupe = coupe.rsplit(" ", 1)[0]
-    return coupe.rstrip(" ,;:.« ") + "…"
+    """Lot 13 : la même règle que l'écran (interface.couper_extrait) : texte entier s'il tient, sinon
+    dernière phrase complète, sinon dernier mot entier sans petit mot qui traîne, puis « … »."""
+    return interface.couper_extrait(texte, maximum)
 
 
 def resume_profil(annee, specialisation, pistes, competences=()):

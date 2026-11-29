@@ -27,6 +27,8 @@ from functools import lru_cache
 from html import escape
 from pathlib import Path
 
+from extraits import couper_extrait  # lot 13 : règle commune à l'écran et au PDF
+
 DOSSIER_PROJET = Path(__file__).resolve().parent
 # La variable ORIATATION_ASSETS permet de tester l'application sans les fichiers de marque.
 DOSSIER_ASSETS = Path(os.environ.get("ORIATATION_ASSETS", DOSSIER_PROJET / "assets"))
@@ -754,7 +756,8 @@ def carte_profession(etiquette_classe, etiquette_texte, titre, explication, desc
     """Contenu d'une carte : pastille, titre, « Pourquoi : », description (deux phrases, puis
     « Lire la suite » si elle est plus longue), puis appellations et domaine sous un filet gris."""
     pourquoi = (
-        f'<p class="oria-pourquoi"><strong>Pourquoi :</strong> {_e(guillemets_francais(explication))}</p>'
+        f'<p class="oria-pourquoi"><strong>Pourquoi :</strong> '
+        f'{_e(couper_extrait(guillemets_francais(explication)))}</p>'  # lot 13 : fin coupée réparée
         if explication else ""
     )
     debut, reste = couper_description(description)
