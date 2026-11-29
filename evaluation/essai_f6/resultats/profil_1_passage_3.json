@@ -1,0 +1,109 @@
+{
+  "numero": "1",
+  "passage": 3,
+  "date": "2026-11-29T00:00:33",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Je pense que gérer pis coordonner le monde, c'est ce qui m'attire le plus. J'aime ça quand chacun sait quoi faire pis que le projet avance.\nJ'ai aimé un cours où on avait un projet d'équipe à organiser. C'était concret pis je pouvais prendre les choses en main.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "organiser des événements et coordonner des équipes",
+        "citation": "J'aime organiser du monde pis faire avancer des projets.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "coordonner des projets d'équipe",
+        "citation": "J'ai aimé un cours où on avait un projet d'équipe à organiser.",
+        "source": "précisions"
+      },
+      {
+        "texte": "gérer et coordonner des équipes",
+        "citation": "Je pense que gérer pis coordonner le monde, c'est ce qui m'attire le plus.",
+        "source": "précisions"
+      }
+    ]
+  },
+  "candidates": [
+    "12103.00",
+    "13201.01",
+    "20012.00",
+    "50012.00",
+    "10030.00",
+    "41406.03",
+    "12013.00",
+    "13201.02",
+    "10011.00",
+    "90011.05",
+    "00013.00",
+    "60010.00",
+    "00014.00",
+    "40030.00",
+    "12100.00",
+    "70020.01",
+    "00015.00",
+    "12010.00",
+    "13100.00",
+    "11201.00"
+  ],
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'aime organiser du monde\" : ce métier planifie, organise et coordonne des congrès, des événements et des festivals."
+    },
+    {
+      "code": "13201.01",
+      "titre": "Coordonnateur de la logistique de la production",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"J'ai aimé un cours où on avait un projet d'équipe à organiser\" : ce métier coordonne et répartit les tâches, les travaux et les matériaux."
+    },
+    {
+      "code": "50012.00",
+      "titre": "Directeur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je pense que gérer pis coordonner le monde, c'est ce qui m'attire le plus\" : ce métier planifie, organise, dirige, contrôle et évalue les activités de programmes et services de sports, de loisirs et de conditionnement physique."
+    },
+    {
+      "code": "10011.00",
+      "titre": "Directeur des ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Je pense que gérer pis coordonner le monde, c'est ce qui m'attire le plus\" : ce métier planifie, organise, dirige, contrôle et évalue les activités d'un service des ressources humaines et du personnel."
+    },
+    {
+      "code": "13201.02",
+      "titre": "Coordonnateur de la logistique du transport",
+      "domaine": "Opérations et logistique",
+      "famille": "Gestion et organisation",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"J'aime organiser du monde\" : ce métier coordonne et surveille le mouvement des produits et veille à ce que les produits soient expédiés et reçus dans les délais prévus."
+    }
+  ],
+  "specialisation_formulaire": "Je ne sais pas encore",
+  "temps": {
+    "decoupage": 5.964144834004401,
+    "recherche": 0.12373966699669836,
+    "choix_final": 16.76142595899728,
+    "total": 22.849347249997663
+  },
+  "appels": 2
+}

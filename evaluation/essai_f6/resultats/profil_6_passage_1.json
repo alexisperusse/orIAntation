@@ -1,0 +1,109 @@
+{
+  "numero": "6",
+  "passage": 1,
+  "date": "2026-11-29T00:04:04",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Conseiller, je pense. J'aimerais écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète.\nLes relations avec les employés et l'accompagnement. J'aime moins tout ce qui est chiffres ou compétition pour recruter le plus de monde possible.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "conseiller les employés sur leurs problèmes de travail",
+        "citation": "écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète",
+        "source": "précisions"
+      },
+      {
+        "texte": "accompagner les employés dans leur développement professionnel",
+        "citation": "Les relations avec les employés et l'accompagnement",
+        "source": "précisions"
+      },
+      {
+        "texte": "accueillir les clients dans un milieu de santé",
+        "citation": "Accueil dans une clinique",
+        "source": "expériences"
+      }
+    ]
+  },
+  "candidates": [
+    "41321.00",
+    "21120.00",
+    "11201.00",
+    "00014.00",
+    "11102.00",
+    "40010.00",
+    "22221.00",
+    "11200.00",
+    "62023.02",
+    "00012.00",
+    "00013.00",
+    "41406.01",
+    "60010.00",
+    "11202.00",
+    "20012.00",
+    "12010.00",
+    "41404.00",
+    "52121.00",
+    "11100.02",
+    "21221.00"
+  ],
+  "choix": {
+    "retour_aux_regles": true,
+    "essais": 2,
+    "deuxieme_essai": true,
+    "detail": "ValueError : Code en double : 11200.00.",
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "41321.00",
+      "titre": "Conseiller en développement de carrière et en orientation",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "21120.00",
+      "titre": "Professionnel en santé et sécurité environnementale",
+      "domaine": "Environnement",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": null
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": null
+    },
+    {
+      "code": "22221.00",
+      "titre": "Agent de soutien aux utilisateurs",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": null
+    }
+  ],
+  "specialisation_formulaire": "Gestion des ressources humaines",
+  "temps": {
+    "decoupage": 4.037428750001709,
+    "recherche": 0.15855645899864612,
+    "choix_final": 18.435803958003817,
+    "total": 22.63201920800202
+  },
+  "appels": 3
+}

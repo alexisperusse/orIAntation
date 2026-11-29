@@ -1,0 +1,36 @@
+{
+ "tentatives": 140,
+ "modele": 31,
+ "juge": 109,
+ "echecs": [
+  {
+   "sorte": "juge",
+   "essai": 1,
+   "erreur": "RateLimitError",
+   "code": 429,
+   "date": "2026-11-29T00:05:53"
+  },
+  {
+   "sorte": "juge",
+   "essai": 1,
+   "erreur": "RateLimitError",
+   "code": 429,
+   "date": "2026-11-29T00:07:01"
+  },
+  {
+   "sorte": "juge",
+   "essai": 1,
+   "erreur": "RateLimitError",
+   "code": 429,
+   "date": "2026-11-29T00:08:46"
+  },
+  {
+   "sorte": "juge",
+   "essai": 1,
+   "erreur": "RateLimitError",
+   "code": 429,
+   "date": "2026-11-29T00:09:50"
+  }
+ ],
+ "illisibles": 0
+}

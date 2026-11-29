@@ -1,0 +1,109 @@
+{
+  "numero": "6",
+  "passage": 2,
+  "date": "2026-11-29T00:04:21",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Conseiller, je pense. J'aimerais écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète.\nLes relations avec les employés et l'accompagnement. J'aime moins tout ce qui est chiffres ou compétition pour recruter le plus de monde possible.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "conseiller les employés sur leurs problèmes de travail",
+        "citation": "écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète",
+        "source": "précisions"
+      },
+      {
+        "texte": "accompagner les employés dans leur développement professionnel",
+        "citation": "Les relations avec les employés et l'accompagnement",
+        "source": "précisions"
+      },
+      {
+        "texte": "accueillir et orienter les clients dans un milieu de santé",
+        "citation": "Accueil dans une clinique",
+        "source": "expériences"
+      }
+    ]
+  },
+  "candidates": [
+    "41321.00",
+    "21120.00",
+    "11201.00",
+    "40010.00",
+    "11102.00",
+    "00014.00",
+    "22221.00",
+    "11200.00",
+    "00012.00",
+    "60010.00",
+    "62023.02",
+    "00013.00",
+    "41406.01",
+    "20012.00",
+    "11202.00",
+    "41404.00",
+    "12010.00",
+    "12101.00",
+    "11100.02",
+    "00015.00"
+  ],
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"écouter quelqu'un qui a un problème au travail\" : ce métier élabore, applique et évalue les politiques, les programmes et les procédures en matière de ressources humaines."
+    },
+    {
+      "code": "12101.00",
+      "titre": "Agent des ressources humaines et de recrutement",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"écouter quelqu'un qui a un problème au travail\" : ce métier identifie et affiche les postes vacants, recrute les candidats et aide à la sélection et à l'affectation du personnel."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "\"Les relations avec les employés et l'accompagnement\" : ce métier offre ses services à la direction dans des domaines tels que l'analyse de la structure, des opérations, de la gestion des méthodes ou des procédés."
+    },
+    {
+      "code": "41321.00",
+      "titre": "Conseiller en développement de carrière et en orientation",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "\"écouter quelqu'un qui a un problème au travail\" : ce métier prodigue des conseils et donne des renseignements aux clients à la recherche d'emploi, sur tous les aspects de la recherche."
+    },
+    {
+      "code": "41404.00",
+      "titre": "Recherchiste et conseiller en politiques de la santé",
+      "domaine": "Santé et services sociaux",
+      "famille": "Société",
+      "etiquette": "Piste moins évidente",
+      "explication": "\"Accueil dans une clinique\" : ce métier effectue des recherches, rédige des rapports et administre les politiques et programmes de soins de santé."
+    }
+  ],
+  "specialisation_formulaire": "Gestion des ressources humaines",
+  "temps": {
+    "decoupage": 4.953561499998614,
+    "recherche": 0.1310789589988417,
+    "choix_final": 11.673707333000493,
+    "total": 16.758386249995965
+  },
+  "appels": 2
+}

@@ -1,0 +1,124 @@
+{
+  "numero": "5",
+  "passage": 2,
+  "date": "2026-11-29T00:03:24",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Organiser et communiquer. J'aimerais monter un événement sportif pis faire le contenu pour donner le goût au monde de venir.\nLa création de contenu et comprendre ce qui attire l'attention du monde. J'aime quand ça bouge vite pis qu'on peut voir la réaction du public.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "coacher une équipe de soccer",
+        "citation": "Coach adjoint de soccer.",
+        "source": "expériences"
+      },
+      {
+        "texte": "créer du contenu pour les réseaux sociaux",
+        "citation": "TikTok pis les événements.",
+        "source": "intérêts"
+      },
+      {
+        "texte": "organiser des événements sportifs",
+        "citation": "J'aimerais monter un événement sportif",
+        "source": "précisions"
+      },
+      {
+        "texte": "créer du contenu pour promouvoir des événements",
+        "citation": "faire le contenu pour donner le goût au monde de venir.",
+        "source": "précisions"
+      },
+      {
+        "texte": "analyser les tendances des réseaux sociaux",
+        "citation": "La création de contenu et comprendre ce qui attire l'attention du monde.",
+        "source": "précisions"
+      },
+      {
+        "texte": "travailler dans un environnement dynamique",
+        "citation": "J'aime quand ça bouge vite pis qu'on peut voir la réaction du public.",
+        "source": "précisions"
+      }
+    ]
+  },
+  "candidates": [
+    "50012.00",
+    "51111.02",
+    "12103.00",
+    "21211.00",
+    "21232.00",
+    "41406.03",
+    "51111.03",
+    "41406.01",
+    "11101.01",
+    "52121.00",
+    "21233.00",
+    "11202.00",
+    "50011.00",
+    "00014.00",
+    "00013.00",
+    "00015.00",
+    "20012.00",
+    "51110.00",
+    "51120.01",
+    "51113.00"
+  ],
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aimerais monter un événement sportif » : ce métier planifie, organise et coordonne des événements sportifs."
+    },
+    {
+      "code": "51111.03",
+      "titre": "Concepteur-rédacteur publicitaire",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« TikTok pis les événements » : ce métier rédige des textes pour la publicité ou les annonces commerciales."
+    },
+    {
+      "code": "51111.02",
+      "titre": "Rédacteur (non technique)",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« TikTok pis les événements » : ce métier rédige des copies électroniques, des textes de blogues, des livres électroniques, des balados et autres formes de contenu Web."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« faire le contenu pour donner le goût au monde de venir » : ce métier analyse, élabore et applique des stratégies de communication et de promotion."
+    },
+    {
+      "code": "51120.01",
+      "titre": "Producteur de films, télévision, radio et jeux vidéo",
+      "domaine": "Culture",
+      "famille": "Création et culture",
+      "etiquette": "Piste moins évidente",
+      "explication": "« TikTok pis les événements » : ce métier supervise les différentes étapes et les horaires de la production de spectacles, de films cinématographiques ou d'émissions de télévision."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "temps": {
+    "decoupage": 10.484703125002852,
+    "recherche": 0.14226641599816503,
+    "choix_final": 9.699089041998377,
+    "total": 20.326091707996966
+  },
+  "appels": 2
+}

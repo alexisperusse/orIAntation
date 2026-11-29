@@ -1283,3 +1283,22 @@ Nom du produit corrigé : **« orIAntation »** (le mot orientation, « ie » re
 - **Aucune occurrence** dans `evaluation/resultats/`, `evaluation/jugements/` ni dans les rapports d'évaluation.
 - **Nouveau test `scripts/tester_lot12.py`** (20 tests) : échoue si l'ancien nom (toute casse) apparaît dans le code de l'application, les consignes, les textes de `interface.py`, le PDF (octets et texte) ou la 1re page de l'application (AppTest). Seules exceptions : les deux variables techniques.
 - `evaluation/exemple_export.pdf` régénéré (hors de Git) et vérifié à l'œil : titre « orIAntation : tes pistes de carrière ».
+
+## Essai F6, 28 novembre
+
+Essai complémentaire sur les questions de précision (protocole : `evaluation/essai_f6/protocole.md`). Profils 1, 2, 3, 5 et 6, 3 passages chacun. **`recherche.py`, `llm.py`, les consignes, la grille et les résultats du lot 8b et du lot 8e n'ont pas été modifiés ni refaits.**
+
+- **Réponses :** 10 réponses écrites par un collègue (de 121 à 185 caractères), dans `evaluation/essai_f6/reponses_etudiant.md`, commitées seules **avant** le premier appel (`914fefc`, 28 novembre à 23 h 57).
+- **Méthode :** `scripts/essai_f6.py` refait le parcours de `evaluer.py` sans la clarification : réponses non vides jointes par un saut de ligne dans `profil["precisions"]` (comme `app.continuer_clarification`), puis découpage, recherche et choix final avec les fonctions de `llm.py` (Mistral Small 3.2, DeepInfra, seed 2026). Pas de nouvelle ronde. Aucun cache réutilisé : `llm.py` n'en a pas, celui de l'application est dans `app.py` et n'est pas chargé. Vérifié : `llm.py`, `recherche.py`, les consignes et `professions.csv` n'ont pas changé depuis la mesure du 25 novembre. Résultats dans `evaluation/essai_f6/resultats/` (les 20 candidates y sont enregistrées).
+- **Juge :** celui du lot 8e (`juger_cartes.py`, `anthropic/claude-sonnet-4.6`, température 0, même grille, mêmes consignes). Seul changement : la ligne « Précisions : » à la fin du profil montré au juge. Jugements dans `evaluation/essai_f6/jugements/`. L'« avant » reprend les jugements de `evaluation/jugements/`.
+- **Appels :** 140 tentatives sur 200 (modèle 31 : 15 découpages, 15 choix, un 2e essai ; juge 109 : 105 jugements et 4 refus pour limite de débit, code 429, réussis au 2e essai). Aucun échec définitif, aucune réponse illisible.
+- **Résultats (75 cartes avant, 75 après) :**
+  - pertinentes ou acceptables : 62 avant, 63 après (83 % et 84 %) ;
+  - pertinentes 36 puis 34, acceptables 26 puis 29, non pertinentes 13 puis 12 ;
+  - explications fidèles : 25 sur 65 (38 %) avant, 19 sur 70 (27 %) après ;
+  - 45 cartes nouvelles sur 75 ; le profil 2 change ses 5 cartes aux 3 passages (Comptable et Journaliste sortent ; Conseiller en orientation et Professionnel en ressources humaines entrent) ;
+  - les précisions sont bien utilisées : 38 pistes du découpage sur 56 et 48 explications sur 70 citent les réponses ;
+  - retours aux règles : 2 avant, 1 après (profil 6, passage 1 : code en double, 3 cartes non pertinentes).
+- **Lecture :** effet neutre sur la pertinence jugée, baisse de la fidélité (surtout profil 3 : 8 puis 2 sur 15 ; profil 6 : 3 puis 0 sur 10). Les cartes changent beaucoup, mais pas en mieux selon le juge. Résultat gardé tel quel.
+- **Limites :** 5 profils, un seul juge automatique (kappa 0,49 avec l'humain au lot 8f), réponses écrites par un seul collègue qui avait déjà vu certaines cartes ; le juge voit un profil plus long dans l'« après ».
+- **Fichiers :** `scripts/essai_f6.py` (`lancer`, `juger`, `rapport`, `montrer`), `scripts/tester_essai_f6.py` (18 tests hors ligne), rapport `evaluation/essai_f6/rapport_essai_f6.md`.

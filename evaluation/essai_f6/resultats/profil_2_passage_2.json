@@ -1,0 +1,104 @@
+{
+  "numero": "2",
+  "passage": 2,
+  "date": "2026-11-29T00:01:11",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Peut-être organiser ou conseiller, je sais pas trop. Vendre m'attire moins, surtout si faut mettre de la pression au monde.\nJ'ai préféré un cours avec des présentations en équipe parce que c'était pas juste apprendre de la théorie. J'aimais discuter pis construire quelque chose avec les autres.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "discuter et construire des projets en équipe",
+        "citation": "J'aimais discuter pis construire quelque chose avec les autres.",
+        "source": "précisions"
+      },
+      {
+        "texte": "conseiller des clients",
+        "citation": "Peut-être organiser ou conseiller, je sais pas trop.",
+        "source": "précisions"
+      }
+    ]
+  },
+  "candidates": [
+    "11102.00",
+    "41321.00",
+    "00014.00",
+    "41406.01",
+    "21222.00",
+    "11201.00",
+    "21221.00",
+    "11202.00",
+    "62023.02",
+    "11200.00",
+    "22221.00",
+    "60010.00",
+    "00015.00",
+    "41403.04",
+    "21220.00",
+    "00012.00",
+    "41404.00",
+    "52121.00",
+    "00013.00",
+    "12010.00"
+  ],
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "41321.00",
+      "titre": "Conseiller en développement de carrière et en orientation",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aimais discuter pis construire quelque chose avec les autres » : ce métier prodigue des conseils et donne des renseignements aux clients à la recherche d'emploi."
+    },
+    {
+      "code": "11201.00",
+      "titre": "Professionnel des services-conseils en gestion",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Peut-être organiser ou conseiller, je sais pas trop » : ce métier offre ses services à la direction dans des domaines tels que l'analyse de la structure, des opérations, de la gestion des méthodes ou des procédés."
+    },
+    {
+      "code": "21222.00",
+      "titre": "Spécialiste en informatique",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aimais discuter pis construire quelque chose avec les autres » : ce métier analyse et évalue les besoins informatiques, conçoit et met en œuvre les systèmes informatiques, les procédures et les lignes directrices."
+    },
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« J'aimais discuter pis construire quelque chose avec les autres » : ce métier élabore, applique et évalue les politiques, les programmes et les procédures en matière de ressources humaines et de relations de travail."
+    },
+    {
+      "code": "41403.04",
+      "titre": "Consultant en immigration et en citoyenneté",
+      "domaine": "Affaires internationales",
+      "famille": "International",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Peut-être organiser ou conseiller, je sais pas trop » : ce métier effectue des recherches, informe les clients et prépare les applications d'immigration, de citoyenneté et de visas."
+    }
+  ],
+  "specialisation_formulaire": "Je ne sais pas encore",
+  "temps": {
+    "decoupage": 3.285662541005877,
+    "recherche": 0.11717887499980861,
+    "choix_final": 17.188268749996496,
+    "total": 20.591148166000494
+  },
+  "appels": 2
+}

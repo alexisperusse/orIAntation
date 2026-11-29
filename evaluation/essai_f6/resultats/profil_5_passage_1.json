@@ -1,0 +1,114 @@
+{
+  "numero": "5",
+  "passage": 1,
+  "date": "2026-11-29T00:03:04",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Organiser et communiquer. J'aimerais monter un événement sportif pis faire le contenu pour donner le goût au monde de venir.\nLa création de contenu et comprendre ce qui attire l'attention du monde. J'aime quand ça bouge vite pis qu'on peut voir la réaction du public.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "coacher une équipe de soccer",
+        "citation": "Coach adjoint de soccer",
+        "source": "expériences"
+      },
+      {
+        "texte": "créer du contenu pour des événements sportifs",
+        "citation": "monter un événement sportif pis faire le contenu pour donner le goût au monde de venir",
+        "source": "précisions"
+      },
+      {
+        "texte": "analyser les tendances des réseaux sociaux",
+        "citation": "La création de contenu et comprendre ce qui attire l'attention du monde",
+        "source": "précisions"
+      },
+      {
+        "texte": "organiser des événements sportifs",
+        "citation": "monter un événement sportif",
+        "source": "précisions"
+      }
+    ]
+  },
+  "candidates": [
+    "50012.00",
+    "51120.01",
+    "21211.00",
+    "41406.03",
+    "41406.01",
+    "11101.01",
+    "12103.00",
+    "00014.00",
+    "50011.00",
+    "11202.00",
+    "00013.00",
+    "00015.00",
+    "51110.00",
+    "20012.00",
+    "40030.00",
+    "51111.02",
+    "10030.00",
+    "51113.00",
+    "00012.00",
+    "11200.00"
+  ],
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 0
+  },
+  "cartes": [
+    {
+      "code": "51120.01",
+      "titre": "Producteur de films, télévision, radio et jeux vidéo",
+      "domaine": "Culture",
+      "famille": "Création et culture",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« monter un événement sportif pis faire le contenu » : ce métier supervise les différentes étapes de la production de spectacles."
+    },
+    {
+      "code": "12103.00",
+      "titre": "Planificateur de congrès et d'événements",
+      "domaine": "Communications",
+      "famille": "Marketing et communications",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« monter un événement sportif » : ce métier planifie, organise et coordonne des congrès, des réunions, des séminaires, des expositions, des foires commerciales, des festivals et d'autres événements."
+    },
+    {
+      "code": "41406.03",
+      "titre": "Superviseur de programmes de sports et de loisirs",
+      "domaine": "Sports et loisirs",
+      "famille": "Société",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Coach adjoint de soccer » : ce métier surveille et administre des activités et des programmes reliés aux sports, aux loisirs et à la condition physique."
+    },
+    {
+      "code": "11202.00",
+      "titre": "Professionnel en publicité, marketing et relations publiques",
+      "domaine": "Marketing et ventes",
+      "famille": "Marketing et communications",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« monter un événement sportif pis faire le contenu » : ce métier analyse, élabore et applique des stratégies de communication et de promotion."
+    },
+    {
+      "code": "21211.00",
+      "titre": "Scientifique des données",
+      "domaine": "Technologies de l'information",
+      "famille": "Technologies",
+      "etiquette": "Piste moins évidente",
+      "explication": "« comprendre ce qui attire l'attention du monde » : ce métier utilise des technologies analytiques avancées pour identifier les tendances."
+    }
+  ],
+  "specialisation_formulaire": "Marketing",
+  "temps": {
+    "decoupage": 11.110357165998721,
+    "recherche": 0.15752012500161072,
+    "choix_final": 14.345541957998648,
+    "total": 25.613455124999746
+  },
+  "appels": 2
+}

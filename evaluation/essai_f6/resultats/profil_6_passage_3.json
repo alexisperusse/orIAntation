@@ -1,0 +1,109 @@
+{
+  "numero": "6",
+  "passage": 3,
+  "date": "2026-11-29T00:04:48",
+  "modele": "mistralai/mistral-small-3.2-24b-instruct",
+  "ecarts_formulaire": [],
+  "precisions": "Conseiller, je pense. J'aimerais écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète.\nLes relations avec les employés et l'accompagnement. J'aime moins tout ce qui est chiffres ou compétition pour recruter le plus de monde possible.",
+  "decoupage": {
+    "methode": "modele",
+    "plan_b": false,
+    "detail": null,
+    "pistes": [
+      {
+        "texte": "conseiller les employés sur leurs problèmes de travail",
+        "citation": "écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète",
+        "source": "précisions"
+      },
+      {
+        "texte": "accompagner les employés dans leur développement professionnel",
+        "citation": "Les relations avec les employés et l'accompagnement",
+        "source": "précisions"
+      },
+      {
+        "texte": "accueillir et orienter les clients dans un milieu de santé",
+        "citation": "Accueil dans une clinique",
+        "source": "expériences"
+      }
+    ]
+  },
+  "candidates": [
+    "41321.00",
+    "21120.00",
+    "11201.00",
+    "40010.00",
+    "11102.00",
+    "00014.00",
+    "22221.00",
+    "11200.00",
+    "00012.00",
+    "60010.00",
+    "62023.02",
+    "00013.00",
+    "41406.01",
+    "20012.00",
+    "11202.00",
+    "41404.00",
+    "12010.00",
+    "12101.00",
+    "11100.02",
+    "00015.00"
+  ],
+  "choix": {
+    "retour_aux_regles": false,
+    "essais": 1,
+    "deuxieme_essai": false,
+    "detail": null,
+    "etiquettes_changees": 1
+  },
+  "cartes": [
+    {
+      "code": "11200.00",
+      "titre": "Professionnel en ressources humaines",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète » : ce métier élabore, applique et évalue les politiques, les programmes et les procédures en matière de ressources humaines."
+    },
+    {
+      "code": "12101.00",
+      "titre": "Agent des ressources humaines et de recrutement",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète » : ce métier identifie et affiche les postes vacants, recrute les candidats et aide à la sélection et à l'affectation du personnel."
+    },
+    {
+      "code": "12010.00",
+      "titre": "Superviseur du personnel de soutien administratif",
+      "domaine": "Gestion et management",
+      "famille": "Gestion et organisation",
+      "etiquette": "Proche de ce que tu as écrit",
+      "explication": "« Les relations avec les employés et l'accompagnement » : ce métier surveille et coordonne le travail des travailleurs des groupes intermédiaires suivants : (14.10) Personnel de soutien de bureau et des."
+    },
+    {
+      "code": "41321.00",
+      "titre": "Conseiller en développement de carrière et en orientation",
+      "domaine": "Ressources humaines",
+      "famille": "Gestion et organisation",
+      "etiquette": "Dans ta spécialisation",
+      "explication": "« écouter quelqu'un qui a un problème au travail pis l'aider à trouver une solution concrète » : ce métier prodigue des conseils et donne des renseignements aux clients à la recherche d'emploi, sur tous les aspects de la recherche."
+    },
+    {
+      "code": "41404.00",
+      "titre": "Recherchiste et conseiller en politiques de la santé",
+      "domaine": "Santé et services sociaux",
+      "famille": "Société",
+      "etiquette": "Piste moins évidente",
+      "explication": "« Accueil dans une clinique » : ce métier effectue des recherches, rédige des rapports et administre les politiques et programmes de soins de santé."
+    }
+  ],
+  "specialisation_formulaire": "Gestion des ressources humaines",
+  "temps": {
+    "decoupage": 5.119871666996914,
+    "recherche": 0.11554679199616658,
+    "choix_final": 22.1795023329978,
+    "total": 27.414950708000106
+  },
+  "appels": 2
+}
