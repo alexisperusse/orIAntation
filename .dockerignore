@@ -1,0 +1,28 @@
+# Jamais dans l'image : la clé secrète (elle passe par --env-file au lancement)
+.env
+.env.*
+!.env.exemple
+.streamlit/secrets.toml
+# Fichiers de marque HEC (à monter au lancement si on y a droit, voir README.md)
+assets/
+# Environnements, caches et Git
+.venv
+.venv*/
+venv/
+__pycache__
+*.pyc
+.git
+.gitignore
+.DS_Store
+.claude/
+hf_cache/
+# Index : recalculé pendant la construction
+data_prototype/vecteurs.npy
+data_prototype/codes_index.json
+# Travail de développement et d'évaluation : inutiles pour faire tourner l'application
+evaluation/
+profils_dev/
+CLAUDE.md
+notes_prototype.md
+Dockerfile
+.dockerignore

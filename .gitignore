@@ -1,12 +1,26 @@
+# Clé secrète : jamais dans Git (seul .env.exemple, sans vraie valeur, est publié)
 .env
+.env.*
+!.env.exemple
+.streamlit/secrets.toml
+# Environnements Python et fichiers compilés
 .venv
+.venv*/
+venv/
 __pycache__
+*.pyc
+.pytest_cache/
+# Index recalculé automatiquement (python recherche.py)
 data_prototype/vecteurs.npy
 data_prototype/codes_index.json
+# Copie locale du modèle BGE-M3 si on la monte dans Docker (environ 2,3 Go)
+hf_cache/
 # Fichiers de marque HEC Montréal (logos, photos) : réservés à la communauté HEC, jamais dans Git
 assets/
 # Fichiers système de macOS
 .DS_Store
+# Réglages personnels de Claude Code
+.claude/settings.local.json
 # Votes anonymes « Utile » / « Pas utile » (lot 5) : données d'évaluation, pas du code
 evaluation/retroaction.csv
 # Exemple d'export PDF (lot 9b) : contient le logo de HEC, jamais dans Git
