@@ -106,9 +106,9 @@ def tests_vocabulaire():
         chat.MESSAGE_REPONSE_REFUSEE, chat.PHRASE_DECISION, chat.PHRASE_SANS_DONNEE]
     verifier("le mot « clavardage » n'apparaît dans aucun texte affiché",
              not any("clavardage" in t.lower() for t in visibles))
-    verifier("réponses signées « Assistant IA » (plus « orIAtation »)",
+    verifier("réponses signées « Assistant IA » (plus « orIAntation »)",
              interface.fil_clavardage([{"question": "q", "reponse": "r"}]).count("Assistant IA") == 1
-             and ">orIAtation<" not in interface.fil_clavardage([{"question": "q", "reponse": "r"}], "q2"))
+             and ">orIAntation<" not in interface.fil_clavardage([{"question": "q", "reponse": "r"}], "q2"))
     verifier("boutons « Discuter avec l'assistant IA » et « Fermer l'assistant » dans app.py",
              "\"Fermer l'assistant\" if ouvert else \"Discuter avec l'assistant IA\"" in APP)
     verifier("consentement : « Si tu utilises l'assistant IA » et échanges en mémoire de session",

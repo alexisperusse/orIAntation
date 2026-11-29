@@ -27,7 +27,7 @@ import interface
 import llm
 import recherche
 
-st.set_page_config(page_title="orIAtation", page_icon=interface.icone_onglet())
+st.set_page_config(page_title="orIAntation", page_icon=interface.icone_onglet())
 
 NOMBRE_ECRANS_FORMULAIRE = 6
 

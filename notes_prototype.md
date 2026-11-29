@@ -1270,3 +1270,16 @@ Nouvelle mise en page du PDF d'export, aux couleurs de HEC. **Contenu, ordre des
 - **Bogue trouvé à l'œil :** l'espacement des lettres des petites capitales débordait sur le reste de la page (texte de la carte qui sortait du cadre). Corrigé (`saveState` / `restoreState`).
 - **Git :** `evaluation/exemple_export.pdf` était suivi par Git depuis le lot 9 (sans logo). Il est maintenant dans `.gitignore` et retiré de l'index (`git rm --cached`) ; le fichier reste sur le disque. L'ancienne version reste dans l'historique (elle ne contenait pas le logo).
 - **Tests :** `scripts/tester_lot9.py`, 60 tests (dont 18 nouveaux : sans logo, logo introuvable, logo illisible, avec logo, palette, étiquettes, données de marché manquantes, explication très longue, `.gitignore`, aucun fichier de marque dans Git). Vérifié à l'œil sur `evaluation/exemple_export.pdf` converti en image (`sips`) : rien ne déborde ; cas extrême (explications très longues, sans logo, deux fiches sans chiffres) aussi.
+
+## Lot 12, 28 novembre
+
+Nom du produit corrigé : **« orIAntation »** (le mot orientation, « ie » remplacé par « IA »). Il était écrit « orIAtation » par erreur depuis le début. Les mentions de l'ancien nom plus haut dans ce journal sont gardées telles quelles (historique). `recherche.py`, la grille, les résultats et jugements mesurés ne sont pas modifiés.
+
+- **Corrigé partout où le nom est vu :** titre de l'onglet (`app.py`), titre, en-tête et pied de page sans logo, message d'accueil de l'assistant (`interface.py`), titre du PDF et nom du fichier téléchargé `orIAntation_resultats_AAAA-MM-JJ.pdf` (`export_pdf.py`), consigne de l'assistant (`prompts/clavardage.md`), `CLAUDE.md`, et les tests qui vérifient ces textes (`tester_lot9.py`, `tester_lot10d.py`, `tester_lot10e.py` ; ce dernier accepte maintenant, dans la consigne de l'assistant, le seul changement du nom par rapport au lot 10d).
+- **Gardé volontairement :**
+  - `evaluation/grille_jugement.md` (1 mention) : la grille est figée depuis le commit `b8f826c` ;
+  - les variables techniques `ORIATATION_ASSETS` et `ORIATATION_RETROACTION` (`interface.py`, `app.py`, tests des lots 5, 6, 7) : jamais affichées, renommées elles casseraient les réglages existants ;
+  - le nom du dossier du projet (`oriatation`) et les commits passés. Aucun chemin du code ne dépend du nom du dossier (tout part de `Path(__file__)`).
+- **Aucune occurrence** dans `evaluation/resultats/`, `evaluation/jugements/` ni dans les rapports d'évaluation.
+- **Nouveau test `scripts/tester_lot12.py`** (20 tests) : échoue si l'ancien nom (toute casse) apparaît dans le code de l'application, les consignes, les textes de `interface.py`, le PDF (octets et texte) ou la 1re page de l'application (AppTest). Seules exceptions : les deux variables techniques.
+- `evaluation/exemple_export.pdf` régénéré (hors de Git) et vérifié à l'œil : titre « orIAntation : tes pistes de carrière ».

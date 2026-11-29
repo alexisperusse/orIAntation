@@ -102,7 +102,7 @@ def tests_contenu():
              URL_CARRIERE.encode() in pdf and URL_ACADEMOS.encode() in pdf)
     verifier("la police Arvo est intégrée", b"Arvo" in pdf)
     verifier("l'en-tête : titre et mention",
-             export_pdf.TITRE_PAGE == "orIAtation : tes pistes de carrière" and "non officiel" in export_pdf.MENTION
+             export_pdf.TITRE_PAGE == "orIAntation : tes pistes de carrière" and "non officiel" in export_pdf.MENTION
              and "Projet de cours" in texte)
     verifier("la date est écrite en français", "27 novembre 2026" in texte)
 
@@ -179,7 +179,7 @@ def tests_accents_et_longueur():
     verifier("les chiffres de marché sont présents avec des explications longues",
              all(valeur.split(" $")[0].replace("\xa0", " ") for _, v in
                  [x for p, _, _ in resultats for x in interface.paires_marche(marche.get(p["code"]))] for valeur in [v]) and chiffres(t))
-    verifier("nom du fichier", export_pdf.nom_fichier(datetime.date(2026, 11, 27)) == "orIAtation_resultats_2026-11-27.pdf")
+    verifier("nom du fichier", export_pdf.nom_fichier(datetime.date(2026, 11, 27)) == "orIAntation_resultats_2026-11-27.pdf")
     verifier("aucune écriture sur le disque dans export_pdf.py (lecture du logo seulement)",
              not re.search(r"write_text|write_bytes|\.save\(\s*[\"']|open\([^)]*[\"'][wax]b?[\"']", (RACINE / "export_pdf.py").read_text(encoding="utf-8")))
 

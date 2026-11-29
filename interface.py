@@ -1,11 +1,11 @@
-"""Apparence de l'application orIAtation, inspirée du guide de marque de HEC Montréal.
+"""Apparence de l'application orIAntation, inspirée du guide de marque de HEC Montréal.
 
 Projet de cours, non officiel.
 
 Fichiers utilisés :
 - assets/ (EXCLU DE GIT, réservé à la communauté HEC) : logo blanc et photos allégées
   dans assets/optimise/. Ces fichiers sont facultatifs : sans logo, on affiche le
-  texte « orIAtation » ; sans photo, un aplat bleu #002855.
+  texte « orIAntation » ; sans photo, un aplat bleu #002855.
 - assets_libres/fonts/ (dans Git) : polices libres Outfit et Arvo (licence OFL).
   Elles sont intégrées directement dans la page : aucun appel à Google Fonts.
 
@@ -499,7 +499,7 @@ def banniere_accueil(accroche):
         + '<div class="oria-voile"></div>'
         '<div class="oria-contenu">'
         + logo
-        + '<h1 class="oria-titre">orIAtation</h1>'
+        + '<h1 class="oria-titre">orIAntation</h1>'
         f'<p class="oria-accroche">{accroche}</p>'
         "</div></section>"
     )
@@ -511,7 +511,7 @@ def en_tete_compact():
         interieur = logo + '<span class="oria-separateur" aria-hidden="true"></span>'
     else:
         interieur = ""
-    return f'<div class="oria-entete">{interieur}<span class="oria-nom">orIAtation</span></div>'
+    return f'<div class="oria-entete">{interieur}<span class="oria-nom">orIAntation</span></div>'
 
 
 def parcours(etape_courante, titre):
@@ -539,7 +539,7 @@ def parcours(etape_courante, titre):
 def banniere_fin(url=None):
     """Bannière « Ta prochaine étape ». Avec une adresse (lot 5), toute la bannière est un lien qui
     s'ouvre dans un nouvel onglet, avec « Voir les services » en petit sous le texte."""
-    logo = _logo(30) or '<span class="oria-nom">orIAtation</span>'
+    logo = _logo(30) or '<span class="oria-nom">orIAntation</span>'
     voir = (
         '<p class="oria-voir">Voir les services<span class="oria-cache"> (s\'ouvre dans un nouvel onglet)</span></p>'
         if url else ""
@@ -563,7 +563,7 @@ def banniere_fin(url=None):
 
 
 def pied_de_page():
-    logo = _logo(26) or '<span class="oria-nom">orIAtation</span>'
+    logo = _logo(26) or '<span class="oria-nom">orIAntation</span>'
     return (
         '<footer class="oria-pied">'
         + logo
@@ -832,7 +832,7 @@ def pilule(etiquette_classe, texte):
 
 # ---------- Clavardage après les résultats (lot 10) ----------
 TITRE_ASSISTANT = "Pose tes questions à l'assistant\u00a0IA"  # lot 10e : espace insécable, jamais « IA » seul
-MESSAGE_BIENVENUE = ("Salut ! Je suis l'assistant IA d'orIAtation. Demande-moi ce que fait un de ces métiers "
+MESSAGE_BIENVENUE = ("Salut ! Je suis l'assistant IA d'orIAntation. Demande-moi ce que fait un de ces métiers "
                      "au quotidien, ou en quoi deux pistes se ressemblent.")
 QUESTIONS_SUGGEREES = (  # lot 10e : (texte du bouton, gabarit de la question envoyée ; {titre} = piste 1)
     ("Que fait ce métier au quotidien ?", "Que fait ce métier au quotidien ? (piste 1 : {titre})"),

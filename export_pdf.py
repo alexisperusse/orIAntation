@@ -43,7 +43,7 @@ PALE = Color(*(0.42 * a + 0.58 * b for a, b in zip(GRIS_CLAIR.rgb(), (1, 1, 1)))
 # Étiquettes : (fond, texte).
 COULEURS_ETIQUETTES = {"proche": (BLEU_VIF, white), "specialisation": (VERT, BLEU), "piste": (JAUNE, BLEU)}
 
-TITRE_PAGE = "orIAtation : tes pistes de carrière"
+TITRE_PAGE = "orIAntation : tes pistes de carrière"
 MENTION = "Projet de cours, non officiel"
 AVERTISSEMENT = "Ces pistes sont des suggestions à explorer, pas une décision. Parles-en avec le service de carrière."
 
@@ -60,8 +60,8 @@ MAX_CARACTERES_INTERET = 70
 
 
 def nom_fichier(date):
-    """orIAtation_resultats_AAAA-MM-JJ.pdf"""
-    return f"orIAtation_resultats_{date.isoformat()}.pdf"
+    """orIAntation_resultats_AAAA-MM-JJ.pdf"""
+    return f"orIAntation_resultats_{date.isoformat()}.pdf"
 
 
 def _police_titre():
