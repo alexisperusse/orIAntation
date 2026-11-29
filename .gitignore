@@ -23,5 +23,7 @@ assets/
 .claude/settings.local.json
 # Votes anonymes « Utile » / « Pas utile » (lot 5) : données d'évaluation, pas du code
 evaluation/retroaction.csv
+# Listes remises à l'annotateur (lot 11b) : non publiées
+evaluation/listes_pour_annotateur.docx
 # Exemple d'export PDF (lot 9b) : contient le logo de HEC, jamais dans Git
 evaluation/exemple_export.pdf

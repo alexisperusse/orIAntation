@@ -87,17 +87,20 @@ Les couleurs s'inspirent de HEC Montréal, mais le thème n'est pas officiel. Le
 
 ## Sources des données et licences
 
-| Données | Fichiers | Source | Licence |
+| Élément | Fichiers | Source | Licence |
 |---|---|---|---|
-| Descriptions des professions | `Data/enonce-principal_sipec_2022_v1.0.csv`, `Data/exemples-dappellation-demploi_sipec_2022_v1.0.csv` | Gouvernement du Canada, SIPeC 2022 | Licence du gouvernement ouvert – Canada (à confirmer sur la page de la source) |
-| Perspectives d'emploi 2024-2028 | `Data/marche/perspectives_emploi_quebec_2024_2028.csv` | Emploi Québec, Données Québec | CC BY 4.0 |
-| Salaires | `Data/marche/salaires_guichet_emplois_2026.csv` | Emploi et Développement social Canada, Guichet Emplois, édition 2026 | Licence du gouvernement ouvert – Canada (à confirmer sur la page de la source) |
+| Code de l'application | tout le code du dépôt | Alexis Pérusse et l'équipe du projet orIAntation | MIT (voir `LICENSE`) |
+| Descriptions des professions | `Data/enonce-principal_sipec_2022_v1.0.csv`, `Data/exemples-dappellation-demploi_sipec_2022_v1.0.csv` | SIPeC 2022, Emploi et Développement social Canada, portail du gouvernement ouvert | Licence du gouvernement ouvert – Canada, à vérifier sur la page du jeu de données |
+| Codes et titres des professions | codes CNP 2021 utilisés dans les fichiers SIPeC et de marché | Classification nationale des professions (CNP) 2021, Statistique Canada | Entente de licence ouverte de Statistique Canada |
+| Perspectives d'emploi 2024-2028 | `Data/marche/perspectives_emploi_quebec_2024_2028.csv` | Emploi Québec, Perspectives d'emploi par profession 2024-2028, Données Québec | CC BY 4.0 |
+| Salaires | `Data/marche/salaires_guichet_emplois_2026.csv` | Emploi et Développement social Canada, Guichet Emplois, édition 2026 | Licence du gouvernement ouvert – Canada |
+| Polices Outfit et Arvo | `assets_libres/fonts/` | Auteurs des polices | SIL Open Font License (fichiers `OFL.txt`) |
 
 Les fichiers de `Data/` sont recopiés tels quels. `data_prototype/professions.csv` (118 professions choisies à la main) et `data_prototype/marche.csv` en sont tirés par `scripts/creer_professions.py` et `scripts/preparer_marche.py`. Les titres au singulier et les **domaines** (Finance, Marketing et ventes, etc.) sont un classement maison, pas un classement officiel.
 
 ## Limites connues
 
-Chiffres tirés de `evaluation/rapport_evaluation.md` et `evaluation/rapport_jugement.md` : 30 profils fictifs, 3 passages chacun (90 passages).
+Chiffres tirés de `evaluation/rapport_evaluation.md` et `evaluation/rapport_jugement.md` : 30 profils fictifs, 3 passages chacun (90 passages). Les réponses et les jugements d'un membre de l'équipe (`evaluation/essai_f6/`, `evaluation/jugement_humain.xlsx`, `evaluation/jugement_humain_complete.csv`) sont publiés avec son accord.
 
 - **Accord avec la liste de l'annotateur** : 2,4 cartes sur 5 attendues ou acceptables en moyenne ; 10 profils sur 30 (33 %) atteignent la cible de 3 sur 5.
 - **Pertinence jugée par un modèle** (Claude Sonnet 4.6, grille fixée d'avance) : 33 % des cartes pertinentes, 82 % pertinentes ou acceptables ; 27 profils sur 30 à la cible. Ce juge s'accorde avec un juge humain 2 fois sur 3 sur 50 paires (kappa 0,49, accord modéré) : c'est une indication, pas une mesure précise.
@@ -123,4 +126,4 @@ Quelques tests utilisent BGE-M3 : le modèle doit être téléchargé (voir plus
 
 ## Licence du code
 
-À choisir.
+Le code est publié sous licence MIT (voir `LICENSE`). Les données et les polices gardent leurs propres licences (voir « Sources des données et licences »).
