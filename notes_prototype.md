@@ -1255,3 +1255,18 @@ Finition visuelle du panneau de l'assistant IA, à partir de captures d'écran d
 - 17 désaccords, listés dans `evaluation/rapport_jugement.md` (sections 8 et 9). Claude est plus sévère que l'humain dans 14 cas (9 fois « acceptable » au lieu de « pertinente », 4 fois « non pertinente » au lieu de « acceptable », 1 fois « non pertinente » au lieu de « pertinente ») et plus indulgent dans 3 cas.
 - Limite : un seul humain, 50 paires. Le juge automatique est une indication, pas une mesure précise ; le 82 % « pertinentes ou acceptables » du lot 8e n'a pas été recalculé avec les notes humaines.
 - Aucun changement à `recherche.py`, à la grille ni aux jugements automatiques.
+
+## Lot 9b, 28 novembre
+
+Nouvelle mise en page du PDF d'export, aux couleurs de HEC. **Contenu, ordre des cartes, `recherche.py`, grille et `chat.py` inchangés.** Seuls `export_pdf.py`, `scripts/tester_lot9.py` et `.gitignore` ont changé.
+
+- **Bandeau bleu HEC #002855 pleine largeur :** logo blanc horizontal (`interface.LOGO_BLANC`, largeur visible d'environ 1,6 po, sans déformation, marge transparente du fichier ignorée), « Projet de cours, non officiel » en blanc sous le logo, titre en Arvo Bold blanc, **ligne signature** de 5 pt (bloc rose #EB6FBD de 34 pt, puis segment vert #26D07C jusqu'à la marge), date. Sans logo (fichier absent, illisible ou bibliothèque d'images manquante) : « HEC Montréal » en texte blanc, sans erreur.
+- **Résumé du profil :** panneau pâle (le gris #D9D9D6 dilué à 42 % dans le blanc), filet bleu vif à gauche, texte bleu HEC.
+- **Cartes :** fond blanc, filet fin #D9D9D6, grand numéro Arvo Bold bleu vif, titre Arvo Bold bleu HEC, étiquette en pastille en haut à droite (Proche : bleu vif et texte blanc ; Spécialisation : vert et texte bleu HEC ; Piste moins évidente : jaune et texte bleu HEC). Salaire et perspectives sont deux petits blocs côte à côte (libellé en petites capitales, valeur en gras) ; une seule donnée : un seul bloc. Même règle de coupure : seules les explications sont raccourcies avec « … ».
+- **Pied de page :** filet, lien du Service de gestion de carrière, avertissement en gras bleu HEC, sources à 7 pt.
+- **Écart à la demande (contraste) :** le gris #888B8D n'est **pas** utilisé pour du texte : son contraste sur blanc est de 3,4, sous la règle du projet (4,5). Les libellés des blocs de marché sont en bleu vif (4,9), les sources, l'avertissement et le lien Académos en bleu HEC (14,6). Le gris reste défini dans la palette mais ne sert à rien.
+- **Polices :** Urbanist n'est pas sur l'ordinateur (recherche locale sans résultat) et rien n'a été téléchargé : le texte reste en Helvetica, les titres en Arvo Bold.
+- **Palette :** 7 couleurs HEC plus le blanc, aucun dégradé ni ombre (vérifié par un test sur le code).
+- **Bogue trouvé à l'œil :** l'espacement des lettres des petites capitales débordait sur le reste de la page (texte de la carte qui sortait du cadre). Corrigé (`saveState` / `restoreState`).
+- **Git :** `evaluation/exemple_export.pdf` était suivi par Git depuis le lot 9 (sans logo). Il est maintenant dans `.gitignore` et retiré de l'index (`git rm --cached`) ; le fichier reste sur le disque. L'ancienne version reste dans l'historique (elle ne contenait pas le logo).
+- **Tests :** `scripts/tester_lot9.py`, 60 tests (dont 18 nouveaux : sans logo, logo introuvable, logo illisible, avec logo, palette, étiquettes, données de marché manquantes, explication très longue, `.gitignore`, aucun fichier de marque dans Git). Vérifié à l'œil sur `evaluation/exemple_export.pdf` converti en image (`sips`) : rien ne déborde ; cas extrême (explications très longues, sans logo, deux fiches sans chiffres) aussi.

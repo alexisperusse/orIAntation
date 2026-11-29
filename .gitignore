@@ -9,3 +9,5 @@ assets/
 .DS_Store
 # Votes anonymes « Utile » / « Pas utile » (lot 5) : données d'évaluation, pas du code
 evaluation/retroaction.csv
+# Exemple d'export PDF (lot 9b) : contient le logo de HEC, jamais dans Git
+evaluation/exemple_export.pdf

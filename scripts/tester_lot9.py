@@ -91,9 +91,9 @@ def tests_contenu():
     # Les titres sont en Arvo : on vérifie qu'ils sont fournis aux blocs, dans l'ordre, avec leur numéro.
     blocs = [export_pdf._blocs_carte(i, p, e, x, marche.get(p["code"]), URL_ACADEMOS, "Arvo-Bold", None)
              for i, (p, e, x) in enumerate(resultats, 1)]
-    titres = [b[0].text for b in blocs]
-    verifier("cinq titres numérotés, dans l'ordre affiché",
-             all(t.startswith(f"{i}. ") for i, t in enumerate(titres, 1)) and len(titres) == 5)
+    titres = [b.titre.text for b in blocs]
+    verifier("cinq titres, numérotés de 1 à 5 dans l'ordre affiché",
+             [b.position for b in blocs] == [1, 2, 3, 4, 5] and len(titres) == 5)
     verifier("les titres sont les titres des professions",
              all(export_pdf._propre(p["titre"]) in t for (p, _, _), t in zip(resultats, titres)))
     verifier("deux appels d'enregistrement de lien : Académos et HEC sont cliquables",
@@ -125,7 +125,9 @@ def tests_resume_et_marche():
     verifier("les paires de marché sont les mêmes que celles de l'écran",
              [f"<p><strong>{a} :</strong> {b}</p>" for a, b in paires] == interface.lignes_marche(ligne))
     verifier("le salaire et les perspectives sont dans le bloc de la carte",
-             paires and "Salaire médian au Québec" in export_pdf._blocs_carte(1, p, resultats[0][1], "x", ligne, URL_ACADEMOS, "Arvo-Bold", None)[2].text)
+             paires and "Salaire médian au Québec" in export_pdf._blocs_carte(1, p, resultats[0][1], "x", ligne, URL_ACADEMOS, "Arvo-Bold", None).paires[0][0])
+    verifier("le libellé du salaire est écrit en petites capitales dans la page",
+             "SALAIRE MÉDIAN AU QUÉBEC" in textes_du_pdf(produire(resultats, pistes, marche)))
 
     print("\nC. Sans données de marché")
     for marche_vide in ({}, {p["code"]: None for p, _, _ in resultats},
@@ -136,6 +138,12 @@ def tests_resume_et_marche():
         except Exception as erreur:  # noqa: BLE001
             verifier("une piste sans donnée de marché ne fait pas planter l'export", False, repr(erreur))
     mixte = {resultats[0][0]["code"]: marche[resultats[0][0]["code"]]}
+    deux = export_pdf._blocs_carte(1, p, resultats[0][1], "x", ligne, URL_ACADEMOS, "Arvo-Bold", None)
+    verifier("salaire et perspectives présents : deux blocs côte à côte", len(deux.paires) == 2)
+    seul = export_pdf._blocs_carte(1, p, resultats[0][1], "x", dict(ligne, diagnostic_2028="Non publié"), URL_ACADEMOS, "Arvo-Bold", None)
+    verifier("perspectives manquantes : un seul bloc (salaire)", len(seul.paires) == 1 and "Salaire" in seul.paires[0][0])
+    seul = export_pdf._blocs_carte(1, p, resultats[0][1], "x", dict(ligne, salaire_median_qc=""), URL_ACADEMOS, "Arvo-Bold", None)
+    verifier("salaire manquant : un seul bloc (perspectives)", len(seul.paires) == 1 and "Perspectives" in seul.paires[0][0])
     verifier("une seule piste avec données, les quatre autres sans : une page", nombre_de_pages(produire(resultats, pistes, mixte)) == 1)
     sans_explication = [(p, e, None) for p, e, _ in resultats]
     verifier("explication absente (retour aux règles) : une page", nombre_de_pages(produire(sans_explication, pistes, {})) == 1)
@@ -172,8 +180,65 @@ def tests_accents_et_longueur():
              all(valeur.split(" $")[0].replace("\xa0", " ") for _, v in
                  [x for p, _, _ in resultats for x in interface.paires_marche(marche.get(p["code"]))] for valeur in [v]) and chiffres(t))
     verifier("nom du fichier", export_pdf.nom_fichier(datetime.date(2026, 11, 27)) == "orIAtation_resultats_2026-11-27.pdf")
-    verifier("aucune écriture sur le disque dans export_pdf.py", 'open(' not in (RACINE / "export_pdf.py").read_text(encoding="utf-8")
-             and "write_text" not in (RACINE / "export_pdf.py").read_text(encoding="utf-8"))
+    verifier("aucune écriture sur le disque dans export_pdf.py (lecture du logo seulement)",
+             not re.search(r"write_text|write_bytes|\.save\(\s*[\"']|open\([^)]*[\"'][wax]b?[\"']", (RACINE / "export_pdf.py").read_text(encoding="utf-8")))
+
+
+def tests_mise_en_page_hec():
+    print("\nF. Lot 9b : mise en page HEC, logo, palette")
+    resultats, pistes, marche = inventer()
+    logo = export_pdf.LOGO
+    sans = produire(resultats, pistes, marche, logo=None) if False else export_pdf.produire_pdf(
+        resultats, "2e année", "Marketing", pistes, marche, NOTE, URL_ACADEMOS, URL_CARRIERE,
+        date=datetime.date(2026, 11, 27), compresser=False, logo=None)
+    absent = export_pdf.produire_pdf(resultats, "2e année", "Marketing", pistes, marche, NOTE, URL_ACADEMOS,
+                                     URL_CARRIERE, date=datetime.date(2026, 11, 27), compresser=False,
+                                     logo=RACINE / "assets" / "n_existe_pas.png")
+    for nom, pdf in (("sans logo (None)", sans), ("logo introuvable", absent)):
+        verifier(f"{nom} : une page, sans erreur, « HEC Montréal » en texte",
+                 nombre_de_pages(pdf) == 1 and "HEC Montr" in textes_du_pdf(pdf) and b"/Subtype /Image" not in pdf)
+        t = textes_du_pdf(pdf)
+        verifier(f"{nom} : titres, avertissement, mention et liens présents",
+                 "Ces pistes sont des suggestions" in t and "Projet de cours, non officiel" in t
+                 and URL_CARRIERE.encode() in pdf and URL_ACADEMOS.encode() in pdf)
+    if Path(logo).is_file():
+        avec = produire(resultats, pistes, marche)
+        verifier("avec logo : une page, image du logo présente, pas de texte « HEC Montréal » de secours",
+                 nombre_de_pages(avec) == 1 and b"/Subtype /Image" in avec and "HEC Montr" not in textes_du_pdf(avec).replace("Service de gestion de carrière de HEC Montr", ""))
+        verifier("avec logo : mention « Projet de cours, non officiel » visible", "Projet de cours, non officiel" in textes_du_pdf(avec))
+    else:
+        print("  (logo absent sur cet ordinateur : test avec logo sauté)")
+    # Logo illisible : fichier qui n'est pas une image
+    import tempfile
+    with tempfile.TemporaryDirectory() as dossier:
+        faux = Path(dossier) / "faux.png"
+        faux.write_bytes(b"pas une image")
+        pdf = export_pdf.produire_pdf(resultats, "2e année", "Marketing", pistes, marche, NOTE, URL_ACADEMOS,
+                                      URL_CARRIERE, date=datetime.date(2026, 11, 27), compresser=False, logo=faux)
+        verifier("logo illisible : repli sur le texte, une page", nombre_de_pages(pdf) == 1 and "HEC Montr" in textes_du_pdf(pdf))
+
+    code = (RACINE / "export_pdf.py").read_text(encoding="utf-8")
+    palette = {"#002855", "#0072CE", "#EB6FBD", "#26D07C", "#F3D03E", "#D9D9D6", "#888B8D"}
+    trouvees = {c.upper() for c in re.findall(r"#[0-9a-fA-F]{6}\b", code)}
+    verifier("aucune couleur hors de la palette HEC dans le code", trouvees <= palette, trouvees - palette)
+    verifier("pas de dégradé ni d'ombre dans le code", not re.search(r"linearGradient|radialGradient|shadow|setFillAlpha", code, re.I))
+    verifier("étiquettes : bleu vif/blanc, vert/bleu HEC, jaune/bleu HEC (jamais de blanc sur vert ou jaune)",
+             export_pdf.COULEURS_ETIQUETTES["proche"] == (export_pdf.BLEU_VIF, export_pdf.white)
+             and export_pdf.COULEURS_ETIQUETTES["specialisation"] == (export_pdf.VERT, export_pdf.BLEU)
+             and export_pdf.COULEURS_ETIQUETTES["piste"] == (export_pdf.JAUNE, export_pdf.BLEU))
+    gitignore = (RACINE / ".gitignore").read_text(encoding="utf-8").splitlines()
+    verifier("evaluation/exemple_export.pdf et assets/ sont dans .gitignore",
+             "evaluation/exemple_export.pdf" in gitignore and "assets/" in gitignore)
+    import subprocess
+    suivis = subprocess.run(["git", "ls-files"], cwd=RACINE, capture_output=True, text=True).stdout.split("\n")
+    verifier("aucun fichier de assets/ ni exemple_export.pdf dans Git",
+             not any(f.startswith("assets/") or f == "evaluation/exemple_export.pdf" for f in suivis))
+    verifier("tailles de texte : 7 pt au minimum", all(int(n) >= 7 for n in re.findall(r"_style\(\"s\", TEXTE, (\d+)", code)))
+    # Explication très longue avec le logo : toujours une page, citation de l'étudiant gardée au début
+    long = "« organise des activités » : " + " ".join(["très long texte d'explication"] * 80)
+    pdf = produire([(p, e, long) for p, e, _ in resultats], pistes, marche)
+    verifier("explication très longue (avec logo s'il existe) : une page, titres entiers",
+             nombre_de_pages(pdf) == 1 and URL_CARRIERE.encode() in pdf)
 
 
 def tests_regle_d_or():
@@ -195,6 +260,7 @@ if __name__ == "__main__":
     tests_contenu()
     tests_resume_et_marche()
     tests_accents_et_longueur()
+    tests_mise_en_page_hec()
     tests_regle_d_or()
     print(f"\n{sum(RESULTATS)} test(s) réussi(s) sur {len(RESULTATS)}.")
     sys.exit(0 if all(RESULTATS) else 1)
