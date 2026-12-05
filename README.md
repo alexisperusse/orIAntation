@@ -61,7 +61,7 @@ L'application s'ouvre à l'adresse <http://localhost:8501>.
 
 ## Installation avec Docker
 
-**Docker : non testé.** Docker n'était pas installé sur l'ordinateur de développement : le `Dockerfile` n'a jamais été construit ni lancé.
+**Docker : testé le 5 décembre 2026 sur un Mac avec Docker Desktop.** La première construction a échoué parce que le `Dockerfile` ne téléchargeait pas `pytorch_model.bin`, le fichier des poids de BGE-M3. Après la correction, l'image se construit et l'application répond sur http://localhost:8501.
 
 ```bash
 docker build -t oriantation .
