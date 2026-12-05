@@ -29,7 +29,7 @@ RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 \
 # 2. Modèle BGE-M3 : seulement les fichiers utiles à sentence-transformers.
 ARG TELECHARGER_MODELE=1
 RUN if [ "$TELECHARGER_MODELE" = "1" ]; then \
-      python -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-m3', allow_patterns=['modules.json', 'config.json', 'config_sentence_transformers.json', 'sentence_bert_config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json', 'sentencepiece.bpe.model', '1_Pooling/*', '2_Normalize/*'])"; \
+      python -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-m3', allow_patterns=['modules.json', 'config.json', 'config_sentence_transformers.json', 'sentence_bert_config.json', 'model.safetensors',  'pytorch_model.bin', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json', 'sentencepiece.bpe.model', '1_Pooling/*', '2_Normalize/*'])"; \
     fi
 
 # 3. Code et données (voir .dockerignore : ni .env, ni assets/, ni .venv, ni résultats d'évaluation).
